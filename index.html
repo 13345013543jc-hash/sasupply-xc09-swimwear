@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resort Swimwear &amp; UPF 50+ Sun Apparel OEM, White-Label Bikinis, Rashguards, Boardshorts &amp; Cover-Ups — SASUPPLY Qingdao (24 SKUs)</title>
+  <style>
+    :root {
+      --bg-stage: #0B1D2E;
+      --bg-paper: #FAF6F0;
+      --bg-sand: #F2EBE0;
+      --bg-surface: #FDFBF7;
+      --bg-marine: #0C2033;
+      --bg-marine-soft: #142E46;
+      --ink-dark: #0B1D2E;
+      --ink-body: #24394C;
+      --ink-muted: #5D7184;
+      --ink-ivory: #FAF6F0;
+      --ink-ivory-soft: #CEDCE8;
+      --accent-coral: #D44D32;
+      --accent-coral-hover: #B83D24;
+      --accent-coral-tint: #FCECE8;
+      --accent-lagoon: #0E7480;
+      --accent-lagoon-tint: #E4F3F5;
+      --line-warm: #E2D9CC;
+      --line-strong: #CBC0B0;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      background-color: var(--bg-stage);
+      color: var(--ink-dark);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tall Scroll Spacer Driving 5-Chapter 2.5D Stage */
+    #scroll-track {
+      position: relative;
+      width: 100%;
+      height: 680vh;
+      pointer-events: none;
+    }
+
+    /* Fixed Full-Viewport 2.5D Stage */
+    #fixed-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-stage);
+      z-index: 1;
+    }
+
+    /* Shared 16:9 Cover-Sized Overscan Frame Keeping All Depth Planes Registered */
+    #stage-169 {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 102vw;
+      height: 57.375vw;
+      transform: translate(-50%, -50%);
+      transform-origin: center center;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(4, 12, 20, 0.55);
+    }
+
+    .scene-stack {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      visibility: hidden;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .scene-stack.is-active {
+      visibility: visible;
+    }
+
+    #scene-1 { z-index: 1; }
+    #scene-2 { z-index: 2; }
+    #scene-3 { z-index: 3; }
+    #scene-4 { z-index: 4; }
+    #scene-5 { z-index: 5; }
+
+    .plane-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      transform-origin: center center;
+    }
+
+    .plane-mid-bottom {
+      transform-origin: center bottom;
+    }
+
+    .z-scene { z-index: 10; }
+    .z-cover-title { z-index: 15; }
+    .z-mid { z-index: 20; }
+    .z-near { z-index: 30; }
+
+    /* Monumental Z-Sandwiched Cover Title (Behind s1-mid Mannequins, Ahead of s1-scene Sky) */
+    #cover-title-layer {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      top: 13.6%;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .cover-subline {
+      font-size: clamp(0.78rem, min(1.15vw, 2.0dvh), 1.05rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin-bottom: 0.35em;
+      opacity: 0.88;
+    }
+
+    .cover-giant-word {
+      font-size: clamp(3.1rem, min(10.4vw, 16.5dvh), 9.4rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: var(--ink-dark);
+    }
+
+    /* Physical One-Way Transition Wipe Layers */
+    #wipe-pier-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 45;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    #wipe-doors-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 46;
+      pointer-events: none;
+      visibility: hidden;
+      overflow: hidden;
+    }
+
+    .door-panel {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 50.3%;
+      object-fit: cover;
+    }
+
+    .door-left { left: 0; }
+    .door-right { right: 0; }
+
+    /* Viewport-Relative Copy Pockets (Height-Aware Scaling & Feathered Radial Contrast Veils) */
+    #copy-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      pointer-events: none;
+    }
+
+    .chapter-beat {
+      position: absolute;
+      max-width: min(460px, 42vw);
+      padding: clamp(14px, 2.2dvh, 24px);
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.12s linear;
+    }
+
+    .chapter-beat.is-Interactive {
+      pointer-events: auto;
+    }
+
+    /* Soft Feathered Radial Gradient Veil Fading to Zero Before Any Box Edge */
+    .chapter-beat.veil-light::before {
+      content: "";
+      position: absolute;
+      inset: -48px -56px;
+      z-index: -1;
+      background: radial-gradient(closest-side, rgba(250, 246, 240, 0.90) 42%, rgba(250, 246, 240, 0.52) 72%, rgba(250, 246, 240, 0) 100%);
+      pointer-events: none;
+    }
+
+    .beat-pos-right-top {
+      right: clamp(24px, 6vw, 88px);
+      top: clamp(72px, 14dvh, 148px);
+    }
+
+    .beat-pos-left-mid {
+      left: clamp(24px, 6vw, 88px);
+      top: clamp(76px, 16dvh, 162px);
+    }
+
+    .beat-pos-left-top {
+      left: clamp(24px, 6vw, 88px);
+      top: clamp(72px, 13dvh, 138px);
+    }
+
+    .beat-pos-finale {
+      left: clamp(24px, 5.8vw, 84px);
+      top: clamp(74px, 14dvh, 144px);
+      max-width: min(490px, 43vw);
+    }
+
+    .beat-h2 {
+      font-size: clamp(1.55rem, min(3.0vw, 4.9dvh), 2.55rem);
+      font-weight: 850;
+      line-height: 1.12;
+      letter-spacing: -0.022em;
+      color: var(--ink-dark);
+      margin-bottom: clamp(10px, 1.6dvh, 16px);
+    }
+
+    .beat-p {
+      font-size: clamp(0.92rem, min(1.18vw, 2.15dvh), 1.06rem);
+      line-height: 1.56;
+      color: var(--ink-body);
+      font-weight: 500;
+      margin-bottom: clamp(14px, 2.2dvh, 22px);
+    }
+
+    .beat-dark-theme .beat-h2 {
+      color: var(--ink-ivory);
+    }
+
+    .beat-dark-theme .beat-p {
+      color: var(--ink-ivory-soft);
+    }
+
+    .beat-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-stage-primary {
+      background-color: var(--accent-coral);
+      color: var(--ink-ivory);
+      border: none;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-stage-primary:hover {
+      background-color: var(--accent-coral-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-stage-ghost-dark {
+      background-color: rgba(250, 246, 240, 0.86);
+      color: var(--ink-dark);
+      border: 1px solid rgba(11, 29, 46, 0.24);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-stage-ghost-dark:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .btn-stage-ghost-light {
+      background-color: rgba(250, 246, 240, 0.12);
+      color: var(--ink-ivory);
+      border: 1px solid rgba(250, 246, 240, 0.34);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-stage-ghost-light:hover {
+      background-color: rgba(250, 246, 240, 0.22);
+    }
+
+    /* Always-Visible Transparent Corner Website Title & Action Header (Shown Immediately on Load) */
+    #corner-chrome {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: clamp(12px, 2.0dvh, 20px) clamp(16px, 2.8vw, 34px);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .corner-wordmark {
+      background-color: rgba(11, 29, 46, 0.82);
+      backdrop-filter: blur(10px);
+      color: var(--ink-ivory);
+      border: 1px solid rgba(250, 246, 240, 0.18);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .corner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .corner-btn {
+      background-color: rgba(250, 246, 240, 0.90);
+      backdrop-filter: blur(10px);
+      color: var(--ink-dark);
+      border: 1px solid rgba(11, 29, 46, 0.16);
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .corner-btn:hover {
+      background-color: var(--bg-surface);
+      border-color: var(--ink-dark);
+    }
+
+    .corner-btn-coral {
+      background-color: var(--accent-coral);
+      color: var(--ink-ivory);
+      border-color: var(--accent-coral);
+    }
+
+    .corner-btn-coral:hover {
+      background-color: var(--accent-coral-hover);
+      color: var(--ink-ivory);
+      border-color: var(--accent-coral-hover);
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      background-color: rgba(11, 29, 46, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(250, 246, 240, 0.2);
+      border-radius: 999px;
+      padding: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-ivory-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .lang-btn.active {
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+    }
+
+    /* Subtle Right-Edge Chapter Rail (Visible on Load) */
+    #chapter-rail {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 65;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .rail-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(250, 246, 240, 0.85);
+      background-color: rgba(11, 29, 46, 0.45);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.18s ease;
+    }
+
+    .rail-dot.active {
+      height: 24px;
+      background-color: var(--accent-coral);
+      border-color: var(--bg-paper);
+    }
+
+    /* Native <dialog> B2B Showroom Workbenches */
+    dialog.b2b-dialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(1180px, 94vw);
+      max-height: 89dvh;
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      box-shadow: 0 28px 70px rgba(6, 15, 24, 0.55);
+      padding: 0;
+      overflow: hidden;
+      z-index: 120;
+    }
+
+    dialog.b2b-dialog::backdrop {
+      background-color: rgba(8, 19, 30, 0.68);
+      backdrop-filter: blur(5px);
+    }
+
+    .dlg-shell {
+      display: flex;
+      flex-direction: column;
+      max-height: 89dvh;
+    }
+
+    .dlg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px;
+      background-color: var(--bg-marine);
+      color: var(--ink-ivory);
+      border-bottom: 1px solid rgba(250, 246, 240, 0.12);
+      flex-wrap: wrap;
+    }
+
+    .dlg-title-wrap h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .dlg-title-wrap p {
+      font-size: 12px;
+      color: var(--ink-ivory-soft);
+      margin-top: 2px;
+    }
+
+    .dlg-head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dlg-close-btn {
+      background-color: rgba(250, 246, 240, 0.12);
+      color: var(--ink-ivory);
+      border: 1px solid rgba(250, 246, 240, 0.25);
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dlg-close-btn:hover {
+      background-color: var(--accent-coral);
+      border-color: var(--accent-coral);
+    }
+
+    .dlg-subnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background-color: var(--bg-sand);
+      border-bottom: 1px solid var(--line-warm);
+      flex-wrap: wrap;
+    }
+
+    .dlg-tabs {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dlg-tab-btn {
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-body);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dlg-tab-btn.active {
+      background-color: var(--bg-marine);
+      border-color: var(--bg-marine);
+      color: var(--ink-ivory);
+    }
+
+    .dlg-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Product 2x2 Matrix Inside Catalog Dialog */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .prod-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prod-img-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-sand);
+      overflow: hidden;
+    }
+
+    .prod-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .prod-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .p-badge-dark {
+      background-color: rgba(11, 29, 46, 0.88);
+      color: var(--ink-ivory);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 4px;
+    }
+
+    .p-badge-light {
+      background-color: rgba(253, 251, 247, 0.94);
+      color: var(--ink-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 4px;
+    }
+
+    .prod-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .prod-h4 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.28;
+    }
+
+    .prod-desc {
+      font-size: 13px;
+      color: var(--ink-body);
+      margin-bottom: 12px;
+    }
+
+    .spec-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background-color: var(--bg-sand);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+
+    .spec-tbtn {
+      border: none;
+      background: transparent;
+      color: var(--ink-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .spec-tbtn.active {
+      background-color: var(--bg-surface);
+      color: var(--ink-dark);
+    }
+
+    .spec-panel {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--line-warm);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-k { color: var(--ink-muted); font-weight: 600; }
+    .spec-v { color: var(--ink-dark); font-weight: 700; text-align: right; }
+
+    .prod-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-trial {
+      background-color: var(--bg-surface);
+      color: var(--ink-dark);
+      border: 1px solid var(--line-strong);
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-bulk {
+      background-color: var(--bg-marine);
+      color: var(--ink-ivory);
+      border: none;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-bulk:hover {
+      background-color: var(--accent-coral);
+    }
+
+    /* Craft 3-Card Grid Inside Catalog Dialog */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .craft-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .craft-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .craft-card-body {
+      padding: 16px;
+    }
+
+    .craft-card-body h4 {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .craft-card-body p {
+      font-size: 13px;
+      color: var(--ink-body);
+      margin-bottom: 10px;
+    }
+
+    .craft-metric {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-lagoon);
+      padding-top: 8px;
+      border-top: 1px solid var(--line-warm);
+    }
+
+    /* 24-SKU Directory Table */
+    .sku-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background-color: var(--bg-marine);
+      border-color: var(--bg-marine);
+      color: var(--ink-ivory);
+    }
+
+    .sku-search {
+      min-width: 250px;
+      flex: 0 1 320px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      font-size: 12.5px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+    }
+
+    .sku-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 12.5px;
+    }
+
+    .sku-table th {
+      background-color: var(--bg-marine);
+      color: var(--ink-ivory);
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .sku-table th.num, .sku-table td.num {
+      text-align: right;
+    }
+
+    .sku-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line-warm);
+      vertical-align: middle;
+    }
+
+    .sku-table tr.in-bom {
+      background-color: var(--accent-coral-tint);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .step-b {
+      border: none;
+      background-color: var(--bg-sand);
+      color: var(--ink-dark);
+      width: 26px;
+      height: 26px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .step-b:hover {
+      background-color: var(--accent-coral);
+      color: var(--ink-ivory);
+    }
+
+    .step-v {
+      min-width: 30px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* BOM Calculator Dialog Grid */
+    .bom-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .bom-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .bom-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bkpi {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .bkpi-n {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .bkpi-l {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .util-box {
+      background-color: var(--bg-sand);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+
+    .util-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .util-track {
+      height: 9px;
+      background-color: #DCD3C5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .util-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-lagoon), var(--accent-coral));
+      transition: width 0.2s ease;
+    }
+
+    .bom-lines {
+      max-height: 210px;
+      overflow-y: auto;
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-paper);
+      margin-bottom: 14px;
+    }
+
+    .bom-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--line-warm);
+      font-size: 12px;
+    }
+
+    .bom-line:last-child { border-bottom: none; }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .f-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .f-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-body);
+    }
+
+    .f-group select, .f-group input {
+      padding: 7px 9px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      background-color: var(--bg-surface);
+      color: var(--ink-dark);
+    }
+
+    .rfq-textarea {
+      width: 100%;
+      height: 250px;
+      padding: 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-paper);
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--ink-dark);
+      resize: vertical;
+      margin: 10px 0 12px;
+    }
+
+    .rfq-btns {
+      display: grid;
+      gap: 8px;
+    }
+
+    .btn-wa {
+      background-color: #167A4B;
+      color: var(--ink-ivory);
+      border: none;
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-email {
+      background-color: var(--accent-coral);
+      color: var(--ink-ivory);
+      border: none;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      background-color: var(--bg-sand);
+      color: var(--ink-dark);
+      border: 1px solid var(--line-strong);
+      padding: 9px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Company & QC Dialog */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+    }
+
+    .comp-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .comp-box h4 {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .ms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .ms-card {
+      background-color: var(--bg-marine);
+      color: var(--ink-ivory);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .ms-card strong {
+      font-size: 18px;
+      color: #FF947B;
+      display: block;
+    }
+
+    /* Toast */
+    #toast-banner {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 250;
+      background-color: var(--bg-marine);
+      color: var(--ink-ivory);
+      border-left: 4px solid var(--accent-coral);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    #toast-banner.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .chapter-beat {
+        max-width: 88vw;
+        left: 6vw !important;
+        right: 6vw !important;
+      }
+      .matrix-grid,
+      .craft-grid,
+      .bom-layout,
+      .comp-grid,
+      .form-2col,
+      .ms-grid {
+        grid-template-columns: 1fr;
+      }
+      .bom-kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+<meta name="description" content="SASUPPLY Co., Ltd. (Qingdao, China) — 24 private-label resort swimwear & UPF 50+ sun apparel SKUs: women's bikinis and one-pieces, surf rashguards, men's boardshorts, chiffon cover-ups and packable resort hats. High-recovery 210 GSM GRS-recycled tricot and 75D sheer chiffon; certified to OEKO-TEX Standard 100, BSCI, GRS 4.0, AS/NZS 4399 & AATCC 183 UPF 50+, AQL 2.5. White-label OEM from 100 pcs/design, 260,000 pcs/month locked capacity, 18–25 day bulk delivery, exported via Qingdao & Ningbo. Wade Zuo (+86 15376737107), wade@sasupply.cn.">
+<meta name="keywords" content="private label swimwear OEM, bikini wholesale manufacturer, women's swimwear supplier, surf rashguard manufacturer, boardshorts wholesale, beachwear cover-up, UPF 50+ sun apparel, packable sun hat, GRS recycled swim fabric, OEKO-TEX swimwear, AATCC 183, AS/NZS 4399, tricot swim fabric, chiffon sarong, Qingdao swimwear export, 24 SKU catalogue, SASUPPLY B2B">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1D2E">
+<meta name="msvalidate.01" content="ED25BCA72E66BF6D3EEA49B673D0850A" />
+
+<!-- Open Graph / WhatsApp & LinkedIn B2B Link Preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SASUPPLY XC-09 Swimwear">
+<meta property="og:title" content="SASUPPLY XC-09 · Resort Swimwear & UPF 50+ Sun Apparel OEM, White-Label Bikinis, Rashguards & Boardshorts (24 SKUs)">
+<meta property="og:description" content="24 private-label resort swimwear and UPF 50+ sun apparel SKUs — bikinis, rashguards, boardshorts, cover-ups and hats — printed and exported from Jiaozhou JZ-13 hub via Qingdao/Ningbo.">
+<meta property="og:url" content="https://swimwear.sasupply.cn/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://swimwear.sasupply.cn/" />
+
+<!-- Favicon (zero /favicon.ico 404) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1D2E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family=' -apple-system,Inter,sans-serif' font-weight='800' font-size='26'%3ESA%3C/text%3E%3Ccircle cx='51' cy='14' r='5' fill='%23D44D32'/%3E%3C/svg%3E" />
+
+<!-- B2B Organization Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SA SUPPLY Co., Ltd.",
+  "url": "https://www.sasupply.cn",
+  "email": "wade@sasupply.cn",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Building 179, Huanghe East Road, Huangdao District",
+    "addressLocality": "Qingdao",
+    "addressRegion": "Shandong",
+    "addressCountry": "CN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "name": "Wade Zuo",
+    "telephone": "+86-15376737107",
+    "email": "wade@sasupply.cn",
+    "availableLanguage": ["English", "Chinese"]
+  }
+}
+</script>
+
+<!-- Lazy-loaded GA4 (loaded on first interaction / idle) -->
+<script>(function(){var L=false,ID='G-E3W0KF3RV5';function load(){if(L)return;L=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID,{send_page_view:true});}['pointerdown','keydown','scroll'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});if('requestIdleCallback'in window){requestIdleCallback(function(){setTimeout(load,1500)},{timeout:5000})}else{setTimeout(load,2000)}})();</script>
+  </head>
+<body>
+  <!-- Scroll Track Driving Progress p in [0, 1] -->
+  <div id="scroll-track" aria-hidden="true"></div>
+
+  <!-- Fixed Multi-Plane 2.5D Stage -->
+  <main id="fixed-stage">
+    <div id="stage-169">
+      <!-- Scene 1: Opening Cover - Oceanfront Infinity Pool 5-Form Lineup -->
+      <section id="scene-1" class="scene-stack is-active" aria-label="Resort Swimwear Capsule Cover">
+        <img id="img-s1-scene" class="plane-img z-scene" data-slot="s1-scene" src="assets/layers/s1-scene.webp" alt="Golden hour oceanfront infinity pool resort terrace" />
+        <div id="cover-title-layer" class="z-cover-title">
+          <h1 class="cover-giant-word" data-i18n="coverWord">RESORT SWIM</h1>
+        </div>
+        <img id="img-s1-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s1-mid" src="assets/layers/s1-mid.webp" alt="Five headless linen swimwear forms showcasing white-label resort capsule" />
+        <img id="img-s1-near" class="plane-img z-near" data-slot="s1-near" src="assets/layers/s1-near.webp" alt="Sunlit foreground tropical palm fronds and bougainvillea" />
+      </section>
+
+      <!-- Scene 2: Coastal Movement, Sculpted Cutouts & Sheer Sarongs -->
+      <section id="scene-2" class="scene-stack" aria-label="Coastal Movement and Sheer Sarong Sets">
+        <img id="img-s2-scene" class="plane-img z-scene" data-slot="s2-scene" src="assets/layers/s2-scene.webp" alt="Resort swimwear worn in coastal motion along sunlit stone walkway" />
+        <img id="img-s2-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s2-mid" src="assets/layers/s2-mid.webp" alt="Travertine stone ledge with frosted swimwear pouches and floral swatches" />
+        <img id="img-s2-near" class="plane-img z-near" data-slot="s2-near" src="assets/layers/s2-near.webp" alt="Foreground sunlit bougainvillea blossoms" />
+      </section>
+
+      <!-- Scene 3: Mediterranean Showroom - Certified UPF 50+ Sun Apparel & Packable Hats -->
+      <section id="scene-3" class="scene-stack" aria-label="Certified UPF 50+ Cooling Hoodies and Packable Sun Hats">
+        <img id="img-s3-scene" class="plane-img z-scene" data-slot="s3-scene" src="assets/layers/s3-scene.webp" alt="Sunlit Mediterranean resort showroom with Venetian plaster wall and ocean windows" />
+        <img id="img-s3-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s3-mid" src="assets/layers/s3-mid.webp" alt="Travertine showroom counter displaying UPF 50+ zip hoodies and scarf sun hats" />
+        <img id="img-s3-near" class="plane-img z-near" data-slot="s3-near" src="assets/layers/s3-near.webp" alt="Foreground sunlit indoor palm leaves" />
+      </section>
+
+      <!-- Scene 4: XC-09 Workshop - 1.2mm Ferrous Conveyor Needle Detection -->
+      <section id="scene-4" class="scene-stack" aria-label="Conveyor Needle Detection and 4-Needle 6-Thread Production">
+        <img id="img-s4-scene" class="plane-img z-scene" data-slot="s4-scene" src="assets/layers/s4-scene.webp" alt="XC-09 swimwear workshop conveyor needle detection machine and bulk racks" />
+        <img id="img-s4-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s4-mid" src="assets/layers/s4-mid.webp" alt="Inspection cart stacked with frosted zipper pouches of tropical swimwear" />
+        <img id="img-s4-near" class="plane-img z-near" data-slot="s4-near" src="assets/layers/s4-near.webp" alt="Foreground garment rack with coral and floral printed swimsuits" />
+      </section>
+
+      <!-- Scene 5: Finale - Qingdao JZ-13 Consolidation Hub & Direct OEM Desk -->
+      <section id="scene-5" class="scene-stack" aria-label="Qingdao JZ-13 Consolidation Hub and Direct Container BOM">
+        <img id="img-s5-scene" class="plane-img z-scene" data-slot="s5-scene" src="assets/layers/s5-scene.webp" alt="Qingdao JZ-13 export consolidation bay with stretch-wrapped plain kraft pallets" />
+        <img id="img-s5-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s5-mid" src="assets/layers/s5-mid.webp" alt="Export sample table with frosted swimwear pouches, swatch fan and plain kraft box" />
+        <img id="img-s5-near" class="plane-img z-near" data-slot="s5-near" src="assets/layers/s5-near.webp" alt="Foreground stretch-wrapped plain kraft cartons on wooden export pallet" />
+      </section>
+
+      <!-- Physical One-Way Transition Props -->
+      <img id="wipe-pier-layer" class="plane-img" data-slot="wipe-pier" src="assets/layers/wipe-pier.webp" alt="" aria-hidden="true" />
+      <div id="wipe-doors-layer" aria-hidden="true">
+        <img id="door-left-img" class="door-panel door-left" data-slot="door-left" src="assets/layers/door-left.webp" alt="" />
+        <img id="door-right-img" class="door-panel door-right" data-slot="door-right" src="assets/layers/door-right.webp" alt="" />
+      </div>
+    </div>
+  </main>
+
+  <!-- Chapter Copy Pockets (Zero Eyebrows, Zero Numbering, Feathered Radial Contrast) -->
+  <div id="copy-overlay">
+    <!-- Beat 2 -->
+    <article id="beat-2" class="chapter-beat veil-light beat-pos-right-top">
+      <h2 class="beat-h2" data-i18n="b2Title">Cut to flatter in motion.</h2>
+      <p class="beat-p" data-i18n="b2Body">High-recovery 210 GSM GRS-recycled tricot holds sculpted O-ring plunges, 3D puckered crinkle, and high-leg lines through 50 hours of pool chlorine, paired with color-matched 75D sheer chiffon sarongs.</p>
+      <div class="beat-actions">
+        <button type="button" class="btn-stage-primary" onclick="openCatalogDialog('capsules')" data-i18n="b2Btn1">Explore Swim &amp; Sarong Capsules</button>
+        <button type="button" class="btn-stage-ghost-dark" onclick="openCatalogDialog('craft')" data-i18n="b2Btn2">Textile Craft Specs</button>
+      </div>
+    </article>
+
+    <!-- Beat 3 -->
+    <article id="beat-3" class="chapter-beat veil-light beat-pos-left-mid">
+      <h2 class="beat-h2" data-i18n="b3Title">Certified sun protection built for water.</h2>
+      <p class="beat-p" data-i18n="b3Body">Lab-verified to AS/NZS 4399 and AATCC 183 UPF 50+ blocking over 98.5 percent of UV rays, spanning four-needle flatlock surf sunsuits, 145 GSM cooling zip hoodies, and packable scarf-trimmed resort hats.</p>
+      <div class="beat-actions">
+        <button type="button" class="btn-stage-primary" onclick="openCatalogDialog('skus', 'upf-gear')" data-i18n="b3Btn1">Inspect UPF 50+ &amp; Hat Line</button>
+        <button type="button" class="btn-stage-ghost-dark" onclick="openCatalogDialog('skus', 'rashguard')" data-i18n="b3Btn2">Surf Rashguard Carton Specs</button>
+      </div>
+    </article>
+
+    <!-- Beat 4 -->
+    <article id="beat-4" class="chapter-beat veil-light beat-pos-left-top">
+      <h2 class="beat-h2" data-i18n="b4Title">Every sealed pouch clears needle detection.</h2>
+      <p class="beat-p" data-i18n="b4Body">Backed by 260,000-piece monthly locked capacity and 18 to 25 day bulk delivery. Every garment is sealed in a frosted zipper pouch, cleared through 1.2mm ferrous conveyor detection, and audited to AQL 2.5.</p>
+      <div class="beat-actions">
+        <button type="button" class="btn-stage-primary" onclick="openCatalogDialog('skus', 'all')" data-i18n="b4Btn1">Open 24-SKU Carton Directory</button>
+        <button type="button" class="btn-stage-ghost-dark" onclick="openCompanyDialog()" data-i18n="b4Btn2">30/40/30 QC Safeguards</button>
+      </div>
+    </article>
+
+    <!-- Beat 5 Finale -->
+    <article id="beat-5" class="chapter-beat beat-dark-theme beat-pos-finale">
+      <h2 class="beat-h2" data-i18n="b5Title">Consolidate your resort capsule ex-Qingdao.</h2>
+      <p class="beat-p" data-i18n="b5Body">Combine trial assortments or full 20GP and 40HQ containers across 24 white-label SKUs at our self-operated 1,600 m2 Jiaozhou JZ-13 hub, 35 minutes from Qingdao Port. Direct factory desk: Wade Zuo (+86 15376737107 · wade@sasupply.cn).</p>
+      <div class="beat-actions">
+        <button type="button" class="btn-stage-primary" onclick="openBomDialog()" data-i18n="b5Btn1">Configure Trial / 20GP / 40HQ BOM</button>
+        <button type="button" class="btn-stage-ghost-light" onclick="openCatalogDialog('capsules')" data-i18n="b5Btn2">4 Core Capsules &amp; 24 SKUs</button>
+        <button type="button" class="btn-stage-ghost-light" onclick="openCompanyDialog()" data-i18n="b5Btn3">Corporate &amp; JZ-13 Hub</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Bar-Free Transparent Corner Anchors (Hidden at p = 0) -->
+  <header id="corner-chrome">
+    <button type="button" class="corner-wordmark" onclick="jumpToProgress(0)" data-i18n="cornerBrand">SASUPPLY · XC-09 | Resort Swim &amp; UPF 50+ OEM</button>
+
+    <div class="corner-actions">
+      <button type="button" class="corner-btn" onclick="openCatalogDialog('capsules')" data-i18n="cornerCatalog">Capsules &amp; 24-SKU</button>
+      <button type="button" class="corner-btn corner-btn-coral tabular" onclick="openBomDialog()">
+        <span data-i18n="cornerBom">BOM &amp; RFQ:</span>
+        <span id="corner-bom-count">8 Ctns</span>
+      </button>
+      <button type="button" class="corner-btn" onclick="openCompanyDialog()" data-i18n="cornerCompany">QC &amp; JZ-13</button>
+      <div class="lang-pill" role="group" aria-label="Language Switcher">
+        <button type="button" id="lang-en-btn" class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button type="button" id="lang-zh-btn" class="lang-btn" onclick="setLang('zh')">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle Right-Edge Scene Dots (Hidden at p = 0) -->
+  <nav id="chapter-rail" aria-label="Scene Progress">
+    <button type="button" class="rail-dot active" onclick="jumpToProgress(0.00)" aria-label="Cover"></button>
+    <button type="button" class="rail-dot" onclick="jumpToProgress(0.30)" aria-label="Resort Swimwear"></button>
+    <button type="button" class="rail-dot" onclick="jumpToProgress(0.52)" aria-label="UPF 50+ Apparel and Hats"></button>
+    <button type="button" class="rail-dot" onclick="jumpToProgress(0.74)" aria-label="Needle-Detection Workshop"></button>
+    <button type="button" class="rail-dot" onclick="jumpToProgress(0.96)" aria-label="Qingdao JZ-13 Consolidation Finale"></button>
+  </nav>
+
+  <!-- Native Dialog 1: Core White-Label Capsules, Textile Craft & 24-SKU Master Carton Directory -->
+  <dialog id="dlg-catalog" class="b2b-dialog" aria-labelledby="dlg-cat-title">
+    <div class="dlg-shell">
+      <div class="dlg-header">
+        <div class="dlg-title-wrap">
+          <h3 id="dlg-cat-title" data-i18n="dlgCatTitle">XC-09 White-Label Resort Swimwear &amp; UPF 50+ Specification Showroom</h3>
+          <p data-i18n="dlgCatSub">OEKO-TEX Standard 100 · BSCI · GRS 4.0 Recycled · AS/NZS 4399 UPF 50+ · 260,000 Garments/Mo</p>
+        </div>
+        <div class="dlg-head-right">
+          <button type="button" class="btn-stage-primary tabular" onclick="switchToBomFromCatalog()">
+            <span data-i18n="goToBomBtn">Open BOM Calculator</span>
+            (<span id="dlg-bom-badge">8 Ctns</span>)
+          </button>
+          <button type="button" class="dlg-close-btn" onclick="closeDialog('dlg-catalog')" data-i18n="btnClose">Close</button>
+        </div>
+      </div>
+
+      <div class="dlg-subnav">
+        <div class="dlg-tabs">
+          <button type="button" id="ctab-capsules" class="dlg-tab-btn active" onclick="setCatalogTab('capsules')" data-i18n="tabCapsules">4 Core White-Label Capsules</button>
+          <button type="button" id="ctab-skus" class="dlg-tab-btn" onclick="setCatalogTab('skus')" data-i18n="tabSkus">24-SKU Master Carton Directory</button>
+          <button type="button" id="ctab-craft" class="dlg-tab-btn" onclick="setCatalogTab('craft')" data-i18n="tabCraft">Textile &amp; Print Engineering</button>
+        </div>
+        <span style="font-size:12px;color:var(--ink-muted);font-weight:600;" data-i18n="dlgCatHint">All SKUs pack in 0.16mm frosted zipper pouches inside plain unprinted 5-ply kraft cartons.</span>
+      </div>
+
+      <div class="dlg-body">
+        <!-- View A: 2x2 Flagship White-Label Capsules -->
+        <div id="cview-capsules">
+          <div class="matrix-grid" id="flagship-matrix-container"></div>
+        </div>
+
+        <!-- View B: 24-SKU Searchable & Category-Filterable Table -->
+        <div id="cview-skus" class="is-hidden">
+          <div class="sku-filter-bar">
+            <div class="cat-pills" id="sku-cat-pills">
+              <button type="button" class="cat-pill active" data-cat="all" onclick="filterSkus('all')" data-i18n="catAll">All 24 SKUs</button>
+              <button type="button" class="cat-pill" data-cat="swimwear" onclick="filterSkus('swimwear')" data-i18n="catSwim">Women's Swimwear (7)</button>
+              <button type="button" class="cat-pill" data-cat="rashguard" onclick="filterSkus('rashguard')" data-i18n="catRash">Surf Rashguards (6)</button>
+              <button type="button" class="cat-pill" data-cat="family" onclick="filterSkus('family')" data-i18n="catFamily">Couples &amp; Family (5)</button>
+              <button type="button" class="cat-pill" data-cat="upf-gear" onclick="filterSkus('upf-gear')" data-i18n="catUpf">UPF 50+ Apparel &amp; Hats (6)</button>
+            </div>
+            <input type="search" id="sku-search-input" class="sku-search" oninput="handleSkuSearch(this.value)" placeholder="Search SKU, O-ring, sarong, crinkle, UPF 50+, GSM..." aria-label="Search 24 SKUs" />
+          </div>
+
+          <div class="table-wrap">
+            <table class="sku-table tabular">
+              <thead>
+                <tr>
+                  <th data-i18n="thSku">SKU Code</th>
+                  <th data-i18n="thName">Silhouette &amp; Set Configuration</th>
+                  <th data-i18n="thFabric">Fabric Base &amp; Rating</th>
+                  <th data-i18n="thRatio">Size Ratio Pack</th>
+                  <th class="num" data-i18n="thPcs">Pcs / Ctn</th>
+                  <th class="num" data-i18n="thDim">Carton (cm) / CBM</th>
+                  <th class="num" data-i18n="thGw">G.W. (kg)</th>
+                  <th class="num" data-i18n="thMoq">MOQ</th>
+                  <th class="num" data-i18n="thBom">BOM Ctns</th>
+                </tr>
+              </thead>
+              <tbody id="sku-table-body"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:10px;font-size:12px;color:var(--ink-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span id="sku-showing-count">Showing 24 of 24 export SKUs</span>
+            <span data-i18n="tableFootNote">Click + on any row to stage cartons directly into your LCL / 20GP / 40HQ container BOM.</span>
+          </div>
+        </div>
+
+        <!-- View C: 3-Card Resort Textile Craft Showcase -->
+        <div id="cview-craft" class="is-hidden">
+          <div class="craft-grid">
+            <article class="craft-card">
+              <img data-slot="slot-03" src="assets/cards/slot-03.webp" alt="Resort on-body drape and wet stretch recovery" />
+              <div class="craft-card-body">
+                <h4 data-i18n="craft1Title">High-Leg Contour Fit &amp; Zero-Sag Wet Recovery</h4>
+                <p data-i18n="craft1Text">205-220 GSM high-gauge recycled polyamide blended with 20% chlorine-resistant elastane retains 94%+ modulus recovery after 50 hours in pool chlorine and salt water.</p>
+                <div class="craft-metric" data-i18n="craft1Spec">ISO 105-E03 Chlorinated Pool Fastness Grade 4.5</div>
+              </div>
+            </article>
+            <article class="craft-card">
+              <img data-slot="slot-04" src="assets/cards/slot-04.webp" alt="3D puckered crinkle jacquard and hand crochet shell bikini" />
+              <div class="craft-card-body">
+                <h4 data-i18n="craft2Title">3D Puckered Crinkle Jacquard &amp; Resort Crochet</h4>
+                <p data-i18n="craft2Text">245 GSM three-dimensional seersucker crinkle weave and quick-dry mercerized crochet knits finished with zero-corrosion resin O-rings and natural shell cord tips.</p>
+                <div class="craft-metric" data-i18n="craft2Spec">Salt-Safe Non-Heating Acetal &amp; Natural Shell Trims</div>
+              </div>
+            </article>
+            <article class="craft-card">
+              <img data-slot="slot-05" src="assets/cards/slot-05.webp" alt="Couples matching boardshorts and women bikini cover-up shirt" />
+              <div class="craft-card-body">
+                <h4 data-i18n="craft3Title">Synchronized Couples &amp; Family Print Grading</h4>
+                <p data-i18n="craft3Text">Spectrophotometer-calibrated digital print profiles hold Delta-E under 0.8 across women's swim tricot, 75D sheer chiffon cover-ups, and men's 135 GSM peached quick-dry taslan.</p>
+                <div class="craft-metric" data-i18n="craft3Spec">Cross-Fabric Color Tolerance Delta-E &lt; 0.8</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog 2: Interactive Trial / 20GP / 40HQ Container BOM & Zero-Asterisk RFQ -->
+  <dialog id="dlg-bom" class="b2b-dialog" aria-labelledby="dlg-bom-title">
+    <div class="dlg-shell">
+      <div class="dlg-header">
+        <div class="dlg-title-wrap">
+          <h3 id="dlg-bom-title" data-i18n="bomTitle">Interactive Trial / 20GP / 40HQ Container BOM &amp; Direct RFQ Desk</h3>
+          <p data-i18n="bomSub">Generates a clean zero-asterisk plain-text specification sheet for WhatsApp (+86 15376737107) or Email (wade@sasupply.cn)</p>
+        </div>
+        <div class="dlg-head-right">
+          <button type="button" class="dlg-close-btn" onclick="switchToCatalogFromBom()" data-i18n="btnAddMoreSkus">+ Add / Edit 24 SKUs</button>
+          <button type="button" class="dlg-close-btn" onclick="closeDialog('dlg-bom')" data-i18n="btnClose">Close</button>
+        </div>
+      </div>
+
+      <div class="dlg-subnav">
+        <div class="dlg-tabs">
+          <button type="button" class="dlg-tab-btn" onclick="loadBomPreset('trial')" data-i18n="presetTrial">Resort Trial Mix (8 Ctns)</button>
+          <button type="button" class="dlg-tab-btn" onclick="loadBomPreset('20gp')" data-i18n="preset20">20GP Retail Load (360 Ctns)</button>
+          <button type="button" class="dlg-tab-btn" onclick="loadBomPreset('40hq')" data-i18n="preset40">40HQ Distributor Load (860 Ctns)</button>
+          <button type="button" class="dlg-tab-btn" onclick="clearBom()" data-i18n="presetClear">Clear BOM</button>
+        </div>
+        <div class="dlg-tabs">
+          <button type="button" id="cmode-lcl" class="dlg-tab-btn active" onclick="setContainerMode('lcl')" data-i18n="modeLcl">JZ-13 LCL (&lt;15 CBM)</button>
+          <button type="button" id="cmode-20gp" class="dlg-tab-btn" onclick="setContainerMode('20gp')" data-i18n="mode20">20GP (28.0 CBM)</button>
+          <button type="button" id="cmode-40hq" class="dlg-tab-btn" onclick="setContainerMode('40hq')" data-i18n="mode40">40HQ (68.0 CBM)</button>
+        </div>
+      </div>
+
+      <div class="dlg-body">
+        <div class="bom-layout">
+          <div class="bom-card">
+            <div class="bom-kpis tabular">
+              <div class="bkpi">
+                <div class="bkpi-n" id="stat-cartons">0</div>
+                <div class="bkpi-l" data-i18n="statCtnsLbl">Master Cartons</div>
+              </div>
+              <div class="bkpi">
+                <div class="bkpi-n" id="stat-pcs">0</div>
+                <div class="bkpi-l" data-i18n="statPcsLbl">Total Units / Sets</div>
+              </div>
+              <div class="bkpi">
+                <div class="bkpi-n" id="stat-cbm">0.00</div>
+                <div class="bkpi-l" data-i18n="statCbmLbl">Volume (CBM)</div>
+              </div>
+              <div class="bkpi">
+                <div class="bkpi-n" id="stat-gw">0</div>
+                <div class="bkpi-l" data-i18n="statGwLbl">Gross Weight (kg)</div>
+              </div>
+            </div>
+
+            <div class="util-box tabular">
+              <div class="util-top">
+                <span id="util-target-label">Target: JZ-13 LCL / Trial Consolidation (15.0 CBM Ref)</span>
+                <span id="util-pct-label">0.0%</span>
+              </div>
+              <div class="util-track"><div id="util-fill-bar" class="util-bar"></div></div>
+              <div id="util-advice-text" style="font-size:11.5px;color:var(--ink-body);margin-top:6px;"></div>
+            </div>
+
+            <div id="bom-selected-list" class="bom-lines tabular"></div>
+
+            <div class="form-2col">
+              <div class="f-group">
+                <label for="opt-market" data-i18n="lblMarket">Destination Market &amp; Compliance</label>
+                <select id="opt-market" onchange="refreshInquiryText()">
+                  <option value="US / Canada (FTC Care &amp; AATCC 183 UPF 50+)" data-i18n="mktUs">US / Canada (FTC Care &amp; AATCC 183 UPF 50+)</option>
+                  <option value="Australia / NZ (AS/NZS 4399:2020 UPF 50+)" data-i18n="mktAu">Australia / NZ (AS/NZS 4399:2020 UPF 50+)</option>
+                  <option value="Europe / UK (REACH, OEKO-TEX 100 &amp; EN 13758)" data-i18n="mktEu">Europe / UK (REACH, OEKO-TEX 100 &amp; EN 13758)</option>
+                  <option value="Resort Boutique / Multi-Region Assortment" data-i18n="mktResort">Resort Boutique / Multi-Region Assortment</option>
+                </select>
+              </div>
+              <div class="f-group">
+                <label for="opt-grading" data-i18n="lblGrading">Size Run &amp; Ratio Pack Standard</label>
+                <select id="opt-grading" onchange="refreshInquiryText()">
+                  <option value="US/AU Standard XS-S-M-L-XL (1:2:3:2:1)" data-i18n="grdUs">US/AU Standard XS-S-M-L-XL (1:2:3:2:1)</option>
+                  <option value="EU Sizing 34-36-38-40-42 (1:2:3:2:1)" data-i18n="grdEu">EU Sizing 34-36-38-40-42 (1:2:3:2:1)</option>
+                  <option value="Extended Curve S-XL + 1X-3X Custom Ratio" data-i18n="grdPlus">Extended Curve S-XL + 1X-3X Custom Ratio</option>
+                  <option value="Solid-Size per Polybag / Custom Retailer Pack" data-i18n="grdSolid">Solid-Size per Polybag / Custom Retailer Pack</option>
+                </select>
+              </div>
+              <div class="f-group">
+                <label for="opt-trim" data-i18n="lblTrim">Private-Label Branding &amp; Packaging</label>
+                <select id="opt-trim" onchange="refreshInquiryText()">
+                  <option value="Custom Heat-Transfer Label + Frosted Zip Pouch + Liner" data-i18n="trmStd">Custom Heat-Transfer Label + Frosted Zip Pouch + Liner</option>
+                  <option value="100% Blank White-Label Ready for Local Relabeling" data-i18n="trmBlank">100% Blank White-Label Ready for Local Relabeling</option>
+                  <option value="Custom Print Strike-Off + Hangtag + Branded Zip Pouch" data-i18n="trmFull">Custom Print Strike-Off + Hangtag + Branded Zip Pouch</option>
+                </select>
+              </div>
+              <div class="f-group">
+                <label for="opt-incoterm" data-i18n="lblIncoterm">Trade Term &amp; Consolidation</label>
+                <select id="opt-incoterm" onchange="refreshInquiryText()">
+                  <option value="FOB Qingdao (30/40/30 Milestone Settlement)" data-i18n="incFob">FOB Qingdao (30/40/30 Milestone Settlement)</option>
+                  <option value="CIF Destination Port (Consolidated at JZ-13 Hub)" data-i18n="incCif">CIF Destination Port (Consolidated at JZ-13 Hub)</option>
+                  <option value="DDP Door-to-Warehouse (US / EU / AU Cleared)" data-i18n="incDdp">DDP Door-to-Warehouse (US / EU / AU Cleared)</option>
+                </select>
+              </div>
+              <div class="f-group">
+                <label for="opt-buyer" data-i18n="lblBuyer">Company / Buyer Name &amp; Destination Port</label>
+                <input type="text" id="opt-buyer" oninput="refreshInquiryText()" placeholder="e.g. Pacific Sunwear Imports - Los Angeles / Sydney" />
+              </div>
+              <div class="f-group">
+                <label for="opt-window" data-i18n="lblWindow">Target Ex-Factory / Ship Window</label>
+                <input type="text" id="opt-window" oninput="refreshInquiryText()" placeholder="e.g. Counter samples in 10d, bulk ship next month" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bom-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:14px;" data-i18n="bomRightTitle">Plain-Text RFQ Sheet (Zero-Asterisk Format)</strong>
+              <span id="bom-sku-badge" style="font-size:12px;font-weight:700;color:var(--accent-coral);">4 SKUs Active</span>
+            </div>
+            <textarea id="inquiry-preview-text" class="rfq-textarea" readonly aria-label="Plain Text RFQ Preview"></textarea>
+            <div class="rfq-btns">
+              <button type="button" class="btn-wa" onclick="sendWhatsAppInquiry()" data-i18n="btnSendWa">Send BOM via WhatsApp (+86 15376737107)</button>
+              <button type="button" class="btn-email" onclick="sendEmailInquiry()" data-i18n="btnSendMail">Send BOM via Email (wade@sasupply.cn)</button>
+              <button type="button" class="btn-copy" onclick="copyPlainInquiry()" data-i18n="btnCopyText">Copy Plain-Text BOM Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog 3: Corporate Baseline, 4-Stage Needle-QC & JZ-13 Consolidation Hub -->
+  <dialog id="dlg-company" class="b2b-dialog" aria-labelledby="dlg-comp-title">
+    <div class="dlg-shell">
+      <div class="dlg-header">
+        <div class="dlg-title-wrap">
+          <h3 id="dlg-comp-title" data-i18n="compDlgTitle">SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd.</h3>
+          <p data-i18n="compDlgSub">Facility XC-09 Swimwear &amp; UPF 50+ Base · Jiaozhou JZ-13 1,600 m2 Self-Operated Consolidation Hub</p>
+        </div>
+        <div class="dlg-head-right">
+          <button type="button" class="dlg-close-btn" onclick="closeDialog('dlg-company')" data-i18n="btnClose">Close</button>
+        </div>
+      </div>
+
+      <div class="dlg-body">
+        <div class="comp-grid">
+          <div class="comp-box">
+            <img data-slot="slot-02" src="assets/cards/slot-02.webp" alt="XC-09 Conveyor Needle Detection and Export Pallet Packing" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:14px;" />
+            <h4 data-i18n="qcTitle">30 / 40 / 30 Milestone Buyer-Protection Settlement</h4>
+            <p style="font-size:13px;color:var(--ink-body);" data-i18n="qcDesc">Every sealed frosted garment pouch clears 1.2mm ferrous conveyor needle detection before palletizing into flat-closed unprinted kraft master cartons for JZ-13 loading.</p>
+            <div class="ms-grid tabular">
+              <div class="ms-card">
+                <strong>30%</strong>
+                <div style="font-size:12px;font-weight:700;margin-top:3px;" data-i18n="ms1Title">Yarn &amp; Print Lock</div>
+                <div style="font-size:11px;color:var(--ink-ivory-soft);margin-top:3px;" data-i18n="ms1Desc">Locks GRS yarn lot, digital wet-print strike-offs &amp; graded PP sample set</div>
+              </div>
+              <div class="ms-card">
+                <strong>40%</strong>
+                <div style="font-size:12px;font-weight:700;margin-top:3px;" data-i18n="ms2Title">AQL 2.5 &amp; UPF Report</div>
+                <div style="font-size:11px;color:var(--ink-ivory-soft);margin-top:3px;" data-i18n="ms2Desc">Payable after 1.2mm needle-detection log &amp; on-site AQL 2.5 inspection pass</div>
+              </div>
+              <div class="ms-card">
+                <strong>30%</strong>
+                <div style="font-size:12px;font-weight:700;margin-top:3px;" data-i18n="ms3Title">JZ-13 Loading &amp; B/L</div>
+                <div style="font-size:11px;color:var(--ink-ivory-soft);margin-top:3px;" data-i18n="ms3Desc">Full-process container loading video at JZ-13 hub &amp; Ocean B/L copy</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comp-box">
+            <h4 data-i18n="qcStepsHeading">In-Line Textile Quality Protocol</h4>
+            <div id="qc-steps-container" style="display:grid;gap:10px;margin-bottom:18px;"></div>
+
+            <h4 data-i18n="footContactH">Corporate Baseline &amp; Direct Export Contact</h4>
+            <ul style="list-style:none;display:grid;gap:7px;font-size:12.5px;color:var(--ink-body);">
+              <li data-i18n="footEntityH">Entity: SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd.</li>
+              <li data-i18n="footAddr">Office: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China</li>
+              <li data-i18n="footHub">Warehouse: JZ-13 Self-Operated 1,600 m2 Export Consolidation Hub, Jiaozhou, Qingdao (35 mins to Qianwan Port)</li>
+              <li data-i18n="footDirector">Sales Director: Wade Zuo</li>
+              <li>WhatsApp: <a href="https://wa.me/8615376737107" target="_blank" rel="noopener" style="color:var(--accent-coral);font-weight:700;">+86 15376737107</a></li>
+              <li>Email: <a href="mailto:wade@sasupply.cn" style="color:var(--accent-coral);font-weight:700;">wade@sasupply.cn</a> (Backup: <a href="mailto:base@sasupply.cn" style="color:var(--accent-lagoon);">base@sasupply.cn</a>)</li>
+              <li>Portal: <a href="https://www.sasupply.cn" target="_blank" rel="noopener" style="color:var(--accent-lagoon);font-weight:700;">https://www.sasupply.cn</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    /* Deterministic URL Query Hooks (?p=0..1, ?screenshot=1, ?reducedMotion=1) */
+    var urlParams = new URLSearchParams(window.location.search);
+    var qaScreenshotMode = urlParams.get("screenshot") === "1";
+    var qaFixedP = urlParams.has("p") ? Math.max(0, Math.min(1, parseFloat(urlParams.get("p")) || 0)) : null;
+    var prefersReducedMotion = (urlParams.get("reducedMotion") === "1") ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var hasFinePointer = !prefersReducedMotion && window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+
+    var currentLang = "en";
+    var currentSkuCat = "all";
+    var currentSkuQuery = "";
+    var currentContainerMode = "lcl";
+    var prodTabState = { 0: 0, 1: 0, 2: 0, 3: 0 };
+    var bomState = {
+      "XC09-OP01": 2,
+      "XC09-BK04": 2,
+      "XC09-RG08": 2,
+      "XC09-SH19": 2
+    };
+    var toastTimer = null;
+
+    /* Scroll & Pointer State */
+    var targetP = 0;
+    var smoothP = 0;
+    var pointerX = 0;
+    var pointerY = 0;
+    var smoothPtrX = 0;
+    var smoothPtrY = 0;
+    var hoverTopEdge = false;
+
+    var I18N = {
+      en: {
+        coverSub: "SASUPPLY XC-09 · XINGCHENG & QINGDAO EXPORT BASE",
+        coverWord: "RESORT SWIM",
+        cornerBrand: "SASUPPLY · XC-09 | Resort Swim & UPF 50+ OEM",
+        cornerCatalog: "Capsules & 24-SKU",
+        cornerBom: "BOM & RFQ:",
+        cornerCompany: "QC & JZ-13",
+        b2Title: "Cut to flatter in motion.",
+        b2Body: "High-recovery 210 GSM GRS-recycled tricot holds sculpted O-ring plunges, 3D puckered crinkle, and high-leg lines through 50 hours of pool chlorine, paired with color-matched 75D sheer chiffon sarongs.",
+        b2Btn1: "Explore Swim & Sarong Capsules",
+        b2Btn2: "Textile Craft Specs",
+        b3Title: "Certified sun protection built for water.",
+        b3Body: "Lab-verified to AS/NZS 4399 and AATCC 183 UPF 50+ blocking over 98.5 percent of UV rays, spanning four-needle flatlock surf sunsuits, 145 GSM cooling zip hoodies, and packable scarf-trimmed resort hats.",
+        b3Btn1: "Inspect UPF 50+ & Hat Line",
+        b3Btn2: "Surf Rashguard Carton Specs",
+        b4Title: "Every sealed pouch clears needle detection.",
+        b4Body: "Backed by 260,000-piece monthly locked capacity and 18 to 25 day bulk delivery. Every garment is sealed in a frosted zipper pouch, cleared through 1.2mm ferrous conveyor detection, and audited to AQL 2.5.",
+        b4Btn1: "Open 24-SKU Carton Directory",
+        b4Btn2: "30/40/30 QC Safeguards",
+        b5Title: "Consolidate your resort capsule ex-Qingdao.",
+        b5Body: "Combine trial assortments or full 20GP and 40HQ containers across 24 white-label SKUs at our self-operated 1,600 m2 Jiaozhou JZ-13 hub, 35 minutes from Qingdao Port. Direct factory desk: Wade Zuo (+86 15376737107 · wade@sasupply.cn).",
+        b5Btn1: "Configure Trial / 20GP / 40HQ BOM",
+        b5Btn2: "4 Core Capsules & 24 SKUs",
+        b5Btn3: "Corporate & JZ-13 Hub",
+        dlgCatTitle: "XC-09 White-Label Resort Swimwear & UPF 50+ Specification Showroom",
+        dlgCatSub: "OEKO-TEX Standard 100 · BSCI · GRS 4.0 Recycled · AS/NZS 4399 UPF 50+ · 260,000 Garments/Mo",
+        goToBomBtn: "Open BOM Calculator",
+        btnClose: "Close",
+        tabCapsules: "4 Core White-Label Capsules",
+        tabSkus: "24-SKU Master Carton Directory",
+        tabCraft: "Textile & Print Engineering",
+        dlgCatHint: "All SKUs pack in 0.16mm frosted zipper pouches inside plain unprinted 5-ply kraft cartons.",
+        catAll: "All 24 SKUs",
+        catSwim: "Women's Swimwear (7)",
+        catRash: "Surf Rashguards (6)",
+        catFamily: "Couples & Family (5)",
+        catUpf: "UPF 50+ Apparel & Hats (6)",
+        searchPlaceholder: "Search SKU, O-ring, sarong, crinkle, UPF 50+, GSM...",
+        thSku: "SKU Code",
+        thName: "Silhouette & Set Configuration",
+        thFabric: "Fabric Base & Rating",
+        thRatio: "Size Ratio Pack",
+        thPcs: "Pcs / Ctn",
+        thDim: "Carton (cm) / CBM",
+        thGw: "G.W. (kg)",
+        thMoq: "MOQ",
+        thBom: "BOM Ctns",
+        tableFootNote: "Click + on any row to stage cartons directly into your LCL / 20GP / 40HQ container BOM.",
+        craft1Title: "High-Leg Contour Fit & Zero-Sag Wet Recovery",
+        craft1Text: "205-220 GSM high-gauge recycled polyamide blended with 20% chlorine-resistant elastane retains 94%+ modulus recovery after 50 hours in pool chlorine and salt water.",
+        craft1Spec: "ISO 105-E03 Chlorinated Pool Fastness Grade 4.5",
+        craft2Title: "3D Puckered Crinkle Jacquard & Resort Crochet",
+        craft2Text: "245 GSM three-dimensional seersucker crinkle weave and quick-dry mercerized crochet knits finished with zero-corrosion resin O-rings and natural shell cord tips.",
+        craft2Spec: "Salt-Safe Non-Heating Acetal & Natural Shell Trims",
+        craft3Title: "Synchronized Couples & Family Print Grading",
+        craft3Text: "Spectrophotometer-calibrated digital print profiles hold Delta-E under 0.8 across women's swim tricot, 75D sheer chiffon cover-ups, and men's 135 GSM peached quick-dry taslan.",
+        craft3Spec: "Cross-Fabric Color Tolerance Delta-E < 0.8",
+        bomTitle: "Interactive Trial / 20GP / 40HQ Container BOM & Direct RFQ Desk",
+        bomSub: "Generates a clean zero-asterisk plain-text specification sheet for WhatsApp (+86 15376737107) or Email (wade@sasupply.cn)",
+        btnAddMoreSkus: "+ Add / Edit 24 SKUs",
+        presetTrial: "Resort Trial Mix (8 Ctns)",
+        preset20: "20GP Retail Load (360 Ctns)",
+        preset40: "40HQ Distributor Load (860 Ctns)",
+        presetClear: "Clear BOM",
+        modeLcl: "JZ-13 LCL (<15 CBM)",
+        mode20: "20GP (28.0 CBM)",
+        mode40: "40HQ (68.0 CBM)",
+        statCtnsLbl: "Master Cartons",
+        statPcsLbl: "Total Units / Sets",
+        statCbmLbl: "Volume (CBM)",
+        statGwLbl: "Gross Weight (kg)",
+        lblMarket: "Destination Market & Compliance",
+        mktUs: "US / Canada (FTC Care & AATCC 183 UPF 50+)",
+        mktAu: "Australia / NZ (AS/NZS 4399:2020 UPF 50+)",
+        mktEu: "Europe / UK (REACH, OEKO-TEX 100 & EN 13758)",
+        mktResort: "Resort Boutique / Multi-Region Assortment",
+        lblGrading: "Size Run & Ratio Pack Standard",
+        grdUs: "US/AU Standard XS-S-M-L-XL (1:2:3:2:1)",
+        grdEu: "EU Sizing 34-36-38-40-42 (1:2:3:2:1)",
+        grdPlus: "Extended Curve S-XL + 1X-3X Custom Ratio",
+        grdSolid: "Solid-Size per Polybag / Custom Retailer Pack",
+        lblTrim: "Private-Label Branding & Packaging",
+        trmStd: "Custom Heat-Transfer Label + Frosted Zip Pouch + Liner",
+        trmBlank: "100% Blank White-Label Ready for Local Relabeling",
+        trmFull: "Custom Print Strike-Off + Hangtag + Branded Zip Pouch",
+        lblIncoterm: "Trade Term & Consolidation",
+        incFob: "FOB Qingdao (30/40/30 Milestone Settlement)",
+        incCif: "CIF Destination Port (Consolidated at JZ-13 Hub)",
+        incDdp: "DDP Door-to-Warehouse (US / EU / AU Cleared)",
+        lblBuyer: "Company / Buyer Name & Destination Port",
+        lblWindow: "Target Ex-Factory / Ship Window",
+        buyerPlaceholder: "e.g. Pacific Sunwear Imports - Los Angeles / Sydney",
+        windowPlaceholder: "e.g. Counter samples in 10d, bulk ship next month",
+        bomRightTitle: "Plain-Text RFQ Sheet (Zero-Asterisk Format)",
+        btnSendWa: "Send BOM via WhatsApp (+86 15376737107)",
+        btnSendMail: "Send BOM via Email (wade@sasupply.cn)",
+        btnCopyText: "Copy Plain-Text BOM Inquiry",
+        compDlgTitle: "SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd.",
+        compDlgSub: "Facility XC-09 Swimwear & UPF 50+ Base · Jiaozhou JZ-13 1,600 m2 Self-Operated Consolidation Hub",
+        qcTitle: "30 / 40 / 30 Milestone Buyer-Protection Settlement",
+        qcDesc: "Every sealed frosted garment pouch clears 1.2mm ferrous conveyor needle detection before palletizing into flat-closed unprinted kraft master cartons for JZ-13 loading.",
+        ms1Title: "Yarn & Print Lock",
+        ms1Desc: "Locks GRS yarn lot, digital wet-print strike-offs & graded PP sample set",
+        ms2Title: "AQL 2.5 & UPF Report",
+        ms2Desc: "Payable after 1.2mm needle-detection log & on-site AQL 2.5 inspection pass",
+        ms3Title: "JZ-13 Loading & B/L",
+        ms3Desc: "Full-process container loading video at JZ-13 hub & Ocean B/L copy",
+        qcStepsHeading: "In-Line Textile Quality Protocol",
+        footContactH: "Corporate Baseline & Direct Export Contact",
+        footEntityH: "Entity: SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd.",
+        footAddr: "Office: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China",
+        footHub: "Warehouse: JZ-13 Self-Operated 1,600 m2 Export Consolidation Hub, Jiaozhou, Qingdao (35 mins to Qianwan Port)",
+        footDirector: "Sales Director: Wade Zuo"
+      },
+      zh: {
+        coverSub: "SASUPPLY XC-09 · 兴城与青岛泳装及防晒度假服饰出口基地",
+        coverWord: "海岸度假泳装",
+        cornerBrand: "SASUPPLY · XC-09 | 泳装与 UPF 50+ 度假服饰基地",
+        cornerCatalog: "主力系列与24款箱规",
+        cornerBom: "装柜BOM询盘:",
+        cornerCompany: "品控与胶州集拼",
+        b2Title: "动态实穿依旧贴合显瘦",
+        b2Body: "采用 210G 高针密 GRS 再生锦纶混纺抗氯氨纶，深 V 圆环、245G 立体泡泡纱与高开叉剪裁经 50 小时泳池氯水浸泡依旧紧致回弹，配套同花色零色差 75D 飘逸雪纺沙龙裹裙。",
+        b2Btn1: "查看性感泳装与沙龙裙系列",
+        b2Btn2: "面料与跨底布印花工艺",
+        b3Title: "涉水级 UPF 50+ 物理防晒衣帽",
+        b3Body: "通过澳洲 AS/NZS 4399 与美标 AATCC 183 UPF 50+ 实测（紫外线阻隔率超 98.5%），覆盖四针六线防磨冲浪连体衣、145G 木糖醇冰感连帽防晒衣及可卷收丝巾宽檐遮阳帽。",
+        b3Btn1: "查看防晒衣与度假防晒帽规格",
+        b3Btn2: "冲浪防晒衣尺码箱规表",
+        b4Title: "每袋成衣均过 1.2mm 龙门检针",
+        b4Body: "月锁定产能 260,000 件，大货标准交期 18 至 25 天。每件成衣贴妥卫生底贴封入半透磨砂拉链袋后，100% 逐袋通过 1.2mm 铁磁输送带龙门检针机并执行驻厂 AQL 2.5 抽检。",
+        b4Btn1: "打开 24 款完整尺码箱规总表",
+        b4Btn2: "30/40/30 节点验货保障",
+        b5Title: "青岛胶州自营仓一柜集拼直发",
+        b5Body: "依托距青岛前湾港 35 分钟的胶州 JZ-13 自营 1,600㎡ 集拼周转仓，支持 24 款白牌现货版型多款混批试单或 20GP / 40HQ 整柜视频监装出运。业务直联：Wade Zuo (+86 15376737107 · wade@sasupply.cn)。",
+        b5Btn1: "配置试单 / 20GP / 40HQ 装柜 BOM",
+        b5Btn2: "浏览 4 大主力系列与 24 款箱规",
+        b5Btn3: "公司主体与 JZ-13 集拼保障",
+        dlgCatTitle: "XC-09 无标白牌度假泳装与 UPF 50+ 防晒服饰选品工作台",
+        dlgCatSub: "OEKO-TEX 100 · BSCI 验厂 · GRS 4.0 再生认证 · AS/NZS 4399 UPF 50+ · 月产能 260,000 件",
+        goToBomBtn: "打开装柜 BOM 测算台",
+        btnClose: "关闭",
+        tabCapsules: "4 大主力白牌胶囊系列",
+        tabSkus: "24 款完整尺码箱规名录",
+        tabCraft: "度假纺织与跨面料印花工艺",
+        dlgCatHint: "全系标配 0.16mm 独立半透磨砂拉链袋及五层防潮无字牛皮大货外箱。",
+        catAll: "全部 24 款 SKU",
+        catSwim: "女式性感泳装 (7)",
+        catRash: "UPF50+ 冲浪防晒衣 (6)",
+        catFamily: "情侣与家庭配套 (5)",
+        catUpf: "防晒连帽衣与遮阳帽 (6)",
+        searchPlaceholder: "搜索 SKU、圆环镂空、沙龙裙、泡泡纱、UPF 50+、克重...",
+        thSku: "SKU 编号",
+        thName: "款式版型与成套配置",
+        thFabric: "面料克重与防晒等级",
+        thRatio: "尺码配比包",
+        thPcs: "装箱数",
+        thDim: "外箱(cm) / CBM",
+        thGw: "毛重(kg)",
+        thMoq: "起订箱数",
+        thBom: "BOM箱数",
+        tableFootNote: "点击任意行 + 号即可实时计入试单或 20GP / 40HQ 装柜 BOM 清单。",
+        craft1Title: "高开叉显腿剪裁与涉水高回弹抗氯表现",
+        craft1Text: "205-220 GSM 高针密再生锦纶混纺 20% 抗氯氨纶，经 50 小时泳池氯水与海水浸泡后回弹保持率达 94% 以上。",
+        craft1Spec: "ISO 105-E03 耐泳池氯水色牢度 4.5 级",
+        craft2Title: "245G 立体泡泡纱提花与手工钩编贝壳工艺",
+        craft2Text: "三维起皱高弹泡泡纱与速干丝光钩编结合，采用耐盐水不吸热树脂圆环与天然贝壳系带头，暴晒不烫肤不生锈。",
+        craft2Spec: "耐盐雾零腐蚀树脂圆环与天然贝壳配件",
+        craft3Title: "情侣与家庭跨面料数码印花色彩同步技术",
+        craft3Text: "分光测色仪校准印花曲线，确保女款弹力泳布、75D 半透防晒雪纺及男款 135G 速干桃皮绒沙滩裤色差小于 0.8。",
+        craft3Spec: "三种底布同花色色差控制 Delta-E < 0.8",
+        bomTitle: "交互式试单拼箱 / 20GP / 40HQ 装柜 BOM 与一键纯文本询盘台",
+        bomSub: "自动生成零星号纯文本采购规格单，支持一键直发 WhatsApp (+86 15376737107) 或邮箱 (wade@sasupply.cn)",
+        btnAddMoreSkus: "+ 继续挑选 24 款 SKU",
+        presetTrial: "度假爆款试单包 (8箱)",
+        preset20: "20GP 买手店配比 (360箱)",
+        preset40: "40HQ 分销整柜 (860箱)",
+        presetClear: "清空清单",
+        modeLcl: "JZ-13 集拼散货 (<15 CBM)",
+        mode20: "20GP 平柜 (28.0 CBM)",
+        mode40: "40HQ 高柜 (68.0 CBM)",
+        statCtnsLbl: "总外箱数 (Ctns)",
+        statPcsLbl: "成衣总件/套数",
+        statCbmLbl: "总体积 (CBM)",
+        statGwLbl: "总毛重 (kg)",
+        lblMarket: "目标出口市场与合规标准",
+        mktUs: "美国 / 加拿大 (FTC 洗标 & AATCC 183 UPF 50+)",
+        mktAu: "澳大利亚 / 新西兰 (AS/NZS 4399:2020 UPF 50+)",
+        mktEu: "欧洲 / 英国 (REACH, OEKO-TEX 100 & EN 13758)",
+        mktResort: "海岛度假买手店 / 多区域通用标准",
+        lblGrading: "尺码放码与配比包规格",
+        grdUs: "美澳标准码 XS-S-M-L-XL (1:2:3:2:1)",
+        grdEu: "欧码标准 34-36-38-40-42 (1:2:3:2:1)",
+        grdPlus: "常规码 + 大码曲线 1X-3X 定制配比",
+        grdSolid: "单码整袋装 / 买手指定配比入箱",
+        lblTrim: "白牌 / 私模辅料包装方案",
+        trmStd: "定制无感热转印领标 + 磨砂拉链袋 + 卫生底贴",
+        trmBlank: "100% 纯白牌中性无字水洗标（适合海外贴标）",
+        trmFull: "专属花型手刮打样 + 环保吊牌 + 定制拉链袋",
+        lblIncoterm: "贸易条款与集拼交货方式",
+        incFob: "FOB 青岛港 (30/40/30 节点验货付款)",
+        incCif: "CIF 目的港 (胶州 JZ-13 集拼仓统一出运)",
+        incDdp: "DDP 门到仓双清包税 (美 / 欧 / 澳专线)",
+        lblBuyer: "采购公司 / 联系人与目的港",
+        lblWindow: "期望打样与大货出运窗口",
+        buyerPlaceholder: "例如：Pacific Sunwear Imports - 洛杉矶 / 悉尼港",
+        windowPlaceholder: "例如：10天内确认产前样，下月中旬出运",
+        bomRightTitle: "纯文本标准化询盘单（零星号纯净格式）",
+        btnSendWa: "通过 WhatsApp 直发 BOM 询盘 (+86 15376737107)",
+        btnSendMail: "通过邮件发送正式询盘 (wade@sasupply.cn)",
+        btnCopyText: "一键复制纯文本 BOM 询盘单",
+        compDlgTitle: "SASUPPLY Co., Ltd. | 鋆泓(青岛)国际贸易有限公司",
+        compDlgSub: "XC-09 兴城/青岛泳装与 UPF 50+ 度假服饰基地 · 青岛胶州 JZ-13 自营 1,600㎡ 集拼仓",
+        qcTitle: "30 / 40 / 30 节点验货付款保障机制",
+        qcDesc: "每袋封装成衣均须通过 1.2mm 铁磁输送带检针机并出具批次检针单，装入合盖平整无字外箱转运至胶州 JZ-13 仓全程视频监装。",
+        ms1Title: "定金锁纱与花版打样",
+        ms1Desc: "锁定 GRS 再生纱线缸号、数码印花手刮样及全码产前样",
+        ms2Title: "驻厂检针与 AQL 2.5",
+        ms2Desc: "出具 UPF 防晒实测、检针记录与驻厂 AQL 2.5 验货报告后支付",
+        ms3Title: "JZ-13 监装见提单",
+        ms3Desc: "胶州仓全程视频拍箱号铅封监装，凭海运提单副本结清尾款",
+        qcStepsHeading: "驻厂四道纺织专检规程",
+        footContactH: "公司共享底座信息与业务直联",
+        footEntityH: "公司主体：SASUPPLY Co., Ltd. | 鋆泓(青岛)国际贸易有限公司 (Junhong (Qingdao) International Trading Co., Ltd.)",
+        footAddr: "办公地址：中国山东省青岛市黄岛区黄河东路 179 号楼 (Building 179, Huanghe East Road, Huangdao District, Qingdao)",
+        footHub: "集拼周转仓：青岛胶州 1,600㎡ 自营出口集拼仓（JZ-13，距青岛前湾港约 35 分钟）",
+        footDirector: "业务总监：Wade Zuo (Sales Director)"
+      }
+    };
+
+    var FLAGSHIP_CARDS = [
+      {
+        sku: "XC09-OP01",
+        slot: "slot-06",
+        img: "assets/cards/slot-06.webp",
+        packEn: "54 Pcs / Ctn · 0.068 CBM",
+        packZh: "54 件/箱 · 0.068 CBM",
+        titleEn: "Sculptural O-Ring, Cutout & Ruched Bustier One-Piece Series",
+        titleZh: "性感深V圆环、热带花卉单肩镂空与撞色聚拢连体泳衣系列",
+        subEn: "Plunge O-ring halter, asymmetric hibiscus waist-cutout, and contrast-piped underwire tummy-control bustier.",
+        subZh: "涵盖深V圆环挂脖、热带木槿花单肩腰部镂空、撞色滚边钢托收腹三款欧美度假连体主力版型。",
+        tabsEn: ["Fabric & UPF", "Size Ratio Pack", "OEM Trim & Carton"],
+        tabsZh: ["面料与内衬", "尺码配比包", "贴牌辅料与箱规"],
+        panelsEn: [
+          [["Shell Fabric", "210 GSM 80% GRS Recycled Nylon / 20% Elastane"], ["Compression Lining", "180 GSM Power-Mesh Tummy Control + Quick-Dry Cups"], ["Hardware & Fastness", "Salt-Safe Resin O-Ring · Chlorine Fastness 4.5"]],
+          [["Standard Size Run", "US/AU XS-S-M-L-XL (EU 34-42 Available)"], ["Assorted Ratio Pack", "1:2:3:2:1 (9 Pcs per Pre-Sorted Polybag)"], ["Master Carton Load", "54 Pcs / Ctn (6 Packs x 9 Pcs) · MOQ 6 Ctns"]],
+          [["Private-Label Trim", "Heat-Transfer Care Print + Hygienic Gusset Liner"], ["Unit Packaging", "0.16mm Frosted CPE Slider Zipper Pouch"], ["Export Carton Spec", "56 x 38 x 32 cm (0.068 CBM) · G.W. 12.4 kg"]]
+        ],
+        panelsZh: [
+          [["主面料成分", "210 GSM 80% GRS 再生锦纶 / 20% 抗氯氨纶"], ["塑形内衬结构", "180 GSM 收腹网布全衬 + 可拆卸速干胸垫"], ["五金与色牢度", "耐盐雾不吸热圆环扣 · 耐氯水色牢度 4.5 级"]],
+          [["标准尺码段", "美澳码 XS-S-M-L-XL（同步支持欧码 34-42）"], ["配比中袋装", "1:2:3:2:1（每中袋 9 件预配齐尺码）"], ["大货装箱量", "54 件/箱（6 组配比包 x 9 件）· 起订 6 箱"]],
+          [["贴牌辅料标配", "无感热转印领标洗标 + 抗菌卫生保护底贴"], ["单件内包装", "0.16mm 独立半透磨砂 CPE 拉链成衣袋"], ["外箱体积毛重", "56 x 38 x 32 cm (0.068 CBM) · 毛重 12.4 kg"]]
+        ]
+      },
+      {
+        sku: "XC09-BK04",
+        slot: "slot-07",
+        img: "assets/cards/slot-07.webp",
+        packEn: "45 Sets / Ctn · 0.072 CBM",
+        packZh: "45 套/箱 · 0.072 CBM",
+        titleEn: "Printed Bikini & Matching Sheer Chiffon Sarong 3-Piece Set",
+        titleZh: "热带花卉/佩斯利比基尼配半透雪纺沙龙裹裙三件套系列",
+        subEn: "O-ring triangle or bandeau bikini set paired with a color-matched 75D sheer tie-waist chiffon sarong.",
+        subZh: "木槿花圆环挂脖或地中海佩斯利抹胸比基尼 + 同花色零色差 75D 飘逸雪纺系腰沙龙裹裙三件套。",
+        tabsEn: ["Fabric & UPF", "Size Ratio Pack", "OEM Trim & Carton"],
+        tabsZh: ["双面料工艺", "尺码配比包", "贴牌辅料与箱规"],
+        panelsEn: [
+          [["Bikini Tricot", "205 GSM 82% Recycled Polyamide / 18% Elastane"], ["Matching Sarong", "75D Breathable Sheer Chiffon (145 x 52 cm)"], ["Print Calibration", "Spectrophotometer Delta-E < 0.8 Cross-Base Match"]],
+          [["3-Pc Bundle Format", "Top + Bottom + Sheer Chiffon Sarong / Pouch"], ["Assorted Ratio Pack", "XS-S-M-L-XL (1:2:3:2:1 = 9 Complete Sets)"], ["Master Carton Load", "45 Sets / Ctn (5 Packs x 9 Sets) · MOQ 6 Ctns"]],
+          [["Private-Label Trim", "Custom Heat-Seal Logo + Recycled Kraft Hangtag"], ["Unit Packaging", "Frosted Zipper Travel Pouch Showing Print"], ["Export Carton Spec", "56 x 38 x 34 cm (0.072 CBM) · G.W. 13.2 kg"]]
+        ],
+        panelsZh: [
+          [["比基尼主布", "205 GSM 82% 再生锦纶 / 18% 氨纶高精数码湿印"], ["配套沙龙裹裙", "75D 轻薄透气雪纺纱（145 x 52 cm 密拷卷边）"], ["跨面料对色", "分光测色仪控色，泳布与雪纺 Delta-E < 0.8"]],
+          [["三件套入袋规格", "每袋含：比基尼上衣 + 泳裤 + 同花色雪纺沙龙裙"], ["配比中袋装", "XS-S-M-L-XL（1:2:3:2:1 = 9 套完整三件组）"], ["大货装箱量", "45 套/箱（5 组配比包 x 9 套）· 起订 6 箱"]],
+          [["贴牌辅料标配", "无感烫标 + 再生牛皮纸吊牌子弹挂粒 + 卫生底贴"], ["单套内包装", "半透磨砂拉链旅行袋（隔袋透出鲜艳印花）"], ["外箱体积毛重", "56 x 38 x 34 cm (0.072 CBM) · 毛重 13.2 kg"]]
+        ]
+      },
+      {
+        sku: "XC09-RG08",
+        slot: "slot-08",
+        img: "assets/cards/slot-08.webp",
+        packEn: "48 Pcs / Ctn · 0.079 CBM",
+        packZh: "48 件/箱 · 0.079 CBM",
+        titleEn: "UPF 50+ Zip-Front Surf Rashguard & Active Swim Separates",
+        titleZh: "UPF 50+ 活力撞色前拉链冲浪防晒衣与印花分体水上运动套",
+        subEn: "Colorblock YKK zip-front surf bodysuit, tropical hibiscus cropped rashguard + boyshort set, and active tankini.",
+        subZh: "活力撞色前拉链长袖连体冲浪衣、木槿花长袖短款防晒分体套、撞色滚边挂脖运动泳装。",
+        tabsEn: ["Fabric & UPF", "Size Ratio Pack", "OEM Trim & Carton"],
+        tabsZh: ["防晒与四针六线", "尺码配比包", "贴牌辅料与箱规"],
+        panelsEn: [
+          [["UV Shield Fabric", "220 GSM 78% Recycled Nylon / 22% Xtra-Life Elastane"], ["UPF Certification", "AS/NZS 4399 & AATCC 183 UPF 50+ (UVA/UVB > 98.6%)"], ["Seam & Zipper", "4-Needle 6-Thread Flatlock + YKK #5 Auto-Lock Zip"]],
+          [["Standard Size Run", "Women XS-XL / Youth 6-14Y Matching Grading"], ["Assorted Ratio Pack", "1:2:2:2:1 (8 Pcs/Sets per Ratio Pack)"], ["Master Carton Load", "48 Pcs / Ctn (6 Packs x 8 Pcs) · MOQ 6 Ctns"]],
+          [["Private-Label Trim", "UPF 50+ Rating Hangtag + Anti-Chafe Neck Seal"], ["Unit Packaging", "Heavy-Gauge Frosted EVA Zipper Pouch"], ["Export Carton Spec", "58 x 40 x 34 cm (0.079 CBM) · G.W. 14.6 kg"]]
+        ],
+        panelsZh: [
+          [["专业防晒主布", "220 GSM 78% 再生锦纶 / 22% 耐氯高弹莱卡"], ["权威防晒实测", "通过澳洲 AS/NZS 4399 与美标 AATCC 183 UPF 50+"], ["拼缝与拉链", "四针六线无骨防磨拼缝 + YKK 5号自锁树脂拉链"]],
+          [["标准尺码段", "女款 XS-XL（同步支持青少年 6-14Y 放码）"], ["配比中袋装", "1:2:2:2:1（每组 8 件/套均衡配比）"], ["大货装箱量", "48 件/箱（6 组配比包 x 8 件）· 起订 6 箱"]],
+          [["贴牌辅料标配", "UPF 50+ 防晒等级吊卡 + 无骨防磨热转印领标"], ["单件内包装", "加厚带透气孔磨砂 EVA 拉链防水收纳袋"], ["外箱体积毛重", "58 x 40 x 34 cm (0.079 CBM) · 毛重 14.6 kg"]]
+        ]
+      },
+      {
+        sku: "XC09-SH19",
+        slot: "slot-09",
+        img: "assets/cards/slot-09.webp",
+        packEn: "48 Sets / Ctn · 0.084 CBM",
+        packZh: "48 套/箱 · 0.084 CBM",
+        titleEn: "UPF 50+ Cooling Zip Sun Hoodie & Packable Resort Hat Capsule",
+        titleZh: "UPF 50+ 渐变/印花冰感连帽防晒衣与可折叠度假遮阳帽同系组合",
+        subEn: "Sunset-ombre & paisley-floral thumbhole zip sun hoodies paired with packable scarf-trimmed wide-brim hats & visors.",
+        subZh: "日落珊瑚渐变收腰拇指扣防晒衣、松石蓝花卉印花防晒衣，配套草编丝巾宽檐帽、双面印花渔夫帽与卷收空顶帽。",
+        tabsEn: ["Fabric & UPF", "Size Ratio Pack", "OEM Trim & Carton"],
+        tabsZh: ["冰感衣与编织帽", "衣帽配套箱规", "贴牌辅料与箱规"],
+        panelsEn: [
+          [["Cooling Sun Hoodie", "145 GSM Cooling Micro-Mesh Poly-Spandex (UPF 50+)"], ["Packable Sun Hats", "UPF 50+ Braided Raffia & Cotton + Printed Scarf"], ["Functional Details", "Thumbhole Cuffs, Air Gusset & Crush-Recovery Brim"]],
+          [["Ordering Flexibility", "Order Hoodies & Hats Separately or as Capsule"], ["Sizing Spec", "Hoodies XS-XL (1:2:2:2:1) · Hats Adjustable 55-59 cm"], ["Master Carton Load", "48 Units / Ctn (60 Hats / Ctn) · MOQ 5 Ctns"]],
+          [["Private-Label Trim", "Custom Sweatband Woven Label + UPF 50+ Hangtag"], ["Unit Packaging", "Frosted Zipper Pouch + Crown Shape-Support Insert"], ["Export Carton Spec", "58 x 40 x 36 cm (0.084 CBM) · G.W. 13.8 kg"]]
+        ],
+        panelsZh: [
+          [["冰感防晒衣面料", "145 GSM 木糖醇凉感微孔再生聚酯氨纶（UPF 50+）"], ["度假遮阳帽材质", "UPF 50+ 可折叠柔韧草编与棉帆布 + 同花色雪纺丝巾"], ["核心功能细节", "袖口拇指扣、腋下透气拼接、帽檐卷收秒回弹"]],
+          [["灵活采购方式", "支持防晒衣、防晒帽单品装箱或同色系成套混装"], ["尺码与头围", "防晒衣 XS-XL (1:2:2:2:1) · 防晒帽可调节 55-59 cm"], ["大货装箱量", "48 件/箱（单订折叠帽 60 顶/箱）· 起订 5 箱"]],
+          [["贴牌辅料标配", "帽内止汗带织标 + 防晒衣无感烫标 + UPF 50+ 吊牌"], ["单件内包装", "独立磨砂拉链袋 + 宽檐帽防压定型内衬纸托"], ["外箱体积毛重", "58 x 40 x 36 cm (0.084 CBM) · 毛重 13.8 kg"]]
+        ]
+      }
+    ];
+
+    var SKU_CATALOG = [
+      { sku: "XC09-OP01", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Deep-Plunge O-Ring Halter Sculpting One-Piece (Coral / Lagoon)", nameZh: "深V树脂圆环挂脖收腰连体泳衣（珊瑚红/松石绿）", fabEn: "210G GRS Nylon/Spandex · Power-Mesh Lined", fabZh: "210G 再生锦纶氨纶 · 收腹网布全衬", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "56x38x32", cbm: 0.068, gw: 12.4, moq: 6 },
+      { sku: "XC09-OP02", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Tropical Hibiscus One-Shoulder Waist-Cutout One-Piece", nameZh: "热带木槿棕榈印花单肩腰部镂空高开叉连体泳衣", fabEn: "210G Digital Wet-Print Tricot · UPF 50+", fabZh: "210G 高精数码湿印泳衣布 · UPF 50+", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "56x38x32", cbm: 0.068, gw: 12.2, moq: 6 },
+      { sku: "XC09-OP03", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Contrast-Piped Underwire Ruched Bustier One-Piece", nameZh: "复古撞色滚边钢托聚拢褶皱收腹连体泳衣", fabEn: "220G Matte Compression Tricot · Molded Cup", fabZh: "220G 哑光高弹塑形布 · 立体钢托杯", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "56x38x34", cbm: 0.072, gw: 12.8, moq: 6 },
+      { sku: "XC09-BK04", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Coral Hibiscus O-Ring Bikini + Sheer Chiffon Sarong 3-Pc Set", nameZh: "珊瑚红木槿花圆环分体比基尼 + 半透雪纺沙龙裙三件套", fabEn: "205G Swim Tricot + 75D Sheer Chiffon", fabZh: "205G 印花泳布 + 75D 飘逸雪纺裹裙", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "56x38x34", cbm: 0.072, gw: 13.2, moq: 6 },
+      { sku: "XC09-BK05", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Mediterranean Turquoise Paisley Bandeau + Sarong 3-Pc Set", nameZh: "地中海松石蓝佩斯利抹胸比基尼 + 同花色雪纺沙龙裙三件套", fabEn: "205G Swim Tricot + 75D Sheer Chiffon", fabZh: "205G 丝巾纹泳布 + 75D 雪纺沙龙裙", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "56x38x34", cbm: 0.072, gw: 13.0, moq: 6 },
+      { sku: "XC09-BK06", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "3D Puckered Crinkle Seersucker Ring-Front Bikini Set", nameZh: "245G 立体泡泡纱起皱肌理圆环高开叉比基尼两件套", fabEn: "245G 3D Crinkle Stretch Jacquard", fabZh: "245G 三维泡泡纱高回弹提花布", ratio: "S-M-L (2:3:2)", pcs: 56, dim: "56x38x34", cbm: 0.072, gw: 12.9, moq: 5 },
+      { sku: "XC09-BK07", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Hand-Crocheted Rainbow Tie-Side Triangle Bikini with Shell Tips", nameZh: "手工钩编彩虹撞色系带三角比基尼（配天然贝壳流苏头）", fabEn: "260G Quick-Dry Mercerized Crochet + Lining", fabZh: "260G 速干丝光钩编纱 + 防透弹力内衬", ratio: "XS-L (1:3:3:1)", pcs: 48, dim: "56x38x34", cbm: 0.072, gw: 13.5, moq: 5 },
+      { sku: "XC09-RG08", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Colorblock Long-Sleeve YKK Zip-Front Surf Sunsuit", nameZh: "珊瑚橘/松石蓝/明黄活力撞色前拉链长袖冲浪连体衣", fabEn: "220G Chlorine-Proof Tricot · AS/NZS UPF 50+", fabZh: "220G 耐氯四面弹 · 澳标 UPF 50+", ratio: "XS-XL (1:2:2:2:1)", pcs: 48, dim: "58x40x34", cbm: 0.079, gw: 14.6, moq: 6 },
+      { sku: "XC09-RG09", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Tropical Hibiscus Cropped Long-Sleeve Rashguard + Boyshort Set", nameZh: "热带木槿花长袖露腰短款冲浪防晒衣 + 平角泳裤两件套", fabEn: "215G Wet-Print Nylon/Elastane · UPF 50+", fabZh: "215G 热带印花锦氨 · UPF 50+ 四针六线", ratio: "XS-XL (1:2:2:2:1)", pcs: 48, dim: "58x40x34", cbm: 0.079, gw: 14.2, moq: 6 },
+      { sku: "XC09-RG10", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Tropical Palm Print Short-Sleeve Zip-Front Surf Bodysuit", nameZh: "热带棕榈叶满印短袖前拉链修身冲浪连体泳衣", fabEn: "220G GRS Recycled Swim Tricot · UPF 50+", fabZh: "220G GRS 再生防晒泳布 · UPF 50+", ratio: "XS-XL (1:2:2:2:1)", pcs: 48, dim: "56x38x34", cbm: 0.072, gw: 13.8, moq: 6 },
+      { sku: "XC09-RG11", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Cobalt & Coral Contrast-Piped Active Halter Tankini + Ring Brief", nameZh: "宝蓝拼珊瑚撞色滚边运动挂脖分体背心泳衣套装", fabEn: "215G Chlorine-Resistant Xtra-Life Tricot", fabZh: "215G 抗氯运动泳布 · 侧腰圆环裤型", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "56x38x32", cbm: 0.068, gw: 13.1, moq: 6 },
+      { sku: "XC09-RG12", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Women's Fitted Raglan Pullover Long-Sleeve Surf Rash Vest", nameZh: "女式插肩拼色修身套头长袖冲浪防晒上衣（带防滑底摆）", fabEn: "210G 4-Way Stretch UPF 50+ · Flatlock Seam", fabZh: "210G 四面弹 UPF 50+ · 四针六线无骨缝", ratio: "XS-XXL (1:2:3:3:2:1)", pcs: 60, dim: "58x40x32", cbm: 0.074, gw: 14.0, moq: 5 },
+      { sku: "XC09-RG13", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Men's UPF 50+ Loose-Fit Short-Sleeve Surf & Paddle Tee", nameZh: "男士 UPF 50+ 涉水速干宽松短袖冲浪防晒T恤", fabEn: "185G Quick-Dry Cooling Poly-Spandex UPF 50+", fabZh: "185G 涉水速干凉感弹力布 · UPF 50+", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "58x40x34", cbm: 0.079, gw: 14.5, moq: 5 },
+      { sku: "XC09-FM14", cat: "family", catEn: "Couples & Family", catZh: "情侣与家庭配套", nameEn: "Women's Hibiscus Bikini + Oversized Sheer Resort Cover-Up Shirt Set", nameZh: "女式珊瑚木槿比基尼 + 同花色宽松长袖防晒雪纺衬衫三件套", fabEn: "205G Tricot + 85G Airy Resort Voile Shirt", fabZh: "205G 泳布 + 85G 轻透度假防晒衬衫布", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "58x40x34", cbm: 0.079, gw: 14.4, moq: 6 },
+      { sku: "XC09-FM15", cat: "family", catEn: "Couples & Family", catZh: "情侣与家庭配套", nameEn: "Men's Matching Coral Hibiscus 6-Inch Quick-Dry Surf Boardshorts", nameZh: "男士情侣同花色珊瑚木槿 6 寸速干抽绳沙滩短裤（带网衬）", fabEn: "135G Recycled Peached Taslan · C0 DWR", fabZh: "135G 再生桃皮绒速干布 · 无氟防泼水", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "56x38x34", cbm: 0.072, gw: 13.6, moq: 6 },
+      { sku: "XC09-FM16", cat: "family", catEn: "Couples & Family", catZh: "情侣与家庭配套", nameEn: "Men's Terracotta & Cream Cabana-Stripe Resort Swim Trunks", nameZh: "男士赤陶橘米白复古度假宽条纹速干沙滩泳裤", fabEn: "140G Yarn-Dyed Feel Recycled Microfiber", fabZh: "140G 顺滑速干再生超细纤维 · 透气网兜", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "56x38x34", cbm: 0.072, gw: 13.7, moq: 6 },
+      { sku: "XC09-FM17", cat: "family", catEn: "Couples & Family", catZh: "情侣与家庭配套", nameEn: "Kids' Matching UPF 50+ Long-Sleeve Zip Rashguard + Swim Short Set", nameZh: "儿童亲子同花色 UPF 50+ 长袖拉链防晒衣 + 泳裤两件套 (2-10岁)", fabEn: "210G Chlorine-Safe Stretch · AS/NZS UPF 50+", fabZh: "210G 亲肤耐氯防晒布 · 澳标 UPF 50+", ratio: "2Y-10Y (1:2:2:2:1)", pcs: 64, dim: "56x38x32", cbm: 0.068, gw: 12.6, moq: 6 },
+      { sku: "XC09-FM18", cat: "family", catEn: "Couples & Family", catZh: "情侣与家庭配套", nameEn: "Girls' Tropical Floral Frill-Shoulder UPF 50+ One-Piece Sunsuit", nameZh: "女童热带花卉荷叶肩带 UPF 50+ 连体防晒泳衣 (2-10岁)", fabEn: "210G OEKO-TEX Class 1 Safe Tricot · UPF 50+", fabZh: "210G 婴童级生态认证泳布 · UPF 50+", ratio: "2Y-10Y (1:2:2:2:1)", pcs: 72, dim: "56x38x30", cbm: 0.064, gw: 11.8, moq: 6 },
+      { sku: "XC09-SH19", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Women's Sunset-Ombre Waist-Contoured UPF 50+ Zip Sun Hoodie", nameZh: "女式日落珊瑚渐变修身收腰 UPF 50+ 连帽防晒衣（带拇指扣）", fabEn: "145G Xylitol Cooling Micro-Mesh · UPF 50+", fabZh: "145G 木糖醇冰感微孔透气布 · UPF 50+", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "58x40x34", cbm: 0.079, gw: 13.4, moq: 5 },
+      { sku: "XC09-SH20", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Turquoise Paisley & Hibiscus Printed UPF 50+ Zip Cooling Hoodie", nameZh: "松石蓝佩斯利拼木槿花卉印花 UPF 50+ 冰感拉链连帽防晒衣", fabEn: "145G Breathable Recycled Poly-Spandex UPF 50+", fabZh: "145G 轻薄高透湿再生冰感布 · UPF 50+", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "58x40x34", cbm: 0.079, gw: 13.5, moq: 5 },
+      { sku: "XC09-SH21", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Unisex 140G Scuba-Hooded Trail & Boat UPF 50+ Pullover Sun Shirt", nameZh: "男女通用 140G 游艇户外三片式风帽 UPF 50+ 超轻防晒长袖衫", fabEn: "140G Recycled Air-Grid Jersey · Side Zip Pocket", fabZh: "140G 超轻网格速干防晒布 · 侧隐形拉链袋", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "58x40x34", cbm: 0.079, gw: 13.9, moq: 5 },
+      { sku: "XC09-HT22", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Packable Braided Raffia Wide-Brim Resort Hat with Floral Scarf", nameZh: "可折叠柔韧草编热带花卉雪纺丝巾宽檐度假防晒帽 (12cm帽檐)", fabEn: "UPF 50+ Tight-Braid Paper Raffia + Chiffon Band", fabZh: "UPF 50+ 高密可卷收草编 + 印花雪纺飘带", ratio: "Adjustable 55-59 cm", pcs: 60, dim: "58x40x36", cbm: 0.084, gw: 12.2, moq: 5 },
+      { sku: "XC09-HT23", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Reversible Coral / Tropical-Underbrim UPF 50+ Beach Sun Hat", nameZh: "外珊瑚橘纯色内热带木槿印花双面戴 UPF 50+ 防风绳宽檐帽", fabEn: "UPF 50+ Cotton-Linen Blend + Printed Lining", fabZh: "UPF 50+ 棉麻混纺外层 + 热带印花防晒内檐", ratio: "Adjustable 55-59 cm", pcs: 72, dim: "56x38x32", cbm: 0.068, gw: 11.6, moq: 5 },
+      { sku: "XC09-HT24", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Roll-Up Open-Crown Braided UPF 50+ Sun Visor with Paisley Ribbon", nameZh: "地中海佩斯利丝巾蝴蝶结可卷收草编 UPF 50+ 空顶防晒遮阳帽", fabEn: "UPF 50+ Rollable Braid + Wicking Sweatband", fabZh: "UPF 50+ 秒卷收草编 + 吸湿速干内汗带", ratio: "One-Size Wrap 54-60 cm", pcs: 80, dim: "56x38x32", cbm: 0.068, gw: 11.4, moq: 5 }
+    ];
+
+    var QC_STEPS = [
+      { std: "AATCC 183 / AS/NZS 4399", titleEn: "UPF 50+ UV Transmittance & Pool Chlorine Fastness", titleZh: "UPF 50+ 紫外透过率与耐泳池氯水色牢度实测", descEn: "Wet & stretched UVA/UVB blocking (>98.5%) and ISO 105-E03 chlorinated pool colorfastness Grade 4.5 verified per dye lot.", descZh: "每缸印花与染色布开裁前实测湿态拉伸紫外阻隔率 (>98.5%) 及耐氯水色牢度 4.5 级。" },
+      { std: "4-Needle 6-Thread ISO 607", titleEn: "160% Flatlock Seam Stretch & 90N Hardware Pull Test", titleZh: "四针六线 160% 极限拉伸测试与五金拉链 90N 拉力巡检", descEn: "Audits seam elasticity without thread cracking, salt-safe resin O-ring tensile strength, and US/EU/AU size grading tolerances.", descZh: "模拟 160% 拉伸不断线，核验树脂圆环与 YKK 拉链 90N 拉力及美欧澳全码尺寸公差。" },
+      { std: "1.2mm Ferrous Conveyor", titleEn: "100% Sealed Frosted Pouch Conveyor Needle Detection", titleZh: "独立磨砂拉链袋封装后 100% 逐件通过 1.2mm 龙门检针机", descEn: "Every individual frosted zipper garment pouch clears our calibrated 1.2mm ferrous tunnel with signed batch logs.", descZh: "成衣贴妥卫生底贴入磨砂拉链袋后逐袋过 1.2mm 金属龙门检针机，留存批次检针单。" },
+      { std: "1,600 m2 JZ-13 Hub", titleEn: "Unprinted Kraft Palletizing & Video Container Loading", titleZh: "无字防潮牛皮外箱缠膜打托与胶州 JZ-13 仓全程视频监装", descEn: "Flat-closed plain 5-ply kraft cartons stretch-wrapped on export pallets for multi-line consolidation 35 mins from Qingdao Port.", descZh: "合盖平整无字五层牛皮箱缠膜打托，转运至青岛胶州 JZ-13 自营仓支持多线一柜视频监装。" }
+    ];
+
+    /* Resize Shared 16:9 Overscan Container so All 3 Planes Stay Co-Registered */
+    function fitStage169() {
+      var box = document.getElementById("stage-169");
+      if (!box) return;
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      /* Full-bleed on 16:9 and 16:10 screens with minimal 2.5% overscan;
+         clamped to <= 1.08 * vw on square/split panes so images are NEVER over-magnified or cropped blurry */
+      var fullCoverW = Math.max(vw, vh * (16 / 9)) * 1.025;
+      var maxSharpW = vw * ((vw / Math.max(1, vh) >= 1.48) ? 1.14 : 1.04);
+      var baseW = Math.min(fullCoverW, maxSharpW);
+      var baseH = baseW * (9 / 16);
+      box.style.width = baseW.toFixed(1) + "px";
+      box.style.height = baseH.toFixed(1) + "px";
+    }
+
+    function clamp01(v) {
+      return v < 0 ? 0 : (v > 1 ? 1 : v);
+    }
+
+    function rangeProgress(p, a, b) {
+      if (b <= a) return 0;
+      return clamp01((p - a) / (b - a));
+    }
+
+    function smoothstep(t) {
+      return t * t * (3 - 2 * t);
+    }
+
+    function jumpToProgress(pTarget) {
+      var track = document.getElementById("scroll-track");
+      if (!track) return;
+      var maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: clamp01(pTarget) * maxScroll, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    }
+
+    function readScrollP() {
+      if (qaFixedP !== null) return qaFixedP;
+      var track = document.getElementById("scroll-track");
+      if (!track) return 0;
+      var maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      return clamp01(window.scrollY / maxScroll);
+    }
+
+    /* Core Pure Reversible Multi-Plane 2.5D Renderer Driven by p in [0, 1] */
+    function applyParallaxFrame(p, px, py) {
+      /* Transition Windows:
+         T12 (Pier R->L): 0.17 .. 0.24
+         T23 (Shutters):  0.39 .. 0.46 (swap at 0.425)
+         T34 (Pier L->R): 0.61 .. 0.68
+         T45 (Shutters):  0.82 .. 0.89 (swap at 0.855)
+      */
+      var s1 = document.getElementById("scene-1");
+      var s2 = document.getElementById("scene-2");
+      var s3 = document.getElementById("scene-3");
+      var s4 = document.getElementById("scene-4");
+      var s5 = document.getElementById("scene-5");
+      var pier = document.getElementById("wipe-pier-layer");
+      var doors = document.getElementById("wipe-doors-layer");
+      var doorL = document.getElementById("door-left-img");
+      var doorR = document.getElementById("door-right-img");
+
+      /* Determine Active Scenes & Strict Offscreen Culling (<= 6 Active Textures) */
+      var showS1 = p < 0.24;
+      var showS2 = p >= 0.17 && p < 0.425;
+      var showS3 = p >= 0.425 && p < 0.68;
+      var showS4 = p >= 0.61 && p < 0.855;
+      var showS5 = p >= 0.855;
+
+      s1.classList.toggle("is-active", showS1);
+      s2.classList.toggle("is-active", showS2);
+      s3.classList.toggle("is-active", showS3);
+      s4.classList.toggle("is-active", showS4);
+      s5.classList.toggle("is-active", showS5);
+
+      /* Reset clip-paths before applying active transition masks */
+      s2.style.clipPath = "none";
+      s4.style.clipPath = "none";
+
+      /* Wipe 1->2 & 3->4: Slim Crisp Travertine Pilaster (Solid Spine 43.1%..56.8%, Center 50%) */
+      if (p >= 0.17 && p <= 0.24) {
+        var w12 = smoothstep(rangeProgress(p, 0.17, 0.24));
+        var tx12 = 60 - 120 * w12; /* +60% (off right) -> -60% (off left) */
+        var spine12 = clamp01((50 + tx12) / 100) * 100;
+        pier.style.visibility = "visible";
+        pier.style.transform = "translate3d(" + tx12.toFixed(2) + "%, 0, 0)";
+        s2.style.clipPath = "inset(0 0 0 " + spine12.toFixed(2) + "%)";
+      } else if (p >= 0.61 && p <= 0.68) {
+        var w34 = smoothstep(rangeProgress(p, 0.61, 0.68));
+        var tx34 = -60 + 120 * w34; /* -60% (off left) -> +60% (off right) */
+        var rightInset = 100 - (clamp01((50 + tx34) / 100) * 100);
+        pier.style.visibility = "visible";
+        pier.style.transform = "translate3d(" + tx34.toFixed(2) + "%, 0, 0)";
+        s4.style.clipPath = "inset(0 " + rightInset.toFixed(2) + "% 0 0)";
+      } else {
+        pier.style.visibility = "hidden";
+        pier.style.transform = "none";
+      }
+
+      /* Wipe 2->3 & 4->5: Symmetrical Resort Louvered Shutters Closing & Parting */
+      var activeDoorWindow = (p >= 0.39 && p <= 0.46) || (p >= 0.82 && p <= 0.89);
+      if (activeDoorWindow) {
+        var wd = (p <= 0.46) ? rangeProgress(p, 0.39, 0.46) : rangeProgress(p, 0.82, 0.89);
+        var closeAmt = 0;
+        if (wd < 0.45) {
+          closeAmt = smoothstep(wd / 0.45);
+        } else if (wd <= 0.55) {
+          closeAmt = 1;
+        } else {
+          closeAmt = 1 - smoothstep((wd - 0.55) / 0.45);
+        }
+        var offPct = (1 - closeAmt) * 103;
+        doors.style.visibility = "visible";
+        doorL.style.transform = "translate3d(-" + offPct.toFixed(2) + "%, 0, 0)";
+        doorR.style.transform = "translate3d(" + offPct.toFixed(2) + "%, 0, 0)";
+      } else {
+        doors.style.visibility = "hidden";
+      }
+
+      /* Per-Scene 3-Plane Depth Transforms: Razor-Sharp 1:1..1.03x Native Scale (Parallax Driven by Differential Translation, Never Over-Zoomed) */
+      var motionScale = prefersReducedMotion ? 0 : 1;
+
+      if (showS1) {
+        var t1 = rangeProgress(p, 0.0, 0.23) * motionScale;
+        document.getElementById("img-s1-scene").style.transform =
+          "translate3d(" + (-px * 5).toFixed(1) + "px, " + (t1 * 12 - py * 3).toFixed(1) + "px, 0) scale(" + (1.01 + t1 * 0.015).toFixed(4) + ")";
+        var titleEl = document.getElementById("cover-title-layer");
+        var titleFade = clamp01(1 - rangeProgress(p, 0.01, 0.14));
+        titleEl.style.opacity = titleFade.toFixed(3);
+        titleEl.style.transform =
+          "translate3d(" + (px * 3).toFixed(1) + "px, " + (-t1 * 56 + py * 2).toFixed(1) + "px, 0)";
+        document.getElementById("img-s1-mid").style.transform =
+          "translate3d(" + (px * 12).toFixed(1) + "px, " + (t1 * 22 + py * 5).toFixed(1) + "px, 0) scale(" + (1.00 + t1 * 0.025).toFixed(4) + ")";
+        var near1 = document.getElementById("img-s1-near");
+        near1.style.transform =
+          "translate3d(" + (px * 22).toFixed(1) + "px, " + (-t1 * 38 + py * 10).toFixed(1) + "px, 0) scale(" + (1.01 + t1 * 0.035).toFixed(4) + ")";
+        near1.style.filter = "none";
+      }
+
+      if (showS2) {
+        var t2 = rangeProgress(p, 0.18, 0.43) * motionScale;
+        document.getElementById("img-s2-scene").style.transform =
+          "translate3d(" + ((0.5 - t2) * 14 - px * 5).toFixed(1) + "px, " + (-py * 3).toFixed(1) + "px, 0) scale(1.02)";
+        document.getElementById("img-s2-mid").style.transform =
+          "translate3d(" + (t2 * 22 + px * 12).toFixed(1) + "px, " + (t2 * 14 + py * 6).toFixed(1) + "px, 0) scale(" + (1.00 + t2 * 0.02).toFixed(4) + ")";
+        document.getElementById("img-s2-near").style.transform =
+          "translate3d(" + (-t2 * 44 + px * 22).toFixed(1) + "px, " + (py * 9).toFixed(1) + "px, 0) scale(" + (1.01 + t2 * 0.03).toFixed(4) + ")";
+      }
+
+      if (showS3) {
+        var t3 = rangeProgress(p, 0.42, 0.66) * motionScale;
+        document.getElementById("img-s3-scene").style.transform =
+          "translate3d(" + (-px * 5).toFixed(1) + "px, " + ((0.5 - t3) * 12 - py * 3).toFixed(1) + "px, 0) scale(1.02)";
+        document.getElementById("img-s3-mid").style.transform =
+          "translate3d(" + (t3 * 20 + px * 12).toFixed(1) + "px, " + (t3 * 12 + py * 5).toFixed(1) + "px, 0) scale(" + (1.00 + t3 * 0.02).toFixed(4) + ")";
+        document.getElementById("img-s3-near").style.transform =
+          "translate3d(" + (t3 * 18 + px * 22).toFixed(1) + "px, " + (-t3 * 30 + py * 10).toFixed(1) + "px, 0) scale(" + (1.01 + t3 * 0.03).toFixed(4) + ")";
+      }
+
+      if (showS4) {
+        var t4 = rangeProgress(p, 0.62, 0.86) * motionScale;
+        document.getElementById("img-s4-scene").style.transform =
+          "translate3d(" + ((t4 - 0.5) * 14 - px * 5).toFixed(1) + "px, " + (-py * 3).toFixed(1) + "px, 0) scale(1.02)";
+        document.getElementById("img-s4-mid").style.transform =
+          "translate3d(" + (-t4 * 24 + px * 12).toFixed(1) + "px, " + (t4 * 12 + py * 5).toFixed(1) + "px, 0) scale(" + (1.00 + t4 * 0.02).toFixed(4) + ")";
+        document.getElementById("img-s4-near").style.transform =
+          "translate3d(" + (t4 * 36 + px * 21).toFixed(1) + "px, " + (py * 9).toFixed(1) + "px, 0) scale(" + (1.01 + t4 * 0.025).toFixed(4) + ")";
+      }
+
+      if (showS5) {
+        var t5 = rangeProgress(p, 0.85, 1.0) * motionScale;
+        document.getElementById("img-s5-scene").style.transform =
+          "translate3d(" + (-px * 4).toFixed(1) + "px, " + (-py * 3).toFixed(1) + "px, 0) scale(1.015)";
+        document.getElementById("img-s5-mid").style.transform =
+          "translate3d(" + ((1 - t5) * 20 + px * 11).toFixed(1) + "px, " + ((1 - t5) * 14 + py * 5).toFixed(1) + "px, 0) scale(1.01)";
+        document.getElementById("img-s5-near").style.transform =
+          "translate3d(" + ((1 - t5) * 34 + px * 20).toFixed(1) + "px, " + (py * 8).toFixed(1) + "px, 0) scale(1.015)";
+      }
+
+      /* Copy Beat Envelopes */
+      updateBeatState("beat-2", p, 0.235, 0.26, 0.365, 0.39);
+      updateBeatState("beat-3", p, 0.455, 0.48, 0.585, 0.61);
+      updateBeatState("beat-4", p, 0.675, 0.70, 0.795, 0.82);
+      updateBeatState("beat-5", p, 0.885, 0.91, 1.01, 1.05);
+
+      /* Website Title & Corner Controls Visible Immediately at p = 0 */
+
+      /* Update Active Chapter Dot */
+      var activeIdx = p < 0.21 ? 0 : (p < 0.43 ? 1 : (p < 0.65 ? 2 : (p < 0.86 ? 3 : 4)));
+      var dots = document.querySelectorAll("#chapter-rail .rail-dot");
+      for (var d = 0; d < dots.length; d++) {
+        dots[d].classList.toggle("active", d === activeIdx);
+      }
+    }
+
+    function updateBeatState(id, p, inStart, inFull, outStart, outEnd) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var op = 0;
+      if (p >= inStart && p < inFull) {
+        op = rangeProgress(p, inStart, inFull);
+      } else if (p >= inFull && p <= outStart) {
+        op = 1;
+      } else if (p > outStart && p < outEnd) {
+        op = 1 - rangeProgress(p, outStart, outEnd);
+      }
+      if (op <= 0.01) {
+        el.style.visibility = "hidden";
+        el.style.opacity = "0";
+        el.classList.remove("is-Interactive");
+      } else {
+        el.style.visibility = "visible";
+        el.style.opacity = op.toFixed(3);
+        var lift = prefersReducedMotion ? 0 : ((1 - op) * 14);
+        el.style.transform = "translate3d(0, " + lift.toFixed(1) + "px, 0)";
+        el.classList.toggle("is-Interactive", op > 0.45);
+      }
+    }
+
+    function tickLoop() {
+      targetP = readScrollP();
+      if (qaScreenshotMode || prefersReducedMotion || qaFixedP !== null) {
+        smoothP = targetP;
+        smoothPtrX = 0;
+        smoothPtrY = 0;
+      } else {
+        smoothP += (targetP - smoothP) * 0.14;
+        if (Math.abs(targetP - smoothP) < 0.00015) smoothP = targetP;
+        smoothPtrX += (pointerX - smoothPtrX) * 0.09;
+        smoothPtrY += (pointerY - smoothPtrY) * 0.09;
+      }
+      applyParallaxFrame(smoothP, smoothPtrX, smoothPtrY);
+      if (!qaScreenshotMode) {
+        requestAnimationFrame(tickLoop);
+      }
+    }
+
+    /* Native <dialog> Open/Close Helpers with Safe Fallback */
+    function showDialogSafe(id) {
+      var dlg = document.getElementById(id);
+      if (!dlg) return;
+      try {
+        if (!dlg.open) dlg.showModal();
+      } catch (e) {
+        dlg.setAttribute("open", "");
+      }
+    }
+
+    function closeDialog(id) {
+      var dlg = document.getElementById(id);
+      if (!dlg) return;
+      try {
+        if (dlg.open) dlg.close();
+        else dlg.removeAttribute("open");
+      } catch (e) {
+        dlg.removeAttribute("open");
+      }
+    }
+
+    function openCatalogDialog(tab, catFilter) {
+      setCatalogTab(tab || "capsules");
+      if (catFilter) filterSkus(catFilter);
+      showDialogSafe("dlg-catalog");
+    }
+
+    function openBomDialog() {
+      renderBomSummary();
+      showDialogSafe("dlg-bom");
+    }
+
+    function openCompanyDialog() {
+      renderQcSteps();
+      showDialogSafe("dlg-company");
+    }
+
+    function switchToBomFromCatalog() {
+      closeDialog("dlg-catalog");
+      openBomDialog();
+    }
+
+    function switchToCatalogFromBom() {
+      closeDialog("dlg-bom");
+      openCatalogDialog("skus", "all");
+    }
+
+    function setCatalogTab(tab) {
+      var tabs = ["capsules", "skus", "craft"];
+      for (var i = 0; i < tabs.length; i++) {
+        var b = document.getElementById("ctab-" + tabs[i]);
+        var v = document.getElementById("cview-" + tabs[i]);
+        if (b) b.classList.toggle("active", tabs[i] === tab);
+        if (v) v.classList.toggle("is-hidden", tabs[i] !== tab);
+      }
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById("toast-banner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove("visible");
+      }, 2500);
+    }
+
+    function setLang(lang) {
+      currentLang = lang === "zh" ? "zh" : "en";
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      document.getElementById("lang-en-btn").classList.toggle("active", currentLang === "en");
+      document.getElementById("lang-zh-btn").classList.toggle("active", currentLang === "zh");
+
+      var dict = I18N[currentLang];
+      var nodes = document.querySelectorAll("[data-i18n]");
+      for (var i = 0; i < nodes.length; i++) {
+        var k = nodes[i].getAttribute("data-i18n");
+        if (dict[k] !== undefined) nodes[i].textContent = dict[k];
+      }
+
+      var sEl = document.getElementById("sku-search-input");
+      if (sEl) sEl.placeholder = dict.searchPlaceholder;
+      var bEl = document.getElementById("opt-buyer");
+      if (bEl) bEl.placeholder = dict.buyerPlaceholder;
+      var wEl = document.getElementById("opt-window");
+      if (wEl) wEl.placeholder = dict.windowPlaceholder;
+
+      renderFlagshipMatrix();
+      renderSkuTable();
+      renderQcSteps();
+      renderBomSummary();
+    }
+
+    function switchProdTab(cardIdx, tabIdx) {
+      prodTabState[cardIdx] = tabIdx;
+      renderFlagshipMatrix();
+    }
+
+    function getCurrentSlotSrc(slotId, fallbackSrc) {
+      var existing = document.querySelector('img[data-slot="' + slotId + '"]');
+      if (existing && existing.getAttribute("src")) return existing.getAttribute("src");
+      return fallbackSrc;
+    }
+
+    function renderFlagshipMatrix() {
+      var wrap = document.getElementById("flagship-matrix-container");
+      if (!wrap) return;
+      var isZh = currentLang === "zh";
+      var html = "";
+      for (var i = 0; i < FLAGSHIP_CARDS.length; i++) {
+        var c = FLAGSHIP_CARDS[i];
+        var tIdx = prodTabState[i] || 0;
+        var tabs = isZh ? c.tabsZh : c.tabsEn;
+        var rows = (isZh ? c.panelsZh : c.panelsEn)[tIdx];
+        var src = getCurrentSlotSrc(c.slot, c.img);
+        html += '<article class="prod-card">';
+        html += '  <div class="prod-img-box"><img data-slot="' + c.slot + '" src="' + src + '" alt="' + c.sku + '" />';
+        html += '    <div class="prod-badges tabular"><span class="p-badge-dark">' + c.sku + '</span><span class="p-badge-light">' + (isZh ? c.packZh : c.packEn) + '</span></div>';
+        html += '  </div>';
+        html += '  <div class="prod-body">';
+        html += '    <h4 class="prod-h4">' + (isZh ? c.titleZh : c.titleEn) + '</h4>';
+        html += '    <p class="prod-desc">' + (isZh ? c.subZh : c.subEn) + '</p>';
+        html += '    <div class="spec-tabs">';
+        for (var t = 0; t < 3; t++) {
+          html += '<button type="button" class="spec-tbtn' + (tIdx === t ? ' active' : '') + '" onclick="switchProdTab(' + i + ',' + t + ')">' + tabs[t] + '</button>';
+        }
+        html += '    </div>';
+        html += '    <div class="spec-panel tabular">';
+        for (var r = 0; r < rows.length; r++) {
+          html += '<div class="spec-row"><span class="spec-k">' + rows[r][0] + '</span><span class="spec-v">' + rows[r][1] + '</span></div>';
+        }
+        html += '    </div>';
+        html += '    <div class="prod-btns">';
+        html += '      <button type="button" class="btn-trial" onclick="quickAddBom(\'' + c.sku + '\', 1)">' + (isZh ? '+1 箱测样试单' : '+1 Trial Carton') + '</button>';
+        html += '      <button type="button" class="btn-bulk" onclick="quickAddBom(\'' + c.sku + '\', 6)">' + (isZh ? '+6 箱标准起订' : '+6 MOQ Cartons') + '</button>';
+        html += '    </div>';
+        html += '  </div>';
+        html += '</article>';
+      }
+      wrap.innerHTML = html;
+    }
+
+    function filterSkus(cat) {
+      currentSkuCat = cat;
+      var btns = document.querySelectorAll("#sku-cat-pills .cat-pill");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("active", btns[i].getAttribute("data-cat") === cat);
+      }
+      renderSkuTable();
+    }
+
+    function handleSkuSearch(val) {
+      currentSkuQuery = (val || "").trim().toLowerCase();
+      renderSkuTable();
+    }
+
+    function renderSkuTable() {
+      var tbody = document.getElementById("sku-table-body");
+      var countEl = document.getElementById("sku-showing-count");
+      if (!tbody) return;
+      var isZh = currentLang === "zh";
+      var matched = [];
+      for (var i = 0; i < SKU_CATALOG.length; i++) {
+        var s = SKU_CATALOG[i];
+        if (currentSkuCat !== "all" && s.cat !== currentSkuCat) continue;
+        if (currentSkuQuery) {
+          var hay = (s.sku + " " + s.nameEn + " " + s.nameZh + " " + s.fabEn + " " + s.fabZh + " " + s.ratio).toLowerCase();
+          if (hay.indexOf(currentSkuQuery) === -1) continue;
+        }
+        matched.push(s);
+      }
+      var html = "";
+      for (var j = 0; j < matched.length; j++) {
+        var item = matched[j];
+        var q = bomState[item.sku] || 0;
+        html += '<tr class="' + (q > 0 ? 'in-bom' : '') + '">';
+        html += '  <td style="font-weight:800;">' + item.sku + '</td>';
+        html += '  <td><div style="font-weight:700;">' + (isZh ? item.nameZh : item.nameEn) + '</div><div style="font-size:11px;color:var(--accent-lagoon);font-weight:600;">' + (isZh ? item.catZh : item.catEn) + '</div></td>';
+        html += '  <td>' + (isZh ? item.fabZh : item.fabEn) + '</td>';
+        html += '  <td>' + item.ratio + '</td>';
+        html += '  <td class="num">' + item.pcs + '</td>';
+        html += '  <td class="num">' + item.dim + ' / ' + item.cbm.toFixed(3) + '</td>';
+        html += '  <td class="num">' + item.gw.toFixed(1) + '</td>';
+        html += '  <td class="num">' + item.moq + (isZh ? ' 箱' : ' Ctns') + '</td>';
+        html += '  <td class="num"><div class="stepper"><button type="button" class="step-b" onclick="updateBomQty(\'' + item.sku + '\', -1)">-</button><span class="step-v">' + q + '</span><button type="button" class="step-b" onclick="updateBomQty(\'' + item.sku + '\', 1)">+</button></div></td>';
+        html += '</tr>';
+      }
+      if (!matched.length) {
+        html = '<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--ink-muted);">' + (isZh ? '无匹配款式，请切换筛选条件。' : 'No matching SKUs found.') + '</td></tr>';
+      }
+      tbody.innerHTML = html;
+      if (countEl) {
+        countEl.textContent = isZh ? ("当前显示 " + matched.length + " / 24 款出口标准 SKU") : ("Showing " + matched.length + " of 24 export SKUs");
+      }
+    }
+
+    function renderQcSteps() {
+      var box = document.getElementById("qc-steps-container");
+      if (!box) return;
+      var isZh = currentLang === "zh";
+      var html = "";
+      for (var i = 0; i < QC_STEPS.length; i++) {
+        var st = QC_STEPS[i];
+        html += '<div style="padding:11px 13px;background:var(--bg-paper);border:1px solid var(--line-warm);border-radius:8px;">';
+        html += '  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong style="font-size:13px;">' + (isZh ? st.titleZh : st.titleEn) + '</strong><span style="font-size:11px;font-weight:700;color:var(--accent-lagoon);">' + st.std + '</span></div>';
+        html += '  <div style="font-size:12px;color:var(--ink-body);">' + (isZh ? st.descZh : st.descEn) + '</div>';
+        html += '</div>';
+      }
+      box.innerHTML = html;
+    }
+
+    function quickAddBom(sku, delta) {
+      updateBomQty(sku, delta);
+      showToast(currentLang === "zh" ? ("已加入装柜清单: " + sku + " (+" + delta + " 箱)") : ("Added to BOM: " + sku + " (+" + delta + " Cartons)"));
+    }
+
+    function updateBomQty(sku, delta) {
+      var next = (bomState[sku] || 0) + delta;
+      if (next <= 0) delete bomState[sku];
+      else bomState[sku] = next;
+      renderSkuTable();
+      renderBomSummary();
+    }
+
+    function setContainerMode(mode) {
+      currentContainerMode = mode;
+      var modes = ["lcl", "20gp", "40hq"];
+      for (var i = 0; i < modes.length; i++) {
+        var el = document.getElementById("cmode-" + modes[i]);
+        if (el) el.classList.toggle("active", modes[i] === mode);
+      }
+      renderBomSummary();
+    }
+
+    function loadBomPreset(preset) {
+      bomState = {};
+      if (preset === "trial") {
+        bomState = { "XC09-OP01": 2, "XC09-BK04": 2, "XC09-RG08": 2, "XC09-SH19": 2 };
+        setContainerMode("lcl");
+      } else if (preset === "20gp") {
+        bomState = { "XC09-OP01": 45, "XC09-OP02": 40, "XC09-BK04": 55, "XC09-BK05": 45, "XC09-RG08": 50, "XC09-RG09": 40, "XC09-FM15": 35, "XC09-SH19": 30, "XC09-HT22": 20 };
+        setContainerMode("20gp");
+      } else if (preset === "40hq") {
+        bomState = { "XC09-OP01": 95, "XC09-OP02": 85, "XC09-OP03": 70, "XC09-BK04": 110, "XC09-BK05": 95, "XC09-BK06": 65, "XC09-RG08": 95, "XC09-RG09": 75, "XC09-FM14": 50, "XC09-FM15": 50, "XC09-SH19": 40, "XC09-HT22": 30 };
+        setContainerMode("40hq");
+      }
+      renderSkuTable();
+      renderBomSummary();
+      showToast(currentLang === "zh" ? "已加载预设装柜配比方案" : "Loaded container preset");
+    }
+
+    function clearBom() {
+      bomState = {};
+      renderSkuTable();
+      renderBomSummary();
+      showToast(currentLang === "zh" ? "已清空 BOM 清单" : "Cleared BOM");
+    }
+
+    function renderBomSummary() {
+      var isZh = currentLang === "zh";
+      var totalCtns = 0;
+      var totalPcs = 0;
+      var totalCbm = 0;
+      var totalGw = 0;
+      var activeSkus = 0;
+      var listHtml = "";
+
+      for (var i = 0; i < SKU_CATALOG.length; i++) {
+        var s = SKU_CATALOG[i];
+        var q = bomState[s.sku] || 0;
+        if (q <= 0) continue;
+        activeSkus++;
+        var lp = q * s.pcs;
+        var lc = q * s.cbm;
+        var lg = q * s.gw;
+        totalCtns += q;
+        totalPcs += lp;
+        totalCbm += lc;
+        totalGw += lg;
+        listHtml += '<div class="bom-line"><div><strong>' + s.sku + '</strong> · ' + (isZh ? s.nameZh : s.nameEn) + '<div style="font-size:11px;color:var(--ink-muted);">' + lp.toLocaleString() + (isZh ? ' 件/套 · ' : ' pcs/sets · ') + lc.toFixed(2) + ' CBM</div></div>';
+        listHtml += '<div class="stepper"><button type="button" class="step-b" onclick="updateBomQty(\'' + s.sku + '\', -1)">-</button><span class="step-v">' + q + '</span><button type="button" class="step-b" onclick="updateBomQty(\'' + s.sku + '\', 1)">+</button></div></div>';
+      }
+
+      if (!activeSkus) {
+        listHtml = '<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:12.5px;">' + (isZh ? '暂无已选箱规，请点击上方“+ 继续挑选 24 款 SKU”添加。' : 'No cartons staged yet. Click + Add / Edit 24 SKUs above.') + '</div>';
+      }
+
+      document.getElementById("bom-selected-list").innerHTML = listHtml;
+      document.getElementById("stat-cartons").textContent = totalCtns.toLocaleString();
+      document.getElementById("stat-pcs").textContent = totalPcs.toLocaleString();
+      document.getElementById("stat-cbm").textContent = totalCbm.toFixed(2);
+      document.getElementById("stat-gw").textContent = Math.round(totalGw).toLocaleString();
+      document.getElementById("bom-sku-badge").textContent = isZh ? (activeSkus + " 款已选") : (activeSkus + " SKUs Active");
+
+      var ctnTxt = totalCtns + (isZh ? " 箱" : " Ctns");
+      document.getElementById("corner-bom-count").textContent = ctnTxt;
+      document.getElementById("dlg-bom-badge").textContent = ctnTxt;
+
+      var cap = currentContainerMode === "20gp" ? 28.0 : (currentContainerMode === "40hq" ? 68.0 : 15.0);
+      var pct = cap > 0 ? (totalCbm / cap) * 100 : 0;
+      var pallets = totalCbm > 0 ? Math.max(1, Math.ceil(totalCbm / 1.45)) : 0;
+      document.getElementById("util-fill-bar").style.width = Math.min(100, pct).toFixed(1) + "%";
+      document.getElementById("util-pct-label").textContent = pct.toFixed(1) + "%";
+
+      if (currentContainerMode === "lcl") {
+        document.getElementById("util-target-label").textContent = isZh ? "目标：胶州 JZ-13 集拼散货 (参考 15.0 CBM)" : "Target: JZ-13 LCL / Trial Consolidation (15.0 CBM Ref)";
+      } else if (currentContainerMode === "20gp") {
+        document.getElementById("util-target-label").textContent = isZh ? "目标：20GP 平柜 (实用容积 28.0 CBM)" : "Target: 20GP FCL Container (28.0 CBM Cap)";
+      } else {
+        document.getElementById("util-target-label").textContent = isZh ? "目标：40HQ 高柜 (实用容积 68.0 CBM)" : "Target: 40HQ FCL Container (68.0 CBM Cap)";
+      }
+
+      document.getElementById("util-advice-text").textContent = totalCbm === 0
+        ? (isZh ? "选择箱数后自动换算托盘数与推荐装柜方案。" : "Select cartons to estimate export pallets and container recommendation.")
+        : (isZh ? ("预估标准托盘 (1.2x1.0m): 约 " + pallets + " 托 · 支持胶州 JZ-13 集拼仓视频监装") : ("Estimated Export Pallets (1.2x1.0m): " + pallets + " pallet(s) · Consolidated via JZ-13 Qingdao Hub"));
+
+      refreshInquiryText();
+    }
+
+    function sanitizeNoAsterisk(str) {
+      return String(str || "").replace(/\*/g, "");
+    }
+
+    function refreshInquiryText() {
+      var isZh = currentLang === "zh";
+      var mktEl = document.getElementById("opt-market");
+      var grdEl = document.getElementById("opt-grading");
+      var trmEl = document.getElementById("opt-trim");
+      var incEl = document.getElementById("opt-incoterm");
+      var buyer = sanitizeNoAsterisk(document.getElementById("opt-buyer").value.trim());
+      var win = sanitizeNoAsterisk(document.getElementById("opt-window").value.trim());
+
+      var lines = [];
+      if (isZh) {
+        lines.push("SASUPPLY 出口询盘单 - XC-09 兴城/青岛泳装与 UPF 50+ 度假服饰基地");
+        lines.push("收件人: Wade Zuo (Sales Director) | Junhong (Qingdao) International Trading Co., Ltd.");
+        lines.push("--------------------------------------------------");
+        if (buyer) lines.push("采购方与目的港: " + buyer);
+        lines.push("目标市场与认证: " + mktEl.options[mktEl.selectedIndex].text);
+        lines.push("尺码放码与配比: " + grdEl.options[grdEl.selectedIndex].text);
+        lines.push("白牌辅料与包装: " + trmEl.options[trmEl.selectedIndex].text);
+        lines.push("贸易与结算条款: " + incEl.options[incEl.selectedIndex].text);
+        if (win) lines.push("期望交期窗口: " + win);
+        lines.push("--------------------------------------------------");
+        lines.push("已选款式箱规明细:");
+      } else {
+        lines.push("SASUPPLY B2B EXPORT RFQ - FACILITY XC-09 SWIMWEAR & UPF 50+ RESORT BASE");
+        lines.push("Attn: Wade Zuo (Sales Director) | Junhong (Qingdao) International Trading Co., Ltd.");
+        lines.push("--------------------------------------------------");
+        if (buyer) lines.push("Buyer & Destination: " + buyer);
+        lines.push("Target Market & Standard: " + mktEl.options[mktEl.selectedIndex].text);
+        lines.push("Size Run & Ratio Pack: " + grdEl.options[grdEl.selectedIndex].text);
+        lines.push("Private-Label Trim Tier: " + trmEl.options[trmEl.selectedIndex].text);
+        lines.push("Incoterm & Settlement: " + incEl.options[incEl.selectedIndex].text);
+        if (win) lines.push("Target Delivery Window: " + win);
+        lines.push("--------------------------------------------------");
+        lines.push("SELECTED SKU & MASTER CARTON BREAKDOWN:");
+      }
+
+      var totalCtns = 0;
+      var totalPcs = 0;
+      var totalCbm = 0;
+      var totalGw = 0;
+      var idx = 1;
+      for (var i = 0; i < SKU_CATALOG.length; i++) {
+        var s = SKU_CATALOG[i];
+        var q = bomState[s.sku] || 0;
+        if (q <= 0) continue;
+        var lp = q * s.pcs;
+        var lc = q * s.cbm;
+        var lg = q * s.gw;
+        totalCtns += q;
+        totalPcs += lp;
+        totalCbm += lc;
+        totalGw += lg;
+        lines.push(idx + ". [" + s.sku + "] " + (isZh ? s.nameZh : s.nameEn) + " | " + q + (isZh ? " 箱 (" : " Ctns (") + lp + (isZh ? " 件/套) | " : " Pcs/Sets) | ") + lc.toFixed(2) + " CBM | " + lg.toFixed(1) + " kg");
+        idx++;
+      }
+
+      if (idx === 1) {
+        lines.push(isZh ? "(暂未勾选具体 SKU，请发送 XC-09 报价单与印花色卡)" : "(No specific SKUs staged yet - requesting XC-09 line sheet & print swatch card)");
+      }
+
+      var pallets = totalCbm > 0 ? Math.max(1, Math.ceil(totalCbm / 1.45)) : 0;
+      lines.push("--------------------------------------------------");
+      if (isZh) {
+        lines.push("汇总: 共 " + totalCtns + " 箱 | " + totalPcs + " 件/套 | " + totalCbm.toFixed(2) + " CBM | " + Math.round(totalGw) + " kg | 约 " + pallets + " 托");
+        lines.push("请提供阶梯报价、数码印花手刮样周期及胶州 JZ-13 集拼排期。");
+      } else {
+        lines.push("TOTALS: " + totalCtns + " Cartons | " + totalPcs + " Units/Sets | " + totalCbm.toFixed(2) + " CBM | " + Math.round(totalGw) + " kg G.W. | Est. " + pallets + " Pallet(s)");
+        lines.push("Please provide tiered unit pricing, print strike-off lead time, and JZ-13 consolidation schedule.");
+      }
+
+      var clean = sanitizeNoAsterisk(lines.join("\n"));
+      var box = document.getElementById("inquiry-preview-text");
+      if (box) box.value = clean;
+      return clean;
+    }
+
+    function sendWhatsAppInquiry() {
+      var txt = refreshInquiryText();
+      window.open("https://wa.me/8615376737107?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    }
+
+    function sendEmailInquiry() {
+      var txt = refreshInquiryText();
+      var subj = currentLang === "zh" ? "SASUPPLY XC-09 泳装与UPF50+度假服饰 BOM 询盘单" : "SASUPPLY XC-09 Swimwear & UPF 50+ Resort Apparel BOM RFQ";
+      window.location.href = "mailto:wade@sasupply.cn?cc=base@sasupply.cn&subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(txt);
+    }
+
+    function copyPlainInquiry() {
+      var txt = refreshInquiryText();
+      var box = document.getElementById("inquiry-preview-text");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          showToast(currentLang === "zh" ? "已复制无星号纯文本询盘单" : "Copied plain-text BOM inquiry");
+        }).catch(function () {
+          fallbackCopy(box);
+        });
+      } else {
+        fallbackCopy(box);
+      }
+    }
+
+    function fallbackCopy(el) {
+      if (!el) return;
+      el.focus();
+      el.select();
+      try {
+        document.execCommand("copy");
+        showToast(currentLang === "zh" ? "已复制纯文本询盘单" : "Copied plain-text inquiry");
+      } catch (e) {}
+    }
+
+    /* Background Warm-Decoding of Offscreen Layers After Opening Cover Boots */
+    function warmDecodeOffscreenLayers() {
+      var imgs = document.querySelectorAll(".plane-img, .door-panel");
+      for (var i = 0; i < imgs.length; i++) {
+        if (imgs[i].decode) {
+          imgs[i].decode().catch(function () {});
+        }
+      }
+    }
+
+    window.addEventListener("resize", fitStage169);
+
+    if (hasFinePointer) {
+      window.addEventListener("mousemove", function (e) {
+        pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+        hoverTopEdge = e.clientY < 74;
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+      fitStage169();
+      renderFlagshipMatrix();
+      renderSkuTable();
+      renderQcSteps();
+      renderBomSummary();
+
+      /* Backdrop click closes native dialogs cleanly */
+      var dlgs = document.querySelectorAll("dialog.b2b-dialog");
+      for (var i = 0; i < dlgs.length; i++) {
+        dlgs[i].addEventListener("click", function (ev) {
+          if (ev.target === this) closeDialog(this.id);
+        });
+      }
+
+      targetP = readScrollP();
+      smoothP = targetP;
+      applyParallaxFrame(smoothP, 0, 0);
+
+      if (qaScreenshotMode) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            document.body.id = "screenshot-ready";
+          });
+        });
+      } else {
+        setTimeout(warmDecodeOffscreenLayers, 120);
+        requestAnimationFrame(tickLoop);
+      }
+    });
+  </script>
+</body>
+</html>
