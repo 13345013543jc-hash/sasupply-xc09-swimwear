@@ -390,35 +390,6 @@
       border-color: var(--accent-coral-hover);
     }
 
-    .lang-pill {
-      display: inline-flex;
-      align-items: center;
-      background-color: rgba(11, 29, 46, 0.84);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(250, 246, 240, 0.2);
-      border-radius: 999px;
-      padding: 2px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-ivory-soft);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      line-height: 1.2;
-    }
-
-    .lang-btn.active {
-      background-color: var(--bg-paper);
-      color: var(--ink-dark);
-    }
 
     /* Subtle Right-Edge Chapter Rail (Visible on Load) */
     #chapter-rail {
@@ -1122,6 +1093,255 @@
       transform: translateY(0);
     }
 
+    /* Dev-Only Shift+D Asset Drawer (Stripped in Production Zip) */
+    .dev-only.asset-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 390px;
+      max-width: 92vw;
+      height: 100dvh;
+      background-color: #0E1F2F;
+      color: var(--ink-ivory);
+      z-index: 300;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.45);
+      transition: right 0.24s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dev-only.asset-drawer.open {
+      right: 0;
+    }
+
+    .dev-head {
+      padding: 14px 16px;
+      background-color: #08131D;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(250, 246, 240, 0.12);
+    }
+
+    .dev-list {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: grid;
+      gap: 10px;
+    }
+
+    .dev-slot {
+      background-color: rgba(250, 246, 240, 0.06);
+      border: 1px solid rgba(250, 246, 240, 0.12);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+    }
+
+    .dev-slot input[type="file"] {
+      margin-top: 5px;
+      width: 100%;
+      font-size: 11px;
+    }
+
+
+    .plane-img,
+    .mobile-plate {
+      image-rendering: -webkit-optimize-contrast;
+    }
+
+    .mobile-plate {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    .finale-text-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(250, 246, 240, 0.58);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .finale-text-link:hover,
+    .finale-text-link:focus-visible {
+      color: #FFD1BF;
+      text-decoration-color: #FFD1BF;
+    }
+
+    @media (max-width: 767px) {
+      #stage-169 {
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        transform: none !important;
+      }
+
+      .scene-stack .plane-img,
+      #wipe-pier-layer,
+      #wipe-doors-layer {
+        display: none !important;
+      }
+
+      .scene-stack .mobile-plate {
+        display: block;
+      }
+
+      #cover-title-layer {
+        top: calc(114px + env(safe-area-inset-top)) !important;
+        padding: 0 14px;
+        z-index: 5;
+      }
+
+      .cover-giant-word {
+        font-size: clamp(2.35rem, 11.2vw, 3.6rem) !important;
+        line-height: 1.02 !important;
+        letter-spacing: 0.04em !important;
+        color: #10202C !important;
+        text-shadow: 0 2px 18px rgba(250, 246, 240, 0.72) !important;
+        text-wrap: balance;
+      }
+
+      #corner-chrome {
+        top: calc(10px + env(safe-area-inset-top)) !important;
+        left: 10px !important;
+        right: 10px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding: 0 !important;
+      }
+
+      .corner-wordmark {
+        width: 100%;
+        text-align: left;
+        font-size: 12px !important;
+        padding: 9px 13px !important;
+        border-radius: 12px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .corner-actions {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+      }
+
+      .corner-btn {
+        min-height: 40px !important;
+        padding: 8px 6px !important;
+        font-size: 11.5px !important;
+        border-radius: 11px !important;
+        justify-content: center;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      #chapter-rail {
+        display: none !important;
+      }
+
+      .chapter-beat {
+        top: auto !important;
+        left: 12px !important;
+        right: 12px !important;
+        bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 18px 18px 16px !important;
+        border-radius: 18px !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .chapter-beat.veil-light {
+        background: rgba(250, 247, 241, 0.90) !important;
+        box-shadow: 0 12px 32px rgba(16, 32, 44, 0.14) !important;
+      }
+
+      .chapter-beat.veil-light::before {
+        display: none !important;
+      }
+
+      .chapter-beat.beat-dark-theme {
+        background: rgba(14, 29, 41, 0.86) !important;
+        box-shadow: 0 14px 36px rgba(6, 14, 22, 0.34) !important;
+      }
+
+      .beat-h2 {
+        font-size: clamp(1.28rem, 5.6vw, 1.56rem) !important;
+        line-height: 1.18 !important;
+        margin-bottom: 8px !important;
+      }
+
+      .beat-p {
+        font-size: 13.5px !important;
+        line-height: 1.52 !important;
+        margin-bottom: 14px !important;
+      }
+
+      .beat-actions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+
+      .beat-actions button {
+        min-height: 42px !important;
+        font-size: 12.5px !important;
+        padding: 10px 14px !important;
+        flex: 1 1 auto;
+      }
+
+      dialog.b2b-dialog {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        max-height: 92dvh !important;
+        margin: auto 0 0 0 !important;
+        border-radius: 20px 20px 0 0 !important;
+      }
+
+      .dlg-header {
+        padding: 14px 16px !important;
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 10px;
+      }
+
+      .dlg-body {
+        padding: 14px 14px 24px !important;
+      }
+
+      .dlg-body input,
+      .dlg-body select,
+      .dlg-body textarea {
+        font-size: 16px !important;
+      }
+
+      .qty-btn {
+        min-width: 36px !important;
+        min-height: 36px !important;
+      }
+    }
+
     @media (max-width: 920px) {
       .chapter-beat {
         max-width: 88vw;
@@ -1187,7 +1407,7 @@
 
 <!-- Lazy-loaded GA4 (loaded on first interaction / idle) -->
 <script>(function(){var L=false,ID='G-E3W0KF3RV5';function load(){if(L)return;L=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID,{send_page_view:true});}['pointerdown','keydown','scroll'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});if('requestIdleCallback'in window){requestIdleCallback(function(){setTimeout(load,1500)},{timeout:5000})}else{setTimeout(load,2000)}})();</script>
-  </head>
+</head>
 <body>
   <!-- Scroll Track Driving Progress p in [0, 1] -->
   <div id="scroll-track" aria-hidden="true"></div>
@@ -1197,6 +1417,7 @@
     <div id="stage-169">
       <!-- Scene 1: Opening Cover - Oceanfront Infinity Pool 5-Form Lineup -->
       <section id="scene-1" class="scene-stack is-active" aria-label="Resort Swimwear Capsule Cover">
+        <img id="img-m1-scene" class="mobile-plate" data-slot="m1-scene" loading="lazy" src="assets/mobile/m1-scene.webp" alt="Vertical mobile hero of three resort swimwear mannequins by sunlit infinity pool" />
         <img id="img-s1-scene" class="plane-img z-scene" data-slot="s1-scene" src="assets/layers/s1-scene.webp" alt="Golden hour oceanfront infinity pool resort terrace" />
         <div id="cover-title-layer" class="z-cover-title">
           <h1 class="cover-giant-word" data-i18n="coverWord">RESORT SWIM</h1>
@@ -1207,6 +1428,7 @@
 
       <!-- Scene 2: Coastal Movement, Sculpted Cutouts & Sheer Sarongs -->
       <section id="scene-2" class="scene-stack" aria-label="Coastal Movement and Sheer Sarong Sets">
+        <img id="img-m2-scene" class="mobile-plate" data-slot="m2-scene" loading="lazy" src="assets/mobile/m2-scene.webp" alt="Vertical mobile resort swimwear lifestyle on sunlit coastal stone promenade" />
         <img id="img-s2-scene" class="plane-img z-scene" data-slot="s2-scene" src="assets/layers/s2-scene.webp" alt="Resort swimwear worn in coastal motion along sunlit stone walkway" />
         <img id="img-s2-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s2-mid" src="assets/layers/s2-mid.webp" alt="Travertine stone ledge with frosted swimwear pouches and floral swatches" />
         <img id="img-s2-near" class="plane-img z-near" data-slot="s2-near" src="assets/layers/s2-near.webp" alt="Foreground sunlit bougainvillea blossoms" />
@@ -1214,6 +1436,7 @@
 
       <!-- Scene 3: Mediterranean Showroom - Certified UPF 50+ Sun Apparel & Packable Hats -->
       <section id="scene-3" class="scene-stack" aria-label="Certified UPF 50+ Cooling Hoodies and Packable Sun Hats">
+        <img id="img-m3-scene" class="mobile-plate" data-slot="m3-scene" loading="lazy" src="assets/mobile/m3-scene.webp" alt="Vertical mobile sunlit coastal travertine swimwear craft showroom" />
         <img id="img-s3-scene" class="plane-img z-scene" data-slot="s3-scene" src="assets/layers/s3-scene.webp" alt="Sunlit Mediterranean resort showroom with Venetian plaster wall and ocean windows" />
         <img id="img-s3-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s3-mid" src="assets/layers/s3-mid.webp" alt="Travertine showroom counter displaying UPF 50+ zip hoodies and scarf sun hats" />
         <img id="img-s3-near" class="plane-img z-near" data-slot="s3-near" src="assets/layers/s3-near.webp" alt="Foreground sunlit indoor palm leaves" />
@@ -1221,6 +1444,7 @@
 
       <!-- Scene 4: XC-09 Workshop - 1.2mm Ferrous Conveyor Needle Detection -->
       <section id="scene-4" class="scene-stack" aria-label="Conveyor Needle Detection and 4-Needle 6-Thread Production">
+        <img id="img-m4-scene" class="mobile-plate" data-slot="m4-scene" loading="lazy" src="assets/mobile/m4-scene.webp" alt="Vertical mobile XC-09 swimwear conveyor needle detection and QC floor" />
         <img id="img-s4-scene" class="plane-img z-scene" data-slot="s4-scene" src="assets/layers/s4-scene.webp" alt="XC-09 swimwear workshop conveyor needle detection machine and bulk racks" />
         <img id="img-s4-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s4-mid" src="assets/layers/s4-mid.webp" alt="Inspection cart stacked with frosted zipper pouches of tropical swimwear" />
         <img id="img-s4-near" class="plane-img z-near" data-slot="s4-near" src="assets/layers/s4-near.webp" alt="Foreground garment rack with coral and floral printed swimsuits" />
@@ -1228,6 +1452,7 @@
 
       <!-- Scene 5: Finale - Qingdao JZ-13 Consolidation Hub & Direct OEM Desk -->
       <section id="scene-5" class="scene-stack" aria-label="Qingdao JZ-13 Consolidation Hub and Direct Container BOM">
+        <img id="img-m5-scene" class="mobile-plate" data-slot="m5-scene" loading="lazy" src="assets/mobile/m5-scene.webp" alt="Vertical mobile Qingdao JZ-13 export consolidation hub at sunset" />
         <img id="img-s5-scene" class="plane-img z-scene" data-slot="s5-scene" src="assets/layers/s5-scene.webp" alt="Qingdao JZ-13 export consolidation bay with stretch-wrapped plain kraft pallets" />
         <img id="img-s5-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s5-mid" src="assets/layers/s5-mid.webp" alt="Export sample table with frosted swimwear pouches, swatch fan and plain kraft box" />
         <img id="img-s5-near" class="plane-img z-near" data-slot="s5-near" src="assets/layers/s5-near.webp" alt="Foreground stretch-wrapped plain kraft cartons on wooden export pallet" />
@@ -1277,7 +1502,7 @@
     <!-- Beat 5 Finale -->
     <article id="beat-5" class="chapter-beat beat-dark-theme beat-pos-finale">
       <h2 class="beat-h2" data-i18n="b5Title">Consolidate your resort capsule ex-Qingdao.</h2>
-      <p class="beat-p" data-i18n="b5Body">Combine trial assortments or full 20GP and 40HQ containers across 24 white-label SKUs at our self-operated 1,600 m2 Jiaozhou JZ-13 hub, 35 minutes from Qingdao Port. Direct factory desk: Wade Zuo (+86 15376737107 · wade@sasupply.cn).</p>
+      <p class="beat-p">Combine trial assortments or full 20GP and 40HQ containers across 24 white-label SKUs at our self-operated 1,600 m2 Jiaozhou JZ-13 hub, 35 minutes from Qingdao Port. Direct factory desk: Wade Zuo (<a href="https://wa.me/8615376737107?text=Hi%20Wade%2C%20I%20would%20like%20to%20discuss%20an%20XC-09%20Resort%20Swimwear%20OEM%20order." target="_blank" rel="noopener noreferrer" class="finale-text-link">+86 15376737107</a> · <a href="mailto:wade@sasupply.cn?subject=SASUPPLY%20XC-09%20Swimwear%20OEM%20Inquiry" class="finale-text-link">wade@sasupply.cn</a>).</p>
       <div class="beat-actions">
         <button type="button" class="btn-stage-primary" onclick="openBomDialog()" data-i18n="b5Btn1">Configure Trial / 20GP / 40HQ BOM</button>
         <button type="button" class="btn-stage-ghost-light" onclick="openCatalogDialog('capsules')" data-i18n="b5Btn2">4 Core Capsules &amp; 24 SKUs</button>
@@ -1297,10 +1522,6 @@
         <span id="corner-bom-count">8 Ctns</span>
       </button>
       <button type="button" class="corner-btn" onclick="openCompanyDialog()" data-i18n="cornerCompany">QC &amp; JZ-13</button>
-      <div class="lang-pill" role="group" aria-label="Language Switcher">
-        <button type="button" id="lang-en-btn" class="lang-btn active" onclick="setLang('en')">EN</button>
-        <button type="button" id="lang-zh-btn" class="lang-btn" onclick="setLang('zh')">中文</button>
-      </div>
     </div>
   </header>
 
@@ -1600,6 +1821,8 @@
   <!-- Toast Banner -->
   <div id="toast-banner" role="status" aria-live="polite"></div>
 
+  
+
   <script>
     /* Deterministic URL Query Hooks (?p=0..1, ?screenshot=1, ?reducedMotion=1) */
     var urlParams = new URLSearchParams(window.location.search);
@@ -1745,120 +1968,6 @@
         footAddr: "Office: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China",
         footHub: "Warehouse: JZ-13 Self-Operated 1,600 m2 Export Consolidation Hub, Jiaozhou, Qingdao (35 mins to Qianwan Port)",
         footDirector: "Sales Director: Wade Zuo"
-      },
-      zh: {
-        coverSub: "SASUPPLY XC-09 · 兴城与青岛泳装及防晒度假服饰出口基地",
-        coverWord: "海岸度假泳装",
-        cornerBrand: "SASUPPLY · XC-09 | 泳装与 UPF 50+ 度假服饰基地",
-        cornerCatalog: "主力系列与24款箱规",
-        cornerBom: "装柜BOM询盘:",
-        cornerCompany: "品控与胶州集拼",
-        b2Title: "动态实穿依旧贴合显瘦",
-        b2Body: "采用 210G 高针密 GRS 再生锦纶混纺抗氯氨纶，深 V 圆环、245G 立体泡泡纱与高开叉剪裁经 50 小时泳池氯水浸泡依旧紧致回弹，配套同花色零色差 75D 飘逸雪纺沙龙裹裙。",
-        b2Btn1: "查看性感泳装与沙龙裙系列",
-        b2Btn2: "面料与跨底布印花工艺",
-        b3Title: "涉水级 UPF 50+ 物理防晒衣帽",
-        b3Body: "通过澳洲 AS/NZS 4399 与美标 AATCC 183 UPF 50+ 实测（紫外线阻隔率超 98.5%），覆盖四针六线防磨冲浪连体衣、145G 木糖醇冰感连帽防晒衣及可卷收丝巾宽檐遮阳帽。",
-        b3Btn1: "查看防晒衣与度假防晒帽规格",
-        b3Btn2: "冲浪防晒衣尺码箱规表",
-        b4Title: "每袋成衣均过 1.2mm 龙门检针",
-        b4Body: "月锁定产能 260,000 件，大货标准交期 18 至 25 天。每件成衣贴妥卫生底贴封入半透磨砂拉链袋后，100% 逐袋通过 1.2mm 铁磁输送带龙门检针机并执行驻厂 AQL 2.5 抽检。",
-        b4Btn1: "打开 24 款完整尺码箱规总表",
-        b4Btn2: "30/40/30 节点验货保障",
-        b5Title: "青岛胶州自营仓一柜集拼直发",
-        b5Body: "依托距青岛前湾港 35 分钟的胶州 JZ-13 自营 1,600㎡ 集拼周转仓，支持 24 款白牌现货版型多款混批试单或 20GP / 40HQ 整柜视频监装出运。业务直联：Wade Zuo (+86 15376737107 · wade@sasupply.cn)。",
-        b5Btn1: "配置试单 / 20GP / 40HQ 装柜 BOM",
-        b5Btn2: "浏览 4 大主力系列与 24 款箱规",
-        b5Btn3: "公司主体与 JZ-13 集拼保障",
-        dlgCatTitle: "XC-09 无标白牌度假泳装与 UPF 50+ 防晒服饰选品工作台",
-        dlgCatSub: "OEKO-TEX 100 · BSCI 验厂 · GRS 4.0 再生认证 · AS/NZS 4399 UPF 50+ · 月产能 260,000 件",
-        goToBomBtn: "打开装柜 BOM 测算台",
-        btnClose: "关闭",
-        tabCapsules: "4 大主力白牌胶囊系列",
-        tabSkus: "24 款完整尺码箱规名录",
-        tabCraft: "度假纺织与跨面料印花工艺",
-        dlgCatHint: "全系标配 0.16mm 独立半透磨砂拉链袋及五层防潮无字牛皮大货外箱。",
-        catAll: "全部 24 款 SKU",
-        catSwim: "女式性感泳装 (7)",
-        catRash: "UPF50+ 冲浪防晒衣 (6)",
-        catFamily: "情侣与家庭配套 (5)",
-        catUpf: "防晒连帽衣与遮阳帽 (6)",
-        searchPlaceholder: "搜索 SKU、圆环镂空、沙龙裙、泡泡纱、UPF 50+、克重...",
-        thSku: "SKU 编号",
-        thName: "款式版型与成套配置",
-        thFabric: "面料克重与防晒等级",
-        thRatio: "尺码配比包",
-        thPcs: "装箱数",
-        thDim: "外箱(cm) / CBM",
-        thGw: "毛重(kg)",
-        thMoq: "起订箱数",
-        thBom: "BOM箱数",
-        tableFootNote: "点击任意行 + 号即可实时计入试单或 20GP / 40HQ 装柜 BOM 清单。",
-        craft1Title: "高开叉显腿剪裁与涉水高回弹抗氯表现",
-        craft1Text: "205-220 GSM 高针密再生锦纶混纺 20% 抗氯氨纶，经 50 小时泳池氯水与海水浸泡后回弹保持率达 94% 以上。",
-        craft1Spec: "ISO 105-E03 耐泳池氯水色牢度 4.5 级",
-        craft2Title: "245G 立体泡泡纱提花与手工钩编贝壳工艺",
-        craft2Text: "三维起皱高弹泡泡纱与速干丝光钩编结合，采用耐盐水不吸热树脂圆环与天然贝壳系带头，暴晒不烫肤不生锈。",
-        craft2Spec: "耐盐雾零腐蚀树脂圆环与天然贝壳配件",
-        craft3Title: "情侣与家庭跨面料数码印花色彩同步技术",
-        craft3Text: "分光测色仪校准印花曲线，确保女款弹力泳布、75D 半透防晒雪纺及男款 135G 速干桃皮绒沙滩裤色差小于 0.8。",
-        craft3Spec: "三种底布同花色色差控制 Delta-E < 0.8",
-        bomTitle: "交互式试单拼箱 / 20GP / 40HQ 装柜 BOM 与一键纯文本询盘台",
-        bomSub: "自动生成零星号纯文本采购规格单，支持一键直发 WhatsApp (+86 15376737107) 或邮箱 (wade@sasupply.cn)",
-        btnAddMoreSkus: "+ 继续挑选 24 款 SKU",
-        presetTrial: "度假爆款试单包 (8箱)",
-        preset20: "20GP 买手店配比 (360箱)",
-        preset40: "40HQ 分销整柜 (860箱)",
-        presetClear: "清空清单",
-        modeLcl: "JZ-13 集拼散货 (<15 CBM)",
-        mode20: "20GP 平柜 (28.0 CBM)",
-        mode40: "40HQ 高柜 (68.0 CBM)",
-        statCtnsLbl: "总外箱数 (Ctns)",
-        statPcsLbl: "成衣总件/套数",
-        statCbmLbl: "总体积 (CBM)",
-        statGwLbl: "总毛重 (kg)",
-        lblMarket: "目标出口市场与合规标准",
-        mktUs: "美国 / 加拿大 (FTC 洗标 & AATCC 183 UPF 50+)",
-        mktAu: "澳大利亚 / 新西兰 (AS/NZS 4399:2020 UPF 50+)",
-        mktEu: "欧洲 / 英国 (REACH, OEKO-TEX 100 & EN 13758)",
-        mktResort: "海岛度假买手店 / 多区域通用标准",
-        lblGrading: "尺码放码与配比包规格",
-        grdUs: "美澳标准码 XS-S-M-L-XL (1:2:3:2:1)",
-        grdEu: "欧码标准 34-36-38-40-42 (1:2:3:2:1)",
-        grdPlus: "常规码 + 大码曲线 1X-3X 定制配比",
-        grdSolid: "单码整袋装 / 买手指定配比入箱",
-        lblTrim: "白牌 / 私模辅料包装方案",
-        trmStd: "定制无感热转印领标 + 磨砂拉链袋 + 卫生底贴",
-        trmBlank: "100% 纯白牌中性无字水洗标（适合海外贴标）",
-        trmFull: "专属花型手刮打样 + 环保吊牌 + 定制拉链袋",
-        lblIncoterm: "贸易条款与集拼交货方式",
-        incFob: "FOB 青岛港 (30/40/30 节点验货付款)",
-        incCif: "CIF 目的港 (胶州 JZ-13 集拼仓统一出运)",
-        incDdp: "DDP 门到仓双清包税 (美 / 欧 / 澳专线)",
-        lblBuyer: "采购公司 / 联系人与目的港",
-        lblWindow: "期望打样与大货出运窗口",
-        buyerPlaceholder: "例如：Pacific Sunwear Imports - 洛杉矶 / 悉尼港",
-        windowPlaceholder: "例如：10天内确认产前样，下月中旬出运",
-        bomRightTitle: "纯文本标准化询盘单（零星号纯净格式）",
-        btnSendWa: "通过 WhatsApp 直发 BOM 询盘 (+86 15376737107)",
-        btnSendMail: "通过邮件发送正式询盘 (wade@sasupply.cn)",
-        btnCopyText: "一键复制纯文本 BOM 询盘单",
-        compDlgTitle: "SASUPPLY Co., Ltd. | 鋆泓(青岛)国际贸易有限公司",
-        compDlgSub: "XC-09 兴城/青岛泳装与 UPF 50+ 度假服饰基地 · 青岛胶州 JZ-13 自营 1,600㎡ 集拼仓",
-        qcTitle: "30 / 40 / 30 节点验货付款保障机制",
-        qcDesc: "每袋封装成衣均须通过 1.2mm 铁磁输送带检针机并出具批次检针单，装入合盖平整无字外箱转运至胶州 JZ-13 仓全程视频监装。",
-        ms1Title: "定金锁纱与花版打样",
-        ms1Desc: "锁定 GRS 再生纱线缸号、数码印花手刮样及全码产前样",
-        ms2Title: "驻厂检针与 AQL 2.5",
-        ms2Desc: "出具 UPF 防晒实测、检针记录与驻厂 AQL 2.5 验货报告后支付",
-        ms3Title: "JZ-13 监装见提单",
-        ms3Desc: "胶州仓全程视频拍箱号铅封监装，凭海运提单副本结清尾款",
-        qcStepsHeading: "驻厂四道纺织专检规程",
-        footContactH: "公司共享底座信息与业务直联",
-        footEntityH: "公司主体：SASUPPLY Co., Ltd. | 鋆泓(青岛)国际贸易有限公司 (Junhong (Qingdao) International Trading Co., Ltd.)",
-        footAddr: "办公地址：中国山东省青岛市黄岛区黄河东路 179 号楼 (Building 179, Huanghe East Road, Huangdao District, Qingdao)",
-        footHub: "集拼周转仓：青岛胶州 1,600㎡ 自营出口集拼仓（JZ-13，距青岛前湾港约 35 分钟）",
-        footDirector: "业务总监：Wade Zuo (Sales Director)"
       }
     };
 
@@ -1868,22 +1977,13 @@
         slot: "slot-06",
         img: "assets/cards/slot-06.webp",
         packEn: "54 Pcs / Ctn · 0.068 CBM",
-        packZh: "54 件/箱 · 0.068 CBM",
         titleEn: "Sculptural O-Ring, Cutout & Ruched Bustier One-Piece Series",
-        titleZh: "性感深V圆环、热带花卉单肩镂空与撞色聚拢连体泳衣系列",
         subEn: "Plunge O-ring halter, asymmetric hibiscus waist-cutout, and contrast-piped underwire tummy-control bustier.",
-        subZh: "涵盖深V圆环挂脖、热带木槿花单肩腰部镂空、撞色滚边钢托收腹三款欧美度假连体主力版型。",
         tabsEn: ["Fabric & UPF", "Size Ratio Pack", "OEM Trim & Carton"],
-        tabsZh: ["面料与内衬", "尺码配比包", "贴牌辅料与箱规"],
         panelsEn: [
           [["Shell Fabric", "210 GSM 80% GRS Recycled Nylon / 20% Elastane"], ["Compression Lining", "180 GSM Power-Mesh Tummy Control + Quick-Dry Cups"], ["Hardware & Fastness", "Salt-Safe Resin O-Ring · Chlorine Fastness 4.5"]],
           [["Standard Size Run", "US/AU XS-S-M-L-XL (EU 34-42 Available)"], ["Assorted Ratio Pack", "1:2:3:2:1 (9 Pcs per Pre-Sorted Polybag)"], ["Master Carton Load", "54 Pcs / Ctn (6 Packs x 9 Pcs) · MOQ 6 Ctns"]],
           [["Private-Label Trim", "Heat-Transfer Care Print + Hygienic Gusset Liner"], ["Unit Packaging", "0.16mm Frosted CPE Slider Zipper Pouch"], ["Export Carton Spec", "56 x 38 x 32 cm (0.068 CBM) · G.W. 12.4 kg"]]
-        ],
-        panelsZh: [
-          [["主面料成分", "210 GSM 80% GRS 再生锦纶 / 20% 抗氯氨纶"], ["塑形内衬结构", "180 GSM 收腹网布全衬 + 可拆卸速干胸垫"], ["五金与色牢度", "耐盐雾不吸热圆环扣 · 耐氯水色牢度 4.5 级"]],
-          [["标准尺码段", "美澳码 XS-S-M-L-XL（同步支持欧码 34-42）"], ["配比中袋装", "1:2:3:2:1（每中袋 9 件预配齐尺码）"], ["大货装箱量", "54 件/箱（6 组配比包 x 9 件）· 起订 6 箱"]],
-          [["贴牌辅料标配", "无感热转印领标洗标 + 抗菌卫生保护底贴"], ["单件内包装", "0.16mm 独立半透磨砂 CPE 拉链成衣袋"], ["外箱体积毛重", "56 x 38 x 32 cm (0.068 CBM) · 毛重 12.4 kg"]]
         ]
       },
       {
@@ -1891,22 +1991,13 @@
         slot: "slot-07",
         img: "assets/cards/slot-07.webp",
         packEn: "45 Sets / Ctn · 0.072 CBM",
-        packZh: "45 套/箱 · 0.072 CBM",
         titleEn: "Printed Bikini & Matching Sheer Chiffon Sarong 3-Piece Set",
-        titleZh: "热带花卉/佩斯利比基尼配半透雪纺沙龙裹裙三件套系列",
         subEn: "O-ring triangle or bandeau bikini set paired with a color-matched 75D sheer tie-waist chiffon sarong.",
-        subZh: "木槿花圆环挂脖或地中海佩斯利抹胸比基尼 + 同花色零色差 75D 飘逸雪纺系腰沙龙裹裙三件套。",
         tabsEn: ["Fabric & UPF", "Size Ratio Pack", "OEM Trim & Carton"],
-        tabsZh: ["双面料工艺", "尺码配比包", "贴牌辅料与箱规"],
         panelsEn: [
           [["Bikini Tricot", "205 GSM 82% Recycled Polyamide / 18% Elastane"], ["Matching Sarong", "75D Breathable Sheer Chiffon (145 x 52 cm)"], ["Print Calibration", "Spectrophotometer Delta-E < 0.8 Cross-Base Match"]],
           [["3-Pc Bundle Format", "Top + Bottom + Sheer Chiffon Sarong / Pouch"], ["Assorted Ratio Pack", "XS-S-M-L-XL (1:2:3:2:1 = 9 Complete Sets)"], ["Master Carton Load", "45 Sets / Ctn (5 Packs x 9 Sets) · MOQ 6 Ctns"]],
           [["Private-Label Trim", "Custom Heat-Seal Logo + Recycled Kraft Hangtag"], ["Unit Packaging", "Frosted Zipper Travel Pouch Showing Print"], ["Export Carton Spec", "56 x 38 x 34 cm (0.072 CBM) · G.W. 13.2 kg"]]
-        ],
-        panelsZh: [
-          [["比基尼主布", "205 GSM 82% 再生锦纶 / 18% 氨纶高精数码湿印"], ["配套沙龙裹裙", "75D 轻薄透气雪纺纱（145 x 52 cm 密拷卷边）"], ["跨面料对色", "分光测色仪控色，泳布与雪纺 Delta-E < 0.8"]],
-          [["三件套入袋规格", "每袋含：比基尼上衣 + 泳裤 + 同花色雪纺沙龙裙"], ["配比中袋装", "XS-S-M-L-XL（1:2:3:2:1 = 9 套完整三件组）"], ["大货装箱量", "45 套/箱（5 组配比包 x 9 套）· 起订 6 箱"]],
-          [["贴牌辅料标配", "无感烫标 + 再生牛皮纸吊牌子弹挂粒 + 卫生底贴"], ["单套内包装", "半透磨砂拉链旅行袋（隔袋透出鲜艳印花）"], ["外箱体积毛重", "56 x 38 x 34 cm (0.072 CBM) · 毛重 13.2 kg"]]
         ]
       },
       {
@@ -1914,22 +2005,13 @@
         slot: "slot-08",
         img: "assets/cards/slot-08.webp",
         packEn: "48 Pcs / Ctn · 0.079 CBM",
-        packZh: "48 件/箱 · 0.079 CBM",
         titleEn: "UPF 50+ Zip-Front Surf Rashguard & Active Swim Separates",
-        titleZh: "UPF 50+ 活力撞色前拉链冲浪防晒衣与印花分体水上运动套",
         subEn: "Colorblock YKK zip-front surf bodysuit, tropical hibiscus cropped rashguard + boyshort set, and active tankini.",
-        subZh: "活力撞色前拉链长袖连体冲浪衣、木槿花长袖短款防晒分体套、撞色滚边挂脖运动泳装。",
         tabsEn: ["Fabric & UPF", "Size Ratio Pack", "OEM Trim & Carton"],
-        tabsZh: ["防晒与四针六线", "尺码配比包", "贴牌辅料与箱规"],
         panelsEn: [
           [["UV Shield Fabric", "220 GSM 78% Recycled Nylon / 22% Xtra-Life Elastane"], ["UPF Certification", "AS/NZS 4399 & AATCC 183 UPF 50+ (UVA/UVB > 98.6%)"], ["Seam & Zipper", "4-Needle 6-Thread Flatlock + YKK #5 Auto-Lock Zip"]],
           [["Standard Size Run", "Women XS-XL / Youth 6-14Y Matching Grading"], ["Assorted Ratio Pack", "1:2:2:2:1 (8 Pcs/Sets per Ratio Pack)"], ["Master Carton Load", "48 Pcs / Ctn (6 Packs x 8 Pcs) · MOQ 6 Ctns"]],
           [["Private-Label Trim", "UPF 50+ Rating Hangtag + Anti-Chafe Neck Seal"], ["Unit Packaging", "Heavy-Gauge Frosted EVA Zipper Pouch"], ["Export Carton Spec", "58 x 40 x 34 cm (0.079 CBM) · G.W. 14.6 kg"]]
-        ],
-        panelsZh: [
-          [["专业防晒主布", "220 GSM 78% 再生锦纶 / 22% 耐氯高弹莱卡"], ["权威防晒实测", "通过澳洲 AS/NZS 4399 与美标 AATCC 183 UPF 50+"], ["拼缝与拉链", "四针六线无骨防磨拼缝 + YKK 5号自锁树脂拉链"]],
-          [["标准尺码段", "女款 XS-XL（同步支持青少年 6-14Y 放码）"], ["配比中袋装", "1:2:2:2:1（每组 8 件/套均衡配比）"], ["大货装箱量", "48 件/箱（6 组配比包 x 8 件）· 起订 6 箱"]],
-          [["贴牌辅料标配", "UPF 50+ 防晒等级吊卡 + 无骨防磨热转印领标"], ["单件内包装", "加厚带透气孔磨砂 EVA 拉链防水收纳袋"], ["外箱体积毛重", "58 x 40 x 34 cm (0.079 CBM) · 毛重 14.6 kg"]]
         ]
       },
       {
@@ -1937,58 +2019,49 @@
         slot: "slot-09",
         img: "assets/cards/slot-09.webp",
         packEn: "48 Sets / Ctn · 0.084 CBM",
-        packZh: "48 套/箱 · 0.084 CBM",
         titleEn: "UPF 50+ Cooling Zip Sun Hoodie & Packable Resort Hat Capsule",
-        titleZh: "UPF 50+ 渐变/印花冰感连帽防晒衣与可折叠度假遮阳帽同系组合",
         subEn: "Sunset-ombre & paisley-floral thumbhole zip sun hoodies paired with packable scarf-trimmed wide-brim hats & visors.",
-        subZh: "日落珊瑚渐变收腰拇指扣防晒衣、松石蓝花卉印花防晒衣，配套草编丝巾宽檐帽、双面印花渔夫帽与卷收空顶帽。",
         tabsEn: ["Fabric & UPF", "Size Ratio Pack", "OEM Trim & Carton"],
-        tabsZh: ["冰感衣与编织帽", "衣帽配套箱规", "贴牌辅料与箱规"],
         panelsEn: [
           [["Cooling Sun Hoodie", "145 GSM Cooling Micro-Mesh Poly-Spandex (UPF 50+)"], ["Packable Sun Hats", "UPF 50+ Braided Raffia & Cotton + Printed Scarf"], ["Functional Details", "Thumbhole Cuffs, Air Gusset & Crush-Recovery Brim"]],
           [["Ordering Flexibility", "Order Hoodies & Hats Separately or as Capsule"], ["Sizing Spec", "Hoodies XS-XL (1:2:2:2:1) · Hats Adjustable 55-59 cm"], ["Master Carton Load", "48 Units / Ctn (60 Hats / Ctn) · MOQ 5 Ctns"]],
           [["Private-Label Trim", "Custom Sweatband Woven Label + UPF 50+ Hangtag"], ["Unit Packaging", "Frosted Zipper Pouch + Crown Shape-Support Insert"], ["Export Carton Spec", "58 x 40 x 36 cm (0.084 CBM) · G.W. 13.8 kg"]]
-        ],
-        panelsZh: [
-          [["冰感防晒衣面料", "145 GSM 木糖醇凉感微孔再生聚酯氨纶（UPF 50+）"], ["度假遮阳帽材质", "UPF 50+ 可折叠柔韧草编与棉帆布 + 同花色雪纺丝巾"], ["核心功能细节", "袖口拇指扣、腋下透气拼接、帽檐卷收秒回弹"]],
-          [["灵活采购方式", "支持防晒衣、防晒帽单品装箱或同色系成套混装"], ["尺码与头围", "防晒衣 XS-XL (1:2:2:2:1) · 防晒帽可调节 55-59 cm"], ["大货装箱量", "48 件/箱（单订折叠帽 60 顶/箱）· 起订 5 箱"]],
-          [["贴牌辅料标配", "帽内止汗带织标 + 防晒衣无感烫标 + UPF 50+ 吊牌"], ["单件内包装", "独立磨砂拉链袋 + 宽檐帽防压定型内衬纸托"], ["外箱体积毛重", "58 x 40 x 36 cm (0.084 CBM) · 毛重 13.8 kg"]]
         ]
       }
     ];
 
     var SKU_CATALOG = [
-      { sku: "XC09-OP01", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Deep-Plunge O-Ring Halter Sculpting One-Piece (Coral / Lagoon)", nameZh: "深V树脂圆环挂脖收腰连体泳衣（珊瑚红/松石绿）", fabEn: "210G GRS Nylon/Spandex · Power-Mesh Lined", fabZh: "210G 再生锦纶氨纶 · 收腹网布全衬", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "56x38x32", cbm: 0.068, gw: 12.4, moq: 6 },
-      { sku: "XC09-OP02", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Tropical Hibiscus One-Shoulder Waist-Cutout One-Piece", nameZh: "热带木槿棕榈印花单肩腰部镂空高开叉连体泳衣", fabEn: "210G Digital Wet-Print Tricot · UPF 50+", fabZh: "210G 高精数码湿印泳衣布 · UPF 50+", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "56x38x32", cbm: 0.068, gw: 12.2, moq: 6 },
-      { sku: "XC09-OP03", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Contrast-Piped Underwire Ruched Bustier One-Piece", nameZh: "复古撞色滚边钢托聚拢褶皱收腹连体泳衣", fabEn: "220G Matte Compression Tricot · Molded Cup", fabZh: "220G 哑光高弹塑形布 · 立体钢托杯", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "56x38x34", cbm: 0.072, gw: 12.8, moq: 6 },
-      { sku: "XC09-BK04", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Coral Hibiscus O-Ring Bikini + Sheer Chiffon Sarong 3-Pc Set", nameZh: "珊瑚红木槿花圆环分体比基尼 + 半透雪纺沙龙裙三件套", fabEn: "205G Swim Tricot + 75D Sheer Chiffon", fabZh: "205G 印花泳布 + 75D 飘逸雪纺裹裙", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "56x38x34", cbm: 0.072, gw: 13.2, moq: 6 },
-      { sku: "XC09-BK05", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Mediterranean Turquoise Paisley Bandeau + Sarong 3-Pc Set", nameZh: "地中海松石蓝佩斯利抹胸比基尼 + 同花色雪纺沙龙裙三件套", fabEn: "205G Swim Tricot + 75D Sheer Chiffon", fabZh: "205G 丝巾纹泳布 + 75D 雪纺沙龙裙", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "56x38x34", cbm: 0.072, gw: 13.0, moq: 6 },
-      { sku: "XC09-BK06", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "3D Puckered Crinkle Seersucker Ring-Front Bikini Set", nameZh: "245G 立体泡泡纱起皱肌理圆环高开叉比基尼两件套", fabEn: "245G 3D Crinkle Stretch Jacquard", fabZh: "245G 三维泡泡纱高回弹提花布", ratio: "S-M-L (2:3:2)", pcs: 56, dim: "56x38x34", cbm: 0.072, gw: 12.9, moq: 5 },
-      { sku: "XC09-BK07", cat: "swimwear", catEn: "Women's Swimwear", catZh: "女式性感泳装", nameEn: "Hand-Crocheted Rainbow Tie-Side Triangle Bikini with Shell Tips", nameZh: "手工钩编彩虹撞色系带三角比基尼（配天然贝壳流苏头）", fabEn: "260G Quick-Dry Mercerized Crochet + Lining", fabZh: "260G 速干丝光钩编纱 + 防透弹力内衬", ratio: "XS-L (1:3:3:1)", pcs: 48, dim: "56x38x34", cbm: 0.072, gw: 13.5, moq: 5 },
-      { sku: "XC09-RG08", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Colorblock Long-Sleeve YKK Zip-Front Surf Sunsuit", nameZh: "珊瑚橘/松石蓝/明黄活力撞色前拉链长袖冲浪连体衣", fabEn: "220G Chlorine-Proof Tricot · AS/NZS UPF 50+", fabZh: "220G 耐氯四面弹 · 澳标 UPF 50+", ratio: "XS-XL (1:2:2:2:1)", pcs: 48, dim: "58x40x34", cbm: 0.079, gw: 14.6, moq: 6 },
-      { sku: "XC09-RG09", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Tropical Hibiscus Cropped Long-Sleeve Rashguard + Boyshort Set", nameZh: "热带木槿花长袖露腰短款冲浪防晒衣 + 平角泳裤两件套", fabEn: "215G Wet-Print Nylon/Elastane · UPF 50+", fabZh: "215G 热带印花锦氨 · UPF 50+ 四针六线", ratio: "XS-XL (1:2:2:2:1)", pcs: 48, dim: "58x40x34", cbm: 0.079, gw: 14.2, moq: 6 },
-      { sku: "XC09-RG10", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Tropical Palm Print Short-Sleeve Zip-Front Surf Bodysuit", nameZh: "热带棕榈叶满印短袖前拉链修身冲浪连体泳衣", fabEn: "220G GRS Recycled Swim Tricot · UPF 50+", fabZh: "220G GRS 再生防晒泳布 · UPF 50+", ratio: "XS-XL (1:2:2:2:1)", pcs: 48, dim: "56x38x34", cbm: 0.072, gw: 13.8, moq: 6 },
-      { sku: "XC09-RG11", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Cobalt & Coral Contrast-Piped Active Halter Tankini + Ring Brief", nameZh: "宝蓝拼珊瑚撞色滚边运动挂脖分体背心泳衣套装", fabEn: "215G Chlorine-Resistant Xtra-Life Tricot", fabZh: "215G 抗氯运动泳布 · 侧腰圆环裤型", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "56x38x32", cbm: 0.068, gw: 13.1, moq: 6 },
-      { sku: "XC09-RG12", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Women's Fitted Raglan Pullover Long-Sleeve Surf Rash Vest", nameZh: "女式插肩拼色修身套头长袖冲浪防晒上衣（带防滑底摆）", fabEn: "210G 4-Way Stretch UPF 50+ · Flatlock Seam", fabZh: "210G 四面弹 UPF 50+ · 四针六线无骨缝", ratio: "XS-XXL (1:2:3:3:2:1)", pcs: 60, dim: "58x40x32", cbm: 0.074, gw: 14.0, moq: 5 },
-      { sku: "XC09-RG13", cat: "rashguard", catEn: "Surf Rashguards", catZh: "UPF50+ 冲浪防晒衣", nameEn: "Men's UPF 50+ Loose-Fit Short-Sleeve Surf & Paddle Tee", nameZh: "男士 UPF 50+ 涉水速干宽松短袖冲浪防晒T恤", fabEn: "185G Quick-Dry Cooling Poly-Spandex UPF 50+", fabZh: "185G 涉水速干凉感弹力布 · UPF 50+", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "58x40x34", cbm: 0.079, gw: 14.5, moq: 5 },
-      { sku: "XC09-FM14", cat: "family", catEn: "Couples & Family", catZh: "情侣与家庭配套", nameEn: "Women's Hibiscus Bikini + Oversized Sheer Resort Cover-Up Shirt Set", nameZh: "女式珊瑚木槿比基尼 + 同花色宽松长袖防晒雪纺衬衫三件套", fabEn: "205G Tricot + 85G Airy Resort Voile Shirt", fabZh: "205G 泳布 + 85G 轻透度假防晒衬衫布", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "58x40x34", cbm: 0.079, gw: 14.4, moq: 6 },
-      { sku: "XC09-FM15", cat: "family", catEn: "Couples & Family", catZh: "情侣与家庭配套", nameEn: "Men's Matching Coral Hibiscus 6-Inch Quick-Dry Surf Boardshorts", nameZh: "男士情侣同花色珊瑚木槿 6 寸速干抽绳沙滩短裤（带网衬）", fabEn: "135G Recycled Peached Taslan · C0 DWR", fabZh: "135G 再生桃皮绒速干布 · 无氟防泼水", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "56x38x34", cbm: 0.072, gw: 13.6, moq: 6 },
-      { sku: "XC09-FM16", cat: "family", catEn: "Couples & Family", catZh: "情侣与家庭配套", nameEn: "Men's Terracotta & Cream Cabana-Stripe Resort Swim Trunks", nameZh: "男士赤陶橘米白复古度假宽条纹速干沙滩泳裤", fabEn: "140G Yarn-Dyed Feel Recycled Microfiber", fabZh: "140G 顺滑速干再生超细纤维 · 透气网兜", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "56x38x34", cbm: 0.072, gw: 13.7, moq: 6 },
-      { sku: "XC09-FM17", cat: "family", catEn: "Couples & Family", catZh: "情侣与家庭配套", nameEn: "Kids' Matching UPF 50+ Long-Sleeve Zip Rashguard + Swim Short Set", nameZh: "儿童亲子同花色 UPF 50+ 长袖拉链防晒衣 + 泳裤两件套 (2-10岁)", fabEn: "210G Chlorine-Safe Stretch · AS/NZS UPF 50+", fabZh: "210G 亲肤耐氯防晒布 · 澳标 UPF 50+", ratio: "2Y-10Y (1:2:2:2:1)", pcs: 64, dim: "56x38x32", cbm: 0.068, gw: 12.6, moq: 6 },
-      { sku: "XC09-FM18", cat: "family", catEn: "Couples & Family", catZh: "情侣与家庭配套", nameEn: "Girls' Tropical Floral Frill-Shoulder UPF 50+ One-Piece Sunsuit", nameZh: "女童热带花卉荷叶肩带 UPF 50+ 连体防晒泳衣 (2-10岁)", fabEn: "210G OEKO-TEX Class 1 Safe Tricot · UPF 50+", fabZh: "210G 婴童级生态认证泳布 · UPF 50+", ratio: "2Y-10Y (1:2:2:2:1)", pcs: 72, dim: "56x38x30", cbm: 0.064, gw: 11.8, moq: 6 },
-      { sku: "XC09-SH19", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Women's Sunset-Ombre Waist-Contoured UPF 50+ Zip Sun Hoodie", nameZh: "女式日落珊瑚渐变修身收腰 UPF 50+ 连帽防晒衣（带拇指扣）", fabEn: "145G Xylitol Cooling Micro-Mesh · UPF 50+", fabZh: "145G 木糖醇冰感微孔透气布 · UPF 50+", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "58x40x34", cbm: 0.079, gw: 13.4, moq: 5 },
-      { sku: "XC09-SH20", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Turquoise Paisley & Hibiscus Printed UPF 50+ Zip Cooling Hoodie", nameZh: "松石蓝佩斯利拼木槿花卉印花 UPF 50+ 冰感拉链连帽防晒衣", fabEn: "145G Breathable Recycled Poly-Spandex UPF 50+", fabZh: "145G 轻薄高透湿再生冰感布 · UPF 50+", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "58x40x34", cbm: 0.079, gw: 13.5, moq: 5 },
-      { sku: "XC09-SH21", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Unisex 140G Scuba-Hooded Trail & Boat UPF 50+ Pullover Sun Shirt", nameZh: "男女通用 140G 游艇户外三片式风帽 UPF 50+ 超轻防晒长袖衫", fabEn: "140G Recycled Air-Grid Jersey · Side Zip Pocket", fabZh: "140G 超轻网格速干防晒布 · 侧隐形拉链袋", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "58x40x34", cbm: 0.079, gw: 13.9, moq: 5 },
-      { sku: "XC09-HT22", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Packable Braided Raffia Wide-Brim Resort Hat with Floral Scarf", nameZh: "可折叠柔韧草编热带花卉雪纺丝巾宽檐度假防晒帽 (12cm帽檐)", fabEn: "UPF 50+ Tight-Braid Paper Raffia + Chiffon Band", fabZh: "UPF 50+ 高密可卷收草编 + 印花雪纺飘带", ratio: "Adjustable 55-59 cm", pcs: 60, dim: "58x40x36", cbm: 0.084, gw: 12.2, moq: 5 },
-      { sku: "XC09-HT23", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Reversible Coral / Tropical-Underbrim UPF 50+ Beach Sun Hat", nameZh: "外珊瑚橘纯色内热带木槿印花双面戴 UPF 50+ 防风绳宽檐帽", fabEn: "UPF 50+ Cotton-Linen Blend + Printed Lining", fabZh: "UPF 50+ 棉麻混纺外层 + 热带印花防晒内檐", ratio: "Adjustable 55-59 cm", pcs: 72, dim: "56x38x32", cbm: 0.068, gw: 11.6, moq: 5 },
-      { sku: "XC09-HT24", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", catZh: "防晒连帽衣与遮阳帽", nameEn: "Roll-Up Open-Crown Braided UPF 50+ Sun Visor with Paisley Ribbon", nameZh: "地中海佩斯利丝巾蝴蝶结可卷收草编 UPF 50+ 空顶防晒遮阳帽", fabEn: "UPF 50+ Rollable Braid + Wicking Sweatband", fabZh: "UPF 50+ 秒卷收草编 + 吸湿速干内汗带", ratio: "One-Size Wrap 54-60 cm", pcs: 80, dim: "56x38x32", cbm: 0.068, gw: 11.4, moq: 5 }
+      { sku: "XC09-OP01", cat: "swimwear", catEn: "Women's Swimwear", nameEn: "Deep-Plunge O-Ring Halter Sculpting One-Piece (Coral / Lagoon)", fabEn: "210G GRS Nylon/Spandex · Power-Mesh Lined", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "56x38x32", cbm: 0.068, gw: 12.4, moq: 6 },
+      { sku: "XC09-OP02", cat: "swimwear", catEn: "Women's Swimwear", nameEn: "Tropical Hibiscus One-Shoulder Waist-Cutout One-Piece", fabEn: "210G Digital Wet-Print Tricot · UPF 50+", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "56x38x32", cbm: 0.068, gw: 12.2, moq: 6 },
+      { sku: "XC09-OP03", cat: "swimwear", catEn: "Women's Swimwear", nameEn: "Contrast-Piped Underwire Ruched Bustier One-Piece", fabEn: "220G Matte Compression Tricot · Molded Cup", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "56x38x34", cbm: 0.072, gw: 12.8, moq: 6 },
+      { sku: "XC09-BK04", cat: "swimwear", catEn: "Women's Swimwear", nameEn: "Coral Hibiscus O-Ring Bikini + Sheer Chiffon Sarong 3-Pc Set", fabEn: "205G Swim Tricot + 75D Sheer Chiffon", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "56x38x34", cbm: 0.072, gw: 13.2, moq: 6 },
+      { sku: "XC09-BK05", cat: "swimwear", catEn: "Women's Swimwear", nameEn: "Mediterranean Turquoise Paisley Bandeau + Sarong 3-Pc Set", fabEn: "205G Swim Tricot + 75D Sheer Chiffon", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "56x38x34", cbm: 0.072, gw: 13.0, moq: 6 },
+      { sku: "XC09-BK06", cat: "swimwear", catEn: "Women's Swimwear", nameEn: "3D Puckered Crinkle Seersucker Ring-Front Bikini Set", fabEn: "245G 3D Crinkle Stretch Jacquard", ratio: "S-M-L (2:3:2)", pcs: 56, dim: "56x38x34", cbm: 0.072, gw: 12.9, moq: 5 },
+      { sku: "XC09-BK07", cat: "swimwear", catEn: "Women's Swimwear", nameEn: "Hand-Crocheted Rainbow Tie-Side Triangle Bikini with Shell Tips", fabEn: "260G Quick-Dry Mercerized Crochet + Lining", ratio: "XS-L (1:3:3:1)", pcs: 48, dim: "56x38x34", cbm: 0.072, gw: 13.5, moq: 5 },
+      { sku: "XC09-RG08", cat: "rashguard", catEn: "Surf Rashguards", nameEn: "Colorblock Long-Sleeve YKK Zip-Front Surf Sunsuit", fabEn: "220G Chlorine-Proof Tricot · AS/NZS UPF 50+", ratio: "XS-XL (1:2:2:2:1)", pcs: 48, dim: "58x40x34", cbm: 0.079, gw: 14.6, moq: 6 },
+      { sku: "XC09-RG09", cat: "rashguard", catEn: "Surf Rashguards", nameEn: "Tropical Hibiscus Cropped Long-Sleeve Rashguard + Boyshort Set", fabEn: "215G Wet-Print Nylon/Elastane · UPF 50+", ratio: "XS-XL (1:2:2:2:1)", pcs: 48, dim: "58x40x34", cbm: 0.079, gw: 14.2, moq: 6 },
+      { sku: "XC09-RG10", cat: "rashguard", catEn: "Surf Rashguards", nameEn: "Tropical Palm Print Short-Sleeve Zip-Front Surf Bodysuit", fabEn: "220G GRS Recycled Swim Tricot · UPF 50+", ratio: "XS-XL (1:2:2:2:1)", pcs: 48, dim: "56x38x34", cbm: 0.072, gw: 13.8, moq: 6 },
+      { sku: "XC09-RG11", cat: "rashguard", catEn: "Surf Rashguards", nameEn: "Cobalt & Coral Contrast-Piped Active Halter Tankini + Ring Brief", fabEn: "215G Chlorine-Resistant Xtra-Life Tricot", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "56x38x32", cbm: 0.068, gw: 13.1, moq: 6 },
+      { sku: "XC09-RG12", cat: "rashguard", catEn: "Surf Rashguards", nameEn: "Women's Fitted Raglan Pullover Long-Sleeve Surf Rash Vest", fabEn: "210G 4-Way Stretch UPF 50+ · Flatlock Seam", ratio: "XS-XXL (1:2:3:3:2:1)", pcs: 60, dim: "58x40x32", cbm: 0.074, gw: 14.0, moq: 5 },
+      { sku: "XC09-RG13", cat: "rashguard", catEn: "Surf Rashguards", nameEn: "Men's UPF 50+ Loose-Fit Short-Sleeve Surf & Paddle Tee", fabEn: "185G Quick-Dry Cooling Poly-Spandex UPF 50+", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "58x40x34", cbm: 0.079, gw: 14.5, moq: 5 },
+      { sku: "XC09-FM14", cat: "family", catEn: "Couples & Family", nameEn: "Women's Hibiscus Bikini + Oversized Sheer Resort Cover-Up Shirt Set", fabEn: "205G Tricot + 85G Airy Resort Voile Shirt", ratio: "XS-XL (1:2:3:2:1)", pcs: 45, dim: "58x40x34", cbm: 0.079, gw: 14.4, moq: 6 },
+      { sku: "XC09-FM15", cat: "family", catEn: "Couples & Family", nameEn: "Men's Matching Coral Hibiscus 6-Inch Quick-Dry Surf Boardshorts", fabEn: "135G Recycled Peached Taslan · C0 DWR", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "56x38x34", cbm: 0.072, gw: 13.6, moq: 6 },
+      { sku: "XC09-FM16", cat: "family", catEn: "Couples & Family", nameEn: "Men's Terracotta & Cream Cabana-Stripe Resort Swim Trunks", fabEn: "140G Yarn-Dyed Feel Recycled Microfiber", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "56x38x34", cbm: 0.072, gw: 13.7, moq: 6 },
+      { sku: "XC09-FM17", cat: "family", catEn: "Couples & Family", nameEn: "Kids' Matching UPF 50+ Long-Sleeve Zip Rashguard + Swim Short Set", fabEn: "210G Chlorine-Safe Stretch · AS/NZS UPF 50+", ratio: "2Y-10Y (1:2:2:2:1)", pcs: 64, dim: "56x38x32", cbm: 0.068, gw: 12.6, moq: 6 },
+      { sku: "XC09-FM18", cat: "family", catEn: "Couples & Family", nameEn: "Girls' Tropical Floral Frill-Shoulder UPF 50+ One-Piece Sunsuit", fabEn: "210G OEKO-TEX Class 1 Safe Tricot · UPF 50+", ratio: "2Y-10Y (1:2:2:2:1)", pcs: 72, dim: "56x38x30", cbm: 0.064, gw: 11.8, moq: 6 },
+      { sku: "XC09-SH19", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", nameEn: "Women's Sunset-Ombre Waist-Contoured UPF 50+ Zip Sun Hoodie", fabEn: "145G Xylitol Cooling Micro-Mesh · UPF 50+", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "58x40x34", cbm: 0.079, gw: 13.4, moq: 5 },
+      { sku: "XC09-SH20", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", nameEn: "Turquoise Paisley & Hibiscus Printed UPF 50+ Zip Cooling Hoodie", fabEn: "145G Breathable Recycled Poly-Spandex UPF 50+", ratio: "XS-XL (1:2:3:2:1)", pcs: 54, dim: "58x40x34", cbm: 0.079, gw: 13.5, moq: 5 },
+      { sku: "XC09-SH21", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", nameEn: "Unisex 140G Scuba-Hooded Trail & Boat UPF 50+ Pullover Sun Shirt", fabEn: "140G Recycled Air-Grid Jersey · Side Zip Pocket", ratio: "S-XXL (1:2:3:2:1)", pcs: 63, dim: "58x40x34", cbm: 0.079, gw: 13.9, moq: 5 },
+      { sku: "XC09-HT22", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", nameEn: "Packable Braided Raffia Wide-Brim Resort Hat with Floral Scarf", fabEn: "UPF 50+ Tight-Braid Paper Raffia + Chiffon Band", ratio: "Adjustable 55-59 cm", pcs: 60, dim: "58x40x36", cbm: 0.084, gw: 12.2, moq: 5 },
+      { sku: "XC09-HT23", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", nameEn: "Reversible Coral / Tropical-Underbrim UPF 50+ Beach Sun Hat", fabEn: "UPF 50+ Cotton-Linen Blend + Printed Lining", ratio: "Adjustable 55-59 cm", pcs: 72, dim: "56x38x32", cbm: 0.068, gw: 11.6, moq: 5 },
+      { sku: "XC09-HT24", cat: "upf-gear", catEn: "UPF 50+ Apparel & Hats", nameEn: "Roll-Up Open-Crown Braided UPF 50+ Sun Visor with Paisley Ribbon", fabEn: "UPF 50+ Rollable Braid + Wicking Sweatband", ratio: "One-Size Wrap 54-60 cm", pcs: 80, dim: "56x38x32", cbm: 0.068, gw: 11.4, moq: 5 }
     ];
 
     var QC_STEPS = [
-      { std: "AATCC 183 / AS/NZS 4399", titleEn: "UPF 50+ UV Transmittance & Pool Chlorine Fastness", titleZh: "UPF 50+ 紫外透过率与耐泳池氯水色牢度实测", descEn: "Wet & stretched UVA/UVB blocking (>98.5%) and ISO 105-E03 chlorinated pool colorfastness Grade 4.5 verified per dye lot.", descZh: "每缸印花与染色布开裁前实测湿态拉伸紫外阻隔率 (>98.5%) 及耐氯水色牢度 4.5 级。" },
-      { std: "4-Needle 6-Thread ISO 607", titleEn: "160% Flatlock Seam Stretch & 90N Hardware Pull Test", titleZh: "四针六线 160% 极限拉伸测试与五金拉链 90N 拉力巡检", descEn: "Audits seam elasticity without thread cracking, salt-safe resin O-ring tensile strength, and US/EU/AU size grading tolerances.", descZh: "模拟 160% 拉伸不断线，核验树脂圆环与 YKK 拉链 90N 拉力及美欧澳全码尺寸公差。" },
-      { std: "1.2mm Ferrous Conveyor", titleEn: "100% Sealed Frosted Pouch Conveyor Needle Detection", titleZh: "独立磨砂拉链袋封装后 100% 逐件通过 1.2mm 龙门检针机", descEn: "Every individual frosted zipper garment pouch clears our calibrated 1.2mm ferrous tunnel with signed batch logs.", descZh: "成衣贴妥卫生底贴入磨砂拉链袋后逐袋过 1.2mm 金属龙门检针机，留存批次检针单。" },
-      { std: "1,600 m2 JZ-13 Hub", titleEn: "Unprinted Kraft Palletizing & Video Container Loading", titleZh: "无字防潮牛皮外箱缠膜打托与胶州 JZ-13 仓全程视频监装", descEn: "Flat-closed plain 5-ply kraft cartons stretch-wrapped on export pallets for multi-line consolidation 35 mins from Qingdao Port.", descZh: "合盖平整无字五层牛皮箱缠膜打托，转运至青岛胶州 JZ-13 自营仓支持多线一柜视频监装。" }
+      { std: "AATCC 183 / AS/NZS 4399", titleEn: "UPF 50+ UV Transmittance & Pool Chlorine Fastness", descEn: "Wet & stretched UVA/UVB blocking (>98.5%) and ISO 105-E03 chlorinated pool colorfastness Grade 4.5 verified per dye lot." },
+      { std: "4-Needle 6-Thread ISO 607", titleEn: "160% Flatlock Seam Stretch & 90N Hardware Pull Test", descEn: "Audits seam elasticity without thread cracking, salt-safe resin O-ring tensile strength, and US/EU/AU size grading tolerances." },
+      { std: "1.2mm Ferrous Conveyor", titleEn: "100% Sealed Frosted Pouch Conveyor Needle Detection", descEn: "Every individual frosted zipper garment pouch clears our calibrated 1.2mm ferrous tunnel with signed batch logs." },
+      { std: "1,600 m2 JZ-13 Hub", titleEn: "Unprinted Kraft Palletizing & Video Container Loading", descEn: "Flat-closed plain 5-ply kraft cartons stretch-wrapped on export pallets for multi-line consolidation 35 mins from Qingdao Port." }
     ];
 
     /* Resize Shared 16:9 Overscan Container so All 3 Planes Stay Co-Registered */
@@ -1997,10 +2070,15 @@
       if (!box) return;
       var vw = window.innerWidth;
       var vh = window.innerHeight;
-      /* Full-bleed on 16:9 and 16:10 screens with minimal 2.5% overscan;
-         clamped to <= 1.08 * vw on square/split panes so images are NEVER over-magnified or cropped blurry */
-      var fullCoverW = Math.max(vw, vh * (16 / 9)) * 1.025;
-      var maxSharpW = vw * ((vw / Math.max(1, vh) >= 1.48) ? 1.14 : 1.04);
+      if (vw <= 767) {
+        box.style.width = vw + "px";
+        box.style.height = vh + "px";
+        return;
+      }
+      /* Full-bleed on 16:9 and 16:10 screens with minimal 2% overscan;
+         clamped on narrow/split panes so 2K images stay razor-sharp 1:1 */
+      var fullCoverW = Math.max(vw, vh * (16 / 9)) * 1.02;
+      var maxSharpW = vw * ((vw / Math.max(1, vh) >= 1.48) ? 1.12 : 1.03);
       var baseW = Math.min(fullCoverW, maxSharpW);
       var baseH = baseW * (9 / 16);
       box.style.width = baseW.toFixed(1) + "px";
@@ -2112,6 +2190,32 @@
 
       /* Per-Scene 3-Plane Depth Transforms: Razor-Sharp 1:1..1.03x Native Scale (Parallax Driven by Differential Translation, Never Over-Zoomed) */
       var motionScale = prefersReducedMotion ? 0 : 1;
+      var isMobile = window.innerWidth <= 767;
+
+      if (isMobile) {
+        pier.style.visibility = "hidden";
+        doors.style.visibility = "hidden";
+        s2.style.clipPath = "none";
+        s4.style.clipPath = "none";
+        var mIdx = [
+          { el: document.getElementById("img-m1-scene"), t: rangeProgress(p, 0.0, 0.23) * motionScale, active: showS1 },
+          { el: document.getElementById("img-m2-scene"), t: rangeProgress(p, 0.18, 0.43) * motionScale, active: showS2 },
+          { el: document.getElementById("img-m3-scene"), t: rangeProgress(p, 0.42, 0.66) * motionScale, active: showS3 },
+          { el: document.getElementById("img-m4-scene"), t: rangeProgress(p, 0.62, 0.86) * motionScale, active: showS4 },
+          { el: document.getElementById("img-m5-scene"), t: rangeProgress(p, 0.85, 1.0) * motionScale, active: showS5 }
+        ];
+        for (var mi = 0; mi < mIdx.length; mi++) {
+          if (mIdx[mi].el && mIdx[mi].active) {
+            mIdx[mi].el.style.transform = "translate3d(0, " + ((0.5 - mIdx[mi].t) * 16).toFixed(1) + "px, 0) scale(1.02)";
+          }
+        }
+        var mTitle = document.getElementById("cover-title-layer");
+        if (mTitle) {
+          var mFade = clamp01(1 - rangeProgress(p, 0.01, 0.14));
+          mTitle.style.opacity = mFade.toFixed(3);
+          mTitle.style.transform = "translate3d(0, " + (-rangeProgress(p, 0.0, 0.23) * motionScale * 36).toFixed(1) + "px, 0)";
+        }
+      }
 
       if (showS1) {
         var t1 = rangeProgress(p, 0.0, 0.23) * motionScale;
@@ -2297,31 +2401,7 @@
       }, 2500);
     }
 
-    function setLang(lang) {
-      currentLang = lang === "zh" ? "zh" : "en";
-      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
-      document.getElementById("lang-en-btn").classList.toggle("active", currentLang === "en");
-      document.getElementById("lang-zh-btn").classList.toggle("active", currentLang === "zh");
 
-      var dict = I18N[currentLang];
-      var nodes = document.querySelectorAll("[data-i18n]");
-      for (var i = 0; i < nodes.length; i++) {
-        var k = nodes[i].getAttribute("data-i18n");
-        if (dict[k] !== undefined) nodes[i].textContent = dict[k];
-      }
-
-      var sEl = document.getElementById("sku-search-input");
-      if (sEl) sEl.placeholder = dict.searchPlaceholder;
-      var bEl = document.getElementById("opt-buyer");
-      if (bEl) bEl.placeholder = dict.buyerPlaceholder;
-      var wEl = document.getElementById("opt-window");
-      if (wEl) wEl.placeholder = dict.windowPlaceholder;
-
-      renderFlagshipMatrix();
-      renderSkuTable();
-      renderQcSteps();
-      renderBomSummary();
-    }
 
     function switchProdTab(cardIdx, tabIdx) {
       prodTabState[cardIdx] = tabIdx;
@@ -2337,21 +2417,21 @@
     function renderFlagshipMatrix() {
       var wrap = document.getElementById("flagship-matrix-container");
       if (!wrap) return;
-      var isZh = currentLang === "zh";
+      var isZh = false;
       var html = "";
       for (var i = 0; i < FLAGSHIP_CARDS.length; i++) {
         var c = FLAGSHIP_CARDS[i];
         var tIdx = prodTabState[i] || 0;
-        var tabs = isZh ? c.tabsZh : c.tabsEn;
-        var rows = (isZh ? c.panelsZh : c.panelsEn)[tIdx];
+        var tabs = c.tabsEn;
+        var rows = (c.panelsEn)[tIdx];
         var src = getCurrentSlotSrc(c.slot, c.img);
         html += '<article class="prod-card">';
         html += '  <div class="prod-img-box"><img data-slot="' + c.slot + '" src="' + src + '" alt="' + c.sku + '" />';
-        html += '    <div class="prod-badges tabular"><span class="p-badge-dark">' + c.sku + '</span><span class="p-badge-light">' + (isZh ? c.packZh : c.packEn) + '</span></div>';
+        html += '    <div class="prod-badges tabular"><span class="p-badge-dark">' + c.sku + '</span><span class="p-badge-light">' + (c.packEn) + '</span></div>';
         html += '  </div>';
         html += '  <div class="prod-body">';
-        html += '    <h4 class="prod-h4">' + (isZh ? c.titleZh : c.titleEn) + '</h4>';
-        html += '    <p class="prod-desc">' + (isZh ? c.subZh : c.subEn) + '</p>';
+        html += '    <h4 class="prod-h4">' + (c.titleEn) + '</h4>';
+        html += '    <p class="prod-desc">' + (c.subEn) + '</p>';
         html += '    <div class="spec-tabs">';
         for (var t = 0; t < 3; t++) {
           html += '<button type="button" class="spec-tbtn' + (tIdx === t ? ' active' : '') + '" onclick="switchProdTab(' + i + ',' + t + ')">' + tabs[t] + '</button>';
@@ -2363,8 +2443,8 @@
         }
         html += '    </div>';
         html += '    <div class="prod-btns">';
-        html += '      <button type="button" class="btn-trial" onclick="quickAddBom(\'' + c.sku + '\', 1)">' + (isZh ? '+1 箱测样试单' : '+1 Trial Carton') + '</button>';
-        html += '      <button type="button" class="btn-bulk" onclick="quickAddBom(\'' + c.sku + '\', 6)">' + (isZh ? '+6 箱标准起订' : '+6 MOQ Cartons') + '</button>';
+        html += '      <button type="button" class="btn-trial" onclick="quickAddBom(\'' + c.sku + '\', 1)">' + ('+1 Trial Carton') + '</button>';
+        html += '      <button type="button" class="btn-bulk" onclick="quickAddBom(\'' + c.sku + '\', 6)">' + ('+6 MOQ Cartons') + '</button>';
         html += '    </div>';
         html += '  </div>';
         html += '</article>';
@@ -2390,7 +2470,7 @@
       var tbody = document.getElementById("sku-table-body");
       var countEl = document.getElementById("sku-showing-count");
       if (!tbody) return;
-      var isZh = currentLang === "zh";
+      var isZh = false;
       var matched = [];
       for (var i = 0; i < SKU_CATALOG.length; i++) {
         var s = SKU_CATALOG[i];
@@ -2407,35 +2487,35 @@
         var q = bomState[item.sku] || 0;
         html += '<tr class="' + (q > 0 ? 'in-bom' : '') + '">';
         html += '  <td style="font-weight:800;">' + item.sku + '</td>';
-        html += '  <td><div style="font-weight:700;">' + (isZh ? item.nameZh : item.nameEn) + '</div><div style="font-size:11px;color:var(--accent-lagoon);font-weight:600;">' + (isZh ? item.catZh : item.catEn) + '</div></td>';
-        html += '  <td>' + (isZh ? item.fabZh : item.fabEn) + '</td>';
+        html += '  <td><div style="font-weight:700;">' + (item.nameEn) + '</div><div style="font-size:11px;color:var(--accent-lagoon);font-weight:600;">' + (item.catEn) + '</div></td>';
+        html += '  <td>' + (item.fabEn) + '</td>';
         html += '  <td>' + item.ratio + '</td>';
         html += '  <td class="num">' + item.pcs + '</td>';
         html += '  <td class="num">' + item.dim + ' / ' + item.cbm.toFixed(3) + '</td>';
         html += '  <td class="num">' + item.gw.toFixed(1) + '</td>';
-        html += '  <td class="num">' + item.moq + (isZh ? ' 箱' : ' Ctns') + '</td>';
+        html += '  <td class="num">' + item.moq + (' Ctns') + '</td>';
         html += '  <td class="num"><div class="stepper"><button type="button" class="step-b" onclick="updateBomQty(\'' + item.sku + '\', -1)">-</button><span class="step-v">' + q + '</span><button type="button" class="step-b" onclick="updateBomQty(\'' + item.sku + '\', 1)">+</button></div></td>';
         html += '</tr>';
       }
       if (!matched.length) {
-        html = '<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--ink-muted);">' + (isZh ? '无匹配款式，请切换筛选条件。' : 'No matching SKUs found.') + '</td></tr>';
+        html = '<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--ink-muted);">' + ('No matching SKUs found.') + '</td></tr>';
       }
       tbody.innerHTML = html;
       if (countEl) {
-        countEl.textContent = isZh ? ("当前显示 " + matched.length + " / 24 款出口标准 SKU") : ("Showing " + matched.length + " of 24 export SKUs");
+        countEl.textContent = ("Showing " + matched.length + " of 24 export SKUs");
       }
     }
 
     function renderQcSteps() {
       var box = document.getElementById("qc-steps-container");
       if (!box) return;
-      var isZh = currentLang === "zh";
+      var isZh = false;
       var html = "";
       for (var i = 0; i < QC_STEPS.length; i++) {
         var st = QC_STEPS[i];
         html += '<div style="padding:11px 13px;background:var(--bg-paper);border:1px solid var(--line-warm);border-radius:8px;">';
-        html += '  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong style="font-size:13px;">' + (isZh ? st.titleZh : st.titleEn) + '</strong><span style="font-size:11px;font-weight:700;color:var(--accent-lagoon);">' + st.std + '</span></div>';
-        html += '  <div style="font-size:12px;color:var(--ink-body);">' + (isZh ? st.descZh : st.descEn) + '</div>';
+        html += '  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong style="font-size:13px;">' + (st.titleEn) + '</strong><span style="font-size:11px;font-weight:700;color:var(--accent-lagoon);">' + st.std + '</span></div>';
+        html += '  <div style="font-size:12px;color:var(--ink-body);">' + (st.descEn) + '</div>';
         html += '</div>';
       }
       box.innerHTML = html;
@@ -2443,7 +2523,7 @@
 
     function quickAddBom(sku, delta) {
       updateBomQty(sku, delta);
-      showToast(currentLang === "zh" ? ("已加入装柜清单: " + sku + " (+" + delta + " 箱)") : ("Added to BOM: " + sku + " (+" + delta + " Cartons)"));
+      showToast("Added to BOM: " + sku + " (+" + delta + " Cartons)");
     }
 
     function updateBomQty(sku, delta) {
@@ -2478,18 +2558,18 @@
       }
       renderSkuTable();
       renderBomSummary();
-      showToast(currentLang === "zh" ? "已加载预设装柜配比方案" : "Loaded container preset");
+      showToast("Loaded container preset");
     }
 
     function clearBom() {
       bomState = {};
       renderSkuTable();
       renderBomSummary();
-      showToast(currentLang === "zh" ? "已清空 BOM 清单" : "Cleared BOM");
+      showToast("Cleared BOM");
     }
 
     function renderBomSummary() {
-      var isZh = currentLang === "zh";
+      var isZh = false;
       var totalCtns = 0;
       var totalPcs = 0;
       var totalCbm = 0;
@@ -2509,12 +2589,12 @@
         totalPcs += lp;
         totalCbm += lc;
         totalGw += lg;
-        listHtml += '<div class="bom-line"><div><strong>' + s.sku + '</strong> · ' + (isZh ? s.nameZh : s.nameEn) + '<div style="font-size:11px;color:var(--ink-muted);">' + lp.toLocaleString() + (isZh ? ' 件/套 · ' : ' pcs/sets · ') + lc.toFixed(2) + ' CBM</div></div>';
+        listHtml += '<div class="bom-line"><div><strong>' + s.sku + '</strong> · ' + (s.nameEn) + '<div style="font-size:11px;color:var(--ink-muted);">' + lp.toLocaleString() + (' pcs/sets · ') + lc.toFixed(2) + ' CBM</div></div>';
         listHtml += '<div class="stepper"><button type="button" class="step-b" onclick="updateBomQty(\'' + s.sku + '\', -1)">-</button><span class="step-v">' + q + '</span><button type="button" class="step-b" onclick="updateBomQty(\'' + s.sku + '\', 1)">+</button></div></div>';
       }
 
       if (!activeSkus) {
-        listHtml = '<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:12.5px;">' + (isZh ? '暂无已选箱规，请点击上方“+ 继续挑选 24 款 SKU”添加。' : 'No cartons staged yet. Click + Add / Edit 24 SKUs above.') + '</div>';
+        listHtml = '<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:12.5px;">' + ('No cartons staged yet. Click + Add / Edit 24 SKUs above.') + '</div>';
       }
 
       document.getElementById("bom-selected-list").innerHTML = listHtml;
@@ -2522,9 +2602,9 @@
       document.getElementById("stat-pcs").textContent = totalPcs.toLocaleString();
       document.getElementById("stat-cbm").textContent = totalCbm.toFixed(2);
       document.getElementById("stat-gw").textContent = Math.round(totalGw).toLocaleString();
-      document.getElementById("bom-sku-badge").textContent = isZh ? (activeSkus + " 款已选") : (activeSkus + " SKUs Active");
+      document.getElementById("bom-sku-badge").textContent = (activeSkus + " SKUs Active");
 
-      var ctnTxt = totalCtns + (isZh ? " 箱" : " Ctns");
+      var ctnTxt = totalCtns + (" Ctns");
       document.getElementById("corner-bom-count").textContent = ctnTxt;
       document.getElementById("dlg-bom-badge").textContent = ctnTxt;
 
@@ -2535,16 +2615,16 @@
       document.getElementById("util-pct-label").textContent = pct.toFixed(1) + "%";
 
       if (currentContainerMode === "lcl") {
-        document.getElementById("util-target-label").textContent = isZh ? "目标：胶州 JZ-13 集拼散货 (参考 15.0 CBM)" : "Target: JZ-13 LCL / Trial Consolidation (15.0 CBM Ref)";
+        document.getElementById("util-target-label").textContent = "Target: JZ-13 LCL / Trial Consolidation (15.0 CBM Ref)";
       } else if (currentContainerMode === "20gp") {
-        document.getElementById("util-target-label").textContent = isZh ? "目标：20GP 平柜 (实用容积 28.0 CBM)" : "Target: 20GP FCL Container (28.0 CBM Cap)";
+        document.getElementById("util-target-label").textContent = "Target: 20GP FCL Container (28.0 CBM Cap)";
       } else {
-        document.getElementById("util-target-label").textContent = isZh ? "目标：40HQ 高柜 (实用容积 68.0 CBM)" : "Target: 40HQ FCL Container (68.0 CBM Cap)";
+        document.getElementById("util-target-label").textContent = "Target: 40HQ FCL Container (68.0 CBM Cap)";
       }
 
       document.getElementById("util-advice-text").textContent = totalCbm === 0
-        ? (isZh ? "选择箱数后自动换算托盘数与推荐装柜方案。" : "Select cartons to estimate export pallets and container recommendation.")
-        : (isZh ? ("预估标准托盘 (1.2x1.0m): 约 " + pallets + " 托 · 支持胶州 JZ-13 集拼仓视频监装") : ("Estimated Export Pallets (1.2x1.0m): " + pallets + " pallet(s) · Consolidated via JZ-13 Qingdao Hub"));
+        ? ("Select cartons to estimate export pallets and container recommendation.")
+        : ("Estimated Export Pallets (1.2x1.0m): " + pallets + " pallet(s) · Consolidated via JZ-13 Qingdao Hub");
 
       refreshInquiryText();
     }
@@ -2554,7 +2634,7 @@
     }
 
     function refreshInquiryText() {
-      var isZh = currentLang === "zh";
+      var isZh = false;
       var mktEl = document.getElementById("opt-market");
       var grdEl = document.getElementById("opt-grading");
       var trmEl = document.getElementById("opt-trim");
@@ -2563,19 +2643,7 @@
       var win = sanitizeNoAsterisk(document.getElementById("opt-window").value.trim());
 
       var lines = [];
-      if (isZh) {
-        lines.push("SASUPPLY 出口询盘单 - XC-09 兴城/青岛泳装与 UPF 50+ 度假服饰基地");
-        lines.push("收件人: Wade Zuo (Sales Director) | Junhong (Qingdao) International Trading Co., Ltd.");
-        lines.push("--------------------------------------------------");
-        if (buyer) lines.push("采购方与目的港: " + buyer);
-        lines.push("目标市场与认证: " + mktEl.options[mktEl.selectedIndex].text);
-        lines.push("尺码放码与配比: " + grdEl.options[grdEl.selectedIndex].text);
-        lines.push("白牌辅料与包装: " + trmEl.options[trmEl.selectedIndex].text);
-        lines.push("贸易与结算条款: " + incEl.options[incEl.selectedIndex].text);
-        if (win) lines.push("期望交期窗口: " + win);
-        lines.push("--------------------------------------------------");
-        lines.push("已选款式箱规明细:");
-      } else {
+      
         lines.push("SASUPPLY B2B EXPORT RFQ - FACILITY XC-09 SWIMWEAR & UPF 50+ RESORT BASE");
         lines.push("Attn: Wade Zuo (Sales Director) | Junhong (Qingdao) International Trading Co., Ltd.");
         lines.push("--------------------------------------------------");
@@ -2587,7 +2655,7 @@
         if (win) lines.push("Target Delivery Window: " + win);
         lines.push("--------------------------------------------------");
         lines.push("SELECTED SKU & MASTER CARTON BREAKDOWN:");
-      }
+      
 
       var totalCtns = 0;
       var totalPcs = 0;
@@ -2605,23 +2673,20 @@
         totalPcs += lp;
         totalCbm += lc;
         totalGw += lg;
-        lines.push(idx + ". [" + s.sku + "] " + (isZh ? s.nameZh : s.nameEn) + " | " + q + (isZh ? " 箱 (" : " Ctns (") + lp + (isZh ? " 件/套) | " : " Pcs/Sets) | ") + lc.toFixed(2) + " CBM | " + lg.toFixed(1) + " kg");
+        lines.push(idx + ". [" + s.sku + "] " + (s.nameEn) + " | " + q + (" Ctns (") + lp + (" Pcs/Sets) | ") + lc.toFixed(2) + " CBM | " + lg.toFixed(1) + " kg");
         idx++;
       }
 
       if (idx === 1) {
-        lines.push(isZh ? "(暂未勾选具体 SKU，请发送 XC-09 报价单与印花色卡)" : "(No specific SKUs staged yet - requesting XC-09 line sheet & print swatch card)");
+        lines.push("(No specific SKUs staged yet - requesting XC-09 line sheet & print swatch card)");
       }
 
       var pallets = totalCbm > 0 ? Math.max(1, Math.ceil(totalCbm / 1.45)) : 0;
       lines.push("--------------------------------------------------");
-      if (isZh) {
-        lines.push("汇总: 共 " + totalCtns + " 箱 | " + totalPcs + " 件/套 | " + totalCbm.toFixed(2) + " CBM | " + Math.round(totalGw) + " kg | 约 " + pallets + " 托");
-        lines.push("请提供阶梯报价、数码印花手刮样周期及胶州 JZ-13 集拼排期。");
-      } else {
+      
         lines.push("TOTALS: " + totalCtns + " Cartons | " + totalPcs + " Units/Sets | " + totalCbm.toFixed(2) + " CBM | " + Math.round(totalGw) + " kg G.W. | Est. " + pallets + " Pallet(s)");
         lines.push("Please provide tiered unit pricing, print strike-off lead time, and JZ-13 consolidation schedule.");
-      }
+      
 
       var clean = sanitizeNoAsterisk(lines.join("\n"));
       var box = document.getElementById("inquiry-preview-text");
@@ -2636,7 +2701,7 @@
 
     function sendEmailInquiry() {
       var txt = refreshInquiryText();
-      var subj = currentLang === "zh" ? "SASUPPLY XC-09 泳装与UPF50+度假服饰 BOM 询盘单" : "SASUPPLY XC-09 Swimwear & UPF 50+ Resort Apparel BOM RFQ";
+      var subj = "SASUPPLY XC-09 Swimwear & UPF 50+ Resort Apparel BOM RFQ";
       window.location.href = "mailto:wade@sasupply.cn?cc=base@sasupply.cn&subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(txt);
     }
 
@@ -2645,7 +2710,7 @@
       var box = document.getElementById("inquiry-preview-text");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(function () {
-          showToast(currentLang === "zh" ? "已复制无星号纯文本询盘单" : "Copied plain-text BOM inquiry");
+          showToast("Copied plain-text BOM inquiry");
         }).catch(function () {
           fallbackCopy(box);
         });
@@ -2660,7 +2725,7 @@
       el.select();
       try {
         document.execCommand("copy");
-        showToast(currentLang === "zh" ? "已复制纯文本询盘单" : "Copied plain-text inquiry");
+        showToast("Copied plain-text inquiry");
       } catch (e) {}
     }
 
@@ -2673,6 +2738,8 @@
         }
       }
     }
+
+    
 
     window.addEventListener("resize", fitStage169);
 
@@ -2698,6 +2765,8 @@
           if (ev.target === this) closeDialog(this.id);
         });
       }
+
+      
 
       targetP = readScrollP();
       smoothP = targetP;
