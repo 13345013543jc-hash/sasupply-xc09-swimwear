@@ -423,7 +423,7 @@
       border-color: var(--bg-paper);
     }
 
-    /* Native <dialog> B2B Showroom Workbenches */
+    /* Native <dialog closedby="any"> B2B Showroom Workbenches */
     dialog.b2b-dialog {
       position: fixed;
       inset: 0;
@@ -1198,6 +1198,8 @@
       .scene-stack .mobile-plate {
         display: block;
       }
+      #scene-1 .hero-picture { display: contents; }
+      #scene-1 #img-s1-scene { display: block !important; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 
       #cover-title-layer {
         top: calc(114px + env(safe-area-inset-top)) !important;
@@ -1361,6 +1363,47 @@
     }
   
 .beat-inline-link{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
+
+/* === 2026 Modern Web, Agentic A11y & Dialog Hygiene Upgrade === */
+html { scrollbar-gutter: stable; }
+body { font-size-adjust: from-font; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+:where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid #0b5ed7;
+  outline-offset: 2px;
+}
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+html.modal-open, body.modal-open, html.dlg-open, body.dlg-open { overflow: hidden !important; }
+tbody th[scope="row"] {
+  font-weight: 600;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  vertical-align: top;
+}
+.dot, .chapter-dot, .rail-dot { position: relative; }
+.dot::after, .chapter-dot::after, .rail-dot::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+}
+search { display: contents; }
+.webmcp-form-contents { display: contents; }
+
 </style>
 <meta name="description" content="Private-label resort swimwear, surf rashguards, and UPF 50+ sun apparel OEM (24 SKUs, GRS, OEKO-TEX 100, AS/NZS 4399, AATCC 183). MOQ 5-6 ctns, FOB Qingdao." />
 <meta name="robots" content="index, follow">
@@ -1390,12 +1433,53 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1D2E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family=' -apple-system,Inter,sans-serif' font-weight='800' font-size='26'%3ESA%3C/text%3E%3Ccircle cx='51' cy='14' r='5' fill='%23D44D32'/%3E%3C/svg%3E" />
 
 <!-- B2B Organization Structured Data (JSON-LD) -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://swimwear.sasupply.cn/#organization","name":"SASUPPLY XC-09 Resort Swimwear & UPF 50+ Apparel","legalName":"SASUPPLY Co., Ltd. | Qingdao Huicai Supply Co., Ltd.","url":"https://swimwear.sasupply.cn/","image":"https://swimwear.sasupply.cn/assets/layers/s3-scene.webp","address":{"@type":"PostalAddress","streetAddress":"Building 179, Huanghe East Road, Huangdao District","addressLocality":"Qingdao","addressRegion":"Shandong","addressCountry":"CN"},"contactPoint":[{"@type":"ContactPoint","contactType":"sales","name":"Wade Zuo","telephone":"+86-15376737107","email":"wade@sasupply.cn","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"customer support","email":"base@sasupply.cn","availableLanguage":["English"]}],"parentOrganization":{"@type":"Organization","@id":"https://www.sasupply.cn/#organization","name":"SASUPPLY Co., Ltd.","url":"https://www.sasupply.cn/"},"sameAs":["https://www.sasupply.cn/","https://drinkware.sasupply.cn/","https://personalcare.sasupply.cn/"]},{"@type":"WebSite","@id":"https://swimwear.sasupply.cn/#website","url":"https://swimwear.sasupply.cn/","name":"SASUPPLY XC-09 Resort Swimwear & UPF 50+ Apparel","inLanguage":"en","publisher":{"@id":"https://swimwear.sasupply.cn/#organization"}},{"@type":"CollectionPage","@id":"https://swimwear.sasupply.cn/#webpage","url":"https://swimwear.sasupply.cn/","name":"Swimwear & UPF 50+ Rashguard OEM (AATCC 183) | SASUPPLY","description":"Private-label resort swimwear, surf rashguards, and UPF 50+ sun apparel OEM (24 SKUs, GRS, OEKO-TEX 100, AS/NZS 4399, AATCC 183). MOQ 5-6 ctns, FOB Qingdao.","inLanguage":"en","dateModified":"2026-12-25","isPartOf":{"@id":"https://swimwear.sasupply.cn/#website"},"about":{"@id":"https://swimwear.sasupply.cn/#catalog"},"primaryImageOfPage":"https://swimwear.sasupply.cn/assets/layers/s3-scene.webp"},{"@type":"BreadcrumbList","@id":"https://swimwear.sasupply.cn/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"SASUPPLY Group","item":"https://www.sasupply.cn/"},{"@type":"ListItem","position":2,"name":"SASUPPLY XC-09 Resort Swimwear & UPF 50+ Apparel","item":"https://swimwear.sasupply.cn/"}]},{"@type":"ItemList","@id":"https://swimwear.sasupply.cn/#catalog","name":"SASUPPLY XC-09 Resort Swimwear & UPF 50+ Apparel Flagship Product Lines","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","sku":"XC-09-L01","name":"XC09-OP01 - Sculptural O-Ring, Cutout & Ruched Bustier One-Piece Series (210 GSM 80%","description":"XC09-OP01 - Sculptural O-Ring, Cutout & Ruched Bustier One-Piece Series (210 GSM 80% GRS Recycled Nylon / 20% Elastane, 180 GSM Power-Mesh Tummy Control + Quick-Dry Cups, Salt-Safe Resin O-Ring, Chlorine Fastness Grade 4.5; XS-XL 1:2:3:2:1,","image":"https://swimwear.sasupply.cn/assets/cards/slot-02.webp","brand":{"@type":"Brand","name":"SASUPPLY XC-09"},"additionalProperty":[{"@type":"PropertyValue","name":"Manufacturing Base","value":"SASUPPLY XC-09"},{"@type":"PropertyValue","name":"Compliance & Standard","value":"AS/NZS 4399 (incl. AS/NZS 4399:2020) UPF 50+ Sun Protection (>98.5%-98.6% UVA/UVB blocked)"},{"@type":"PropertyValue","name":"Verified Export Carton Spec","value":"XC09-OP01 (Women's Swimwear): Deep-Plunge O-Ring Halter Sculpting One-Piece (Coral / Lagoon) | 210G GRS Nylon/Spandex · Power-Mesh Lined | Ratio XS-XL (1:2:3:2:"},{"@type":"PropertyValue","name":"Settlement & Consolidation","value":"30/40/30 AQL 2.5 Milestone · Qingdao JZ-13 (1,600 m2)"}]}},{"@type":"ListItem","position":2,"item":{"@type":"Product","sku":"XC-09-L02","name":"XC09-BK04 - Printed Bikini & Matching Sheer Chiffon Sarong 3-Piece Set (205 GSM 82% R","description":"XC09-BK04 - Printed Bikini & Matching Sheer Chiffon Sarong 3-Piece Set (205 GSM 82% Recycled Polyamide / 18% Elastane Bikini + 75D Sheer Chiffon Sarong 145x52 cm, Spectrophotometer Delta-E < 0.8 Cross-Base Print Match; XS-XL 1:2:3:2:1, 45 S","image":"https://swimwear.sasupply.cn/assets/cards/slot-03.webp","brand":{"@type":"Brand","name":"SASUPPLY XC-09"},"additionalProperty":[{"@type":"PropertyValue","name":"Manufacturing Base","value":"SASUPPLY XC-09"},{"@type":"PropertyValue","name":"Compliance & Standard","value":"AATCC 183 UPF 50+ UV Transmittance Testing (US/Canada FTC & wet/stretched compliance)"},{"@type":"PropertyValue","name":"Verified Export Carton Spec","value":"XC09-BK04 (Women's Swimwear): Coral Hibiscus O-Ring Bikini + Sheer Chiffon Sarong 3-Pc Set | 205G Swim Tricot + 75D Sheer Chiffon (145x52 cm) | Ratio XS-XL (1:2"},{"@type":"PropertyValue","name":"Settlement & Consolidation","value":"30/40/30 AQL 2.5 Milestone · Qingdao JZ-13 (1,600 m2)"}]}},{"@type":"ListItem","position":3,"item":{"@type":"Product","sku":"XC-09-L03","name":"XC09-RG08 - UPF 50+ Zip-Front Surf Rashguard & Active Swim Separates (220 GSM 78% Rec","description":"XC09-RG08 - UPF 50+ Zip-Front Surf Rashguard & Active Swim Separates (220 GSM 78% Recycled Nylon / 22% Xtra-Life Elastane, AS/NZS 4399 & AATCC 183 UPF 50+ UVA/UVB > 98.6%, 4-Needle 6-Thread Flatlock + YKK #5 Auto-Lock Zip; XS-XL 1:2:2:2:1, ","image":"https://swimwear.sasupply.cn/assets/cards/slot-04.webp","brand":{"@type":"Brand","name":"SASUPPLY XC-09"},"additionalProperty":[{"@type":"PropertyValue","name":"Manufacturing Base","value":"SASUPPLY XC-09"},{"@type":"PropertyValue","name":"Compliance & Standard","value":"EN 13758 & EU REACH Compliance (Europe/UK UV & chemical safety compliance option)"},{"@type":"PropertyValue","name":"Verified Export Carton Spec","value":"XC09-RG08 (Surf Rashguards): Colorblock Long-Sleeve YKK Zip-Front Surf Sunsuit | 220G Chlorine-Proof Tricot · AS/NZS UPF 50+ | Ratio XS-XL (1:2:2:2:1) | 48 pcs/"},{"@type":"PropertyValue","name":"Settlement & Consolidation","value":"30/40/30 AQL 2.5 Milestone · Qingdao JZ-13 (1,600 m2)"}]}},{"@type":"ListItem","position":4,"item":{"@type":"Product","sku":"XC-09-L04","name":"XC09-SH19 - UPF 50+ Cooling Zip Sun Hoodie & Packable Resort Hat Capsule (145 GSM Xyl","description":"XC09-SH19 - UPF 50+ Cooling Zip Sun Hoodie & Packable Resort Hat Capsule (145 GSM Xylitol Cooling Micro-Mesh Poly-Spandex UPF 50+ Hoodies XS-XL 1:2:3:2:1 & UPF 50+ Braided Raffia/Cotton Packable Sun Hats 55-59 cm; 54 Hoodies/Ctn, 58x40x34 c","image":"https://swimwear.sasupply.cn/assets/cards/slot-05.webp","brand":{"@type":"Brand","name":"SASUPPLY XC-09"},"additionalProperty":[{"@type":"PropertyValue","name":"Manufacturing Base","value":"SASUPPLY XC-09"},{"@type":"PropertyValue","name":"Compliance & Standard","value":"OEKO-TEX Standard 100 (including OEKO-TEX Class 1 Safe Tricot on kids' sunsuit XC09-FM18)"},{"@type":"PropertyValue","name":"Verified Export Carton Spec","value":"XC09-FM15 (Couples & Family): Men's Matching Coral Hibiscus 6-Inch Quick-Dry Surf Boardshorts | 135G Recycled Peached Taslan · C0 DWR | Ratio S-XXL (1:2:3:2:1) "},{"@type":"PropertyValue","name":"Settlement & Consolidation","value":"30/40/30 AQL 2.5 Milestone · Qingdao JZ-13 (1,600 m2)"}]}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://swimwear.sasupply.cn/#organization","name":"SASUPPLY XC-09 Resort Swimwear & UPF 50+ Apparel","legalName":"SASUPPLY Co., Ltd. | Qingdao Huicai Supply Co., Ltd.","url":"https://swimwear.sasupply.cn/","image":"https://swimwear.sasupply.cn/assets/layers/s3-scene.webp","address":{"@type":"PostalAddress","streetAddress":"Building 179, Huanghe East Road, Huangdao District","addressLocality":"Qingdao","addressRegion":"Shandong","addressCountry":"CN"},"contactPoint":[{"@type":"ContactPoint","contactType":"sales","name":"Wade Zuo","telephone":"+86-15376737107","email":"wade@sasupply.cn","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"customer support","email":"base@sasupply.cn","availableLanguage":["English"]}],"parentOrganization":{"@type":"Organization","@id":"https://www.sasupply.cn/#organization","name":"SASUPPLY Co., Ltd.","url":"https://www.sasupply.cn/"},"sameAs":["https://www.sasupply.cn/","https://drinkware.sasupply.cn/","https://personalcare.sasupply.cn/"]},{"@type":"WebSite","@id":"https://swimwear.sasupply.cn/#website","url":"https://swimwear.sasupply.cn/","name":"SASUPPLY XC-09 Resort Swimwear & UPF 50+ Apparel","inLanguage":"en","publisher":{"@id":"https://swimwear.sasupply.cn/#organization"}},{"@type":"CollectionPage","@id":"https://swimwear.sasupply.cn/#webpage","url":"https://swimwear.sasupply.cn/","name":"Swimwear & UPF 50+ Rashguard OEM (AATCC 183) | SASUPPLY","description":"Private-label resort swimwear, surf rashguards, and UPF 50+ sun apparel OEM (24 SKUs, GRS, OEKO-TEX 100, AS/NZS 4399, AATCC 183). MOQ 5-6 ctns, FOB Qingdao.","inLanguage":"en","dateModified":"2026-12-25","isPartOf":{"@id":"https://swimwear.sasupply.cn/#website"},"about":{"@id":"https://swimwear.sasupply.cn/#catalog"},"primaryImageOfPage":"https://swimwear.sasupply.cn/assets/layers/s3-scene.webp"},{"@type":"BreadcrumbList","@id":"https://swimwear.sasupply.cn/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"SASUPPLY Group","item":"https://www.sasupply.cn/"},{"@type":"ListItem","position":2,"name":"SASUPPLY XC-09 Resort Swimwear & UPF 50+ Apparel","item":"https://swimwear.sasupply.cn/"}]},{"@type":"ItemList","@id":"https://swimwear.sasupply.cn/#catalog","name":"SASUPPLY XC-09 Resort Swimwear & UPF 50+ Apparel Flagship Product Lines","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","sku":"XC-09-L01","name":"XC09-OP01 - Sculptural O-Ring, Cutout & Ruched One-Piece Series (6 SKUs)","description":"XC09-OP01 - Sculptural O-Ring, Cutout & Ruched One-Piece Series (6 SKUs): 210 GSM 80% GRS Recycled Nylon / 20% Elastane with 180 GSM power-mesh tummy control, quick-dry cups, salt-safe resin O-rings, and ISO 105-E03 pool chlorine fastness Grade 4.5 across XS-XL (1:2:3:2:1).","brand":{"@type":"Brand","name":"SASUPPLY XC-09"},"additionalProperty":[{"@type":"PropertyValue","name":"Manufacturing Base","value":"SASUPPLY XC-09"},{"@type":"PropertyValue","name":"Compliance & Standard","value":"AS/NZS 4399:2020 UPF 50+ (>98.5% UVA/UVB), GRS Recycled Nylon, ISO 105-E03 Chlorine Grade 4.5, and OEKO-TEX 100"},{"@type":"PropertyValue","name":"Verified Export Carton Spec","value":"XC09-OP01: Deep-Plunge O-Ring Halter One-Piece, 54 pcs/ctn, 56x38x32 cm, 0.068 CBM, 12.4 kg GW, MOQ 6 ctns (324 pcs)."},{"@type":"PropertyValue","name":"Settlement & Consolidation","value":"30/40/30 AQL 2.5 Milestone · Qingdao JZ-13 (1,600 m2)"}],"image":"https://swimwear.sasupply.cn/assets/cards/slot-02.webp"}},{"@type":"ListItem","position":2,"item":{"@type":"Product","sku":"XC-09-L02","name":"XC09-BK04 - Printed Bikini, Hand-Crochet & Matching Sarong Sets (6 SKUs)","description":"XC09-BK04 - Printed Bikini, Hand-Crochet & Matching Sarong Sets (6 SKUs): 205 GSM 82% Recycled Polyamide / 18% Elastane bikinis paired with 75D sheer chiffon sarongs (145x52 cm) and 260 GSM mercerized hand-crochet sets calibrated to Spectrophotometer Delta-E < 0.8 cross-fabric print matching.","brand":{"@type":"Brand","name":"SASUPPLY XC-09"},"additionalProperty":[{"@type":"PropertyValue","name":"Manufacturing Base","value":"SASUPPLY XC-09"},{"@type":"PropertyValue","name":"Compliance & Standard","value":"AATCC 183 UPF 50+ UV Transmittance, Spectrophotometer Delta-E < 0.8 Print Match, and OEKO-TEX Standard 100"},{"@type":"PropertyValue","name":"Verified Export Carton Spec","value":"XC09-BK04: Coral Hibiscus O-Ring Bikini + Sheer Chiffon Sarong 3-Pc Set, 45 sets/ctn, 56x38x34 cm, 0.072 CBM, 13.2 kg GW, MOQ 6 ctns (270 sets)."},{"@type":"PropertyValue","name":"Settlement & Consolidation","value":"30/40/30 AQL 2.5 Milestone · Qingdao JZ-13 (1,600 m2)"}],"image":"https://swimwear.sasupply.cn/assets/cards/slot-02.webp"}},{"@type":"ListItem","position":3,"item":{"@type":"Product","sku":"XC-09-L03","name":"XC09-RG08 - UPF 50+ Zip-Front Surf Rashguards & Family Swim (6 SKUs)","description":"XC09-RG08 - UPF 50+ Zip-Front Surf Rashguards & Family Swim (6 SKUs): 220 GSM 78% Recycled Nylon / 22% Xtra-Life Elastane chlorine-proof surf sunsuits and rashguards with 4-needle 6-thread ISO 607 flatlock seams, YKK #5 auto-lock zippers, plus coordinated men's boardshorts and OEKO-TEX Class 1 kids' sunsuits.","brand":{"@type":"Brand","name":"SASUPPLY XC-09"},"additionalProperty":[{"@type":"PropertyValue","name":"Manufacturing Base","value":"SASUPPLY XC-09"},{"@type":"PropertyValue","name":"Compliance & Standard","value":"EN 13758 & EU REACH UV Safety, AS/NZS 4399 UPF 50+, ISO 607 Flatlock 160% Stretch, and OEKO-TEX Class 1 (Kids)"},{"@type":"PropertyValue","name":"Verified Export Carton Spec","value":"XC09-RG08: Colorblock Long-Sleeve YKK Zip-Front Surf Sunsuit, 48 pcs/ctn, 58x40x34 cm, 0.079 CBM, 14.6 kg GW, MOQ 6 ctns (288 pcs)."},{"@type":"PropertyValue","name":"Settlement & Consolidation","value":"30/40/30 AQL 2.5 Milestone · Qingdao JZ-13 (1,600 m2)"}],"image":"https://swimwear.sasupply.cn/assets/cards/slot-02.webp"}},{"@type":"ListItem","position":4,"item":{"@type":"Product","sku":"XC-09-L04","name":"XC09-SH19 - UPF 50+ Cooling Zip Sun Hoodies & Packable Hats (6 SKUs)","description":"XC09-SH19 - UPF 50+ Cooling Zip Sun Hoodies & Packable Hats (6 SKUs): 145 GSM xylitol cooling micro-mesh poly-spandex UPF 50+ waist-contoured zip sun hoodies (XS-XL 1:2:3:2:1) and UPF 50+ braided raffia/cotton packable resort sun hats (55-59 cm) with conveyor needle detection.","brand":{"@type":"Brand","name":"SASUPPLY XC-09"},"additionalProperty":[{"@type":"PropertyValue","name":"Manufacturing Base","value":"SASUPPLY XC-09"},{"@type":"PropertyValue","name":"Compliance & Standard","value":"AS/NZS 4399 & AATCC 183 UPF 50+ (>98.6% UV block), OEKO-TEX Standard 100, and 100% Conveyor Needle Detection"},{"@type":"PropertyValue","name":"Verified Export Carton Spec","value":"XC09-SH19: Sunset-Ombre Cooling UPF 50+ Zip Sun Hoodie, 54 pcs/ctn, 58x40x34 cm, 0.079 CBM, 13.4 kg GW, MOQ 5 ctns (270 pcs)."},{"@type":"PropertyValue","name":"Settlement & Consolidation","value":"30/40/30 AQL 2.5 Milestone · Qingdao JZ-13 (1,600 m2)"}],"image":"https://swimwear.sasupply.cn/assets/cards/slot-02.webp"}}]}]}</script>
 
 <!-- Lazy-loaded GA4 (loaded on first interaction / idle) -->
-<script>(function(){var L=false,ID='G-E3W0KF3RV5';function load(){if(L)return;L=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID,{send_page_view:true});}['pointerdown','keydown','scroll'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});if('requestIdleCallback'in window){requestIdleCallback(function(){setTimeout(load,1500)},{timeout:5000})}else{setTimeout(load,2000)}})();</script>
+
   <link rel="preload" as="image" href="assets/layers/s1-scene.webp" media="not all and (max-width: 767px)" type="image/webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/mobile/m1-scene.webp" media="(max-width: 767px)" type="image/webp" fetchpriority="high">
+  <script>
+  (function(){
+    var loaded = false, ID = 'G-E3W0KF3RV5';
+    var ALL_DOMAINS = ["sasupply.cn", "www.sasupply.cn", "consumables.sasupply.cn", "gloves.sasupply.cn", "vials.sasupply.cn", "peptides.sasupply.cn", "relief.sasupply.cn", "containers.sasupply.cn", "pethardware.sasupply.cn", "petfood.sasupply.cn", "swimwear.sasupply.cn", "drinkware.sasupply.cn", "personalcare.sasupply.cn", "ingredients.sasupply.cn", "packaging.sasupply.cn", "feeders.sasupply.cn"];
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    function loadGA(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+      document.head.appendChild(s);
+      window.gtag('js', new Date());
+      window.gtag('config', ID, { site_vertical: 'swimwear', linker: { domains: ALL_DOMAINS } });
+    }
+    window.__loadGA4Deferred = loadGA;
+    if ('requestIdleCallback' in window) {
+      window.addEventListener('load', function(){ requestIdleCallback(loadGA, { timeout: 2500 }); }, { once: true });
+    } else {
+      window.addEventListener('load', function(){ setTimeout(loadGA, 1200); }, { once: true });
+    }
+    ['pointerdown','keydown','scroll'].forEach(function(ev){ window.addEventListener(ev, loadGA, { once: true, passive: true }); });
+  })();
+</script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/api/*" } },
+            { "not": { "selector_matches": "[download], [target=_blank]" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Scroll Track Driving Progress p in [0, 1] -->
@@ -1406,52 +1490,54 @@
     <div id="stage-169">
       <!-- Scene 1: Opening Cover - Oceanfront Infinity Pool 5-Form Lineup -->
       <section id="scene-1" class="scene-stack is-active" aria-label="Resort Swimwear Capsule Cover">
-        <img id="img-m1-scene" class="mobile-plate" data-slot="m1-scene" fetchpriority="high" decoding="async" src="assets/mobile/m1-scene.webp" alt="Vertical mobile hero of three resort swimwear mannequins by sunlit infinity pool"  width="1080" height="1920" />
-        <img id="img-s1-scene" fetchpriority="high" decoding="async" class="plane-img z-scene" data-slot="s1-scene" src="assets/layers/s1-scene.webp" alt="Golden hour oceanfront infinity pool resort terrace"  width="1920" height="1080" />
+        <picture class="hero-picture">
+          <source media="(max-width: 767px)" srcset="assets/mobile/m1-scene.webp" width="1080" height="1920">
+          <img id="img-s1-scene" fetchpriority="high" loading="eager" decoding="async" class="plane-img z-scene" data-slot="s1-scene" src="assets/layers/s1-scene.webp" alt="Golden hour oceanfront infinity pool resort terrace showcasing white-label resort swimwear capsule" width="1920" height="1080" />
+        </picture>
         <div id="cover-title-layer" class="z-cover-title">
           <h1 class="cover-giant-word" data-i18n="coverWord">RESORT SWIM</h1>
         </div>
-        <img id="img-s1-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s1-mid" src="assets/layers/s1-mid.webp" alt="Five headless linen swimwear forms showcasing white-label resort capsule"  width="1920" height="1080" />
-        <img id="img-s1-near" class="plane-img z-near" data-slot="s1-near" src="assets/layers/s1-near.webp" alt="Sunlit foreground tropical palm fronds and bougainvillea"  width="1920" height="1080" />
+        <img id="img-s1-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s1-mid" src="assets/layers/s1-mid.webp" alt="Five headless linen swimwear forms showcasing white-label resort capsule"  width="1920" height="1080"  decoding="async"/>
+        <img id="img-s1-near" class="plane-img z-near" data-slot="s1-near" src="assets/layers/s1-near.webp" alt="Sunlit foreground tropical palm fronds and bougainvillea"  width="1920" height="1080"  decoding="async"/>
       </section>
 
       <!-- Scene 2: Coastal Movement, Sculpted Cutouts & Sheer Sarongs -->
       <section id="scene-2" class="scene-stack" aria-label="Coastal Movement and Sheer Sarong Sets">
-        <img id="img-m2-scene" class="mobile-plate" data-slot="m2-scene" data-src="assets/mobile/m2-scene.webp" alt="Vertical mobile resort swimwear lifestyle on sunlit coastal stone promenade"  width="1080" height="1920" />
-        <img id="img-s2-scene" class="plane-img z-scene" data-slot="s2-scene" data-src="assets/layers/s2-scene.webp" alt="Resort swimwear worn in coastal motion along sunlit stone walkway"  width="1920" height="1080" />
-        <img id="img-s2-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s2-mid" data-src="assets/layers/s2-mid.webp" alt="Travertine stone ledge with frosted swimwear pouches and floral swatches"  width="1920" height="1080" />
-        <img id="img-s2-near" class="plane-img z-near" data-slot="s2-near" data-src="assets/layers/s2-near.webp" alt="Foreground sunlit bougainvillea blossoms"  width="1920" height="1080" />
+        <img id="img-m2-scene" class="mobile-plate" data-slot="m2-scene" data-src="assets/mobile/m2-scene.webp" alt="Vertical mobile resort swimwear lifestyle on sunlit coastal stone promenade"  width="1080" height="1920"  decoding="async"/>
+        <img id="img-s2-scene" class="plane-img z-scene" data-slot="s2-scene" data-src="assets/layers/s2-scene.webp" alt="Resort swimwear worn in coastal motion along sunlit stone walkway"  width="1920" height="1080"  decoding="async"/>
+        <img id="img-s2-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s2-mid" data-src="assets/layers/s2-mid.webp" alt="Travertine stone ledge with frosted swimwear pouches and floral swatches"  width="1920" height="1080"  decoding="async"/>
+        <img id="img-s2-near" class="plane-img z-near" data-slot="s2-near" data-src="assets/layers/s2-near.webp" alt="Foreground sunlit bougainvillea blossoms"  width="1920" height="1080"  decoding="async"/>
       </section>
 
       <!-- Scene 3: Mediterranean Showroom - Certified UPF 50+ Sun Apparel & Packable Hats -->
       <section id="scene-3" class="scene-stack" aria-label="Certified UPF 50+ Cooling Hoodies and Packable Sun Hats">
-        <img id="img-m3-scene" class="mobile-plate" data-slot="m3-scene" data-src="assets/mobile/m3-scene.webp" alt="Vertical mobile sunlit coastal travertine swimwear craft showroom"  width="1080" height="1920" />
-        <img id="img-s3-scene" class="plane-img z-scene" data-slot="s3-scene" data-src="assets/layers/s3-scene.webp" alt="Sunlit Mediterranean resort showroom with Venetian plaster wall and ocean windows"  width="1920" height="1080" />
-        <img id="img-s3-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s3-mid" data-src="assets/layers/s3-mid.webp" alt="Travertine showroom counter displaying UPF 50+ zip hoodies and scarf sun hats"  width="1920" height="1080" />
-        <img id="img-s3-near" class="plane-img z-near" data-slot="s3-near" data-src="assets/layers/s3-near.webp" alt="Foreground sunlit indoor palm leaves"  width="1920" height="1080" />
+        <img id="img-m3-scene" class="mobile-plate" data-slot="m3-scene" data-src="assets/mobile/m3-scene.webp" alt="Vertical mobile sunlit coastal travertine swimwear craft showroom"  width="1080" height="1920"  decoding="async"/>
+        <img id="img-s3-scene" class="plane-img z-scene" data-slot="s3-scene" data-src="assets/layers/s3-scene.webp" alt="Sunlit Mediterranean resort showroom with Venetian plaster wall and ocean windows"  width="1920" height="1080"  decoding="async"/>
+        <img id="img-s3-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s3-mid" data-src="assets/layers/s3-mid.webp" alt="Travertine showroom counter displaying UPF 50+ zip hoodies and scarf sun hats"  width="1920" height="1080"  decoding="async"/>
+        <img id="img-s3-near" class="plane-img z-near" data-slot="s3-near" data-src="assets/layers/s3-near.webp" alt="Foreground sunlit indoor palm leaves"  width="1920" height="1080"  decoding="async"/>
       </section>
 
       <!-- Scene 4: XC-09 Workshop - 1.2mm Ferrous Conveyor Needle Detection -->
       <section id="scene-4" class="scene-stack" aria-label="Conveyor Needle Detection and 4-Needle 6-Thread Production">
-        <img id="img-m4-scene" class="mobile-plate" data-slot="m4-scene" data-src="assets/mobile/m4-scene.webp" alt="Vertical mobile XC-09 swimwear conveyor needle detection and QC floor"  width="1080" height="1920" />
-        <img id="img-s4-scene" class="plane-img z-scene" data-slot="s4-scene" data-src="assets/layers/s4-scene.webp" alt="XC-09 swimwear workshop conveyor needle detection machine and bulk racks"  width="1920" height="1080" />
-        <img id="img-s4-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s4-mid" data-src="assets/layers/s4-mid.webp" alt="Inspection cart stacked with frosted zipper pouches of tropical swimwear"  width="1920" height="1080" />
-        <img id="img-s4-near" class="plane-img z-near" data-slot="s4-near" data-src="assets/layers/s4-near.webp" alt="Foreground garment rack with coral and floral printed swimsuits"  width="1920" height="1080" />
+        <img id="img-m4-scene" class="mobile-plate" data-slot="m4-scene" data-src="assets/mobile/m4-scene.webp" alt="Vertical mobile XC-09 swimwear conveyor needle detection and QC floor"  width="1080" height="1920"  decoding="async"/>
+        <img id="img-s4-scene" class="plane-img z-scene" data-slot="s4-scene" data-src="assets/layers/s4-scene.webp" alt="XC-09 swimwear workshop conveyor needle detection machine and bulk racks"  width="1920" height="1080"  decoding="async"/>
+        <img id="img-s4-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s4-mid" data-src="assets/layers/s4-mid.webp" alt="Inspection cart stacked with frosted zipper pouches of tropical swimwear"  width="1920" height="1080"  decoding="async"/>
+        <img id="img-s4-near" class="plane-img z-near" data-slot="s4-near" data-src="assets/layers/s4-near.webp" alt="Foreground garment rack with coral and floral printed swimsuits"  width="1920" height="1080"  decoding="async"/>
       </section>
 
       <!-- Scene 5: Finale - Qingdao JZ-13 Consolidation Hub & Direct OEM Desk -->
       <section id="scene-5" class="scene-stack" aria-label="Qingdao JZ-13 Consolidation Hub and Direct Container BOM">
-        <img id="img-m5-scene" class="mobile-plate" data-slot="m5-scene" data-src="assets/mobile/m5-scene.webp" alt="Vertical mobile Qingdao JZ-13 export consolidation hub at sunset"  width="1080" height="1920" />
-        <img id="img-s5-scene" class="plane-img z-scene" data-slot="s5-scene" data-src="assets/layers/s5-scene.webp" alt="Qingdao JZ-13 export consolidation bay with stretch-wrapped plain kraft pallets"  width="1920" height="1080" />
-        <img id="img-s5-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s5-mid" data-src="assets/layers/s5-mid.webp" alt="Export sample table with frosted swimwear pouches, swatch fan and plain kraft box"  width="1920" height="1080" />
-        <img id="img-s5-near" class="plane-img z-near" data-slot="s5-near" data-src="assets/layers/s5-near.webp" alt="Foreground stretch-wrapped plain kraft cartons on wooden export pallet"  width="1920" height="1080" />
+        <img id="img-m5-scene" class="mobile-plate" data-slot="m5-scene" data-src="assets/mobile/m5-scene.webp" alt="Vertical mobile Qingdao JZ-13 export consolidation hub at sunset"  width="1080" height="1920"  decoding="async"/>
+        <img id="img-s5-scene" class="plane-img z-scene" data-slot="s5-scene" data-src="assets/layers/s5-scene.webp" alt="Qingdao JZ-13 export consolidation bay with stretch-wrapped plain kraft pallets"  width="1920" height="1080"  decoding="async"/>
+        <img id="img-s5-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s5-mid" data-src="assets/layers/s5-mid.webp" alt="Export sample table with frosted swimwear pouches, swatch fan and plain kraft box"  width="1920" height="1080"  decoding="async"/>
+        <img id="img-s5-near" class="plane-img z-near" data-slot="s5-near" data-src="assets/layers/s5-near.webp" alt="Foreground stretch-wrapped plain kraft cartons on wooden export pallet"  width="1920" height="1080"  decoding="async"/>
       </section>
 
       <!-- Physical One-Way Transition Props -->
-      <img id="wipe-pier-layer" class="plane-img" data-slot="wipe-pier" data-src="assets/layers/wipe-pier.webp" alt="" aria-hidden="true"  width="1920" height="1080" />
+      <img id="wipe-pier-layer" class="plane-img" data-slot="wipe-pier" data-src="assets/layers/wipe-pier.webp" alt="" aria-hidden="true"  width="1920" height="1080"  decoding="async"/>
       <div id="wipe-doors-layer" aria-hidden="true">
-        <img id="door-left-img" class="door-panel door-left" data-slot="door-left" data-src="assets/layers/door-left.webp" alt=""  width="960" height="1080" />
-        <img id="door-right-img" class="door-panel door-right" data-slot="door-right" data-src="assets/layers/door-right.webp" alt=""  width="960" height="1080" />
+        <img id="door-left-img" class="door-panel door-left" data-slot="door-left" data-src="assets/layers/door-left.webp" alt=""  width="960" height="1080"  decoding="async"/>
+        <img id="door-right-img" class="door-panel door-right" data-slot="door-right" data-src="assets/layers/door-right.webp" alt=""  width="960" height="1080"  decoding="async"/>
       </div>
     </div>
   </main>
@@ -1524,7 +1610,7 @@
   </nav>
 
   <!-- Native Dialog 1: Core White-Label Capsules, Textile Craft & 24-SKU Master Carton Directory -->
-  <dialog id="dlg-catalog" class="b2b-dialog" aria-labelledby="dlg-cat-title">
+  <dialog closedby="any" id="dlg-catalog" class="b2b-dialog" aria-labelledby="dlg-cat-title">
     <div class="dlg-shell">
       <div class="dlg-header">
         <div class="dlg-title-wrap">
@@ -1552,7 +1638,7 @@
       <div class="dlg-body">
         <!-- View A: 2x2 Flagship White-Label Capsules -->
         <div id="cview-capsules">
-          <div class="matrix-grid" id="flagship-matrix-container"><article class="prod-card">  <div class="prod-img-box"><img data-slot="slot-06" src="assets/cards/slot-06.webp" alt="XC09-OP01 Sculptural O-Ring, Cutout &amp; Ruched Bustier One-Piece Series" width="1600" height="1200" loading="lazy">    <div class="prod-badges tabular"><span class="p-badge-dark">XC09-OP01</span><span class="p-badge-light">54 Pcs / Ctn · 0.068 CBM</span></div>  </div>  <div class="prod-body">    <h4 class="prod-h4">Sculptural O-Ring, Cutout &amp; Ruched Bustier One-Piece Series</h4>    <p class="prod-desc">Plunge O-ring halter, asymmetric hibiscus waist-cutout, and contrast-piped underwire tummy-control bustier.</p>    <div class="spec-tabs"><button type="button" class="spec-tbtn active" onclick="switchProdTab(0,0)">Fabric &amp; UPF</button><button type="button" class="spec-tbtn" onclick="switchProdTab(0,1)">Size Ratio Pack</button><button type="button" class="spec-tbtn" onclick="switchProdTab(0,2)">OEM Trim &amp; Carton</button>    </div>    <div class="spec-panel tabular"><div class="spec-row"><span class="spec-k">Shell Fabric</span><span class="spec-v">210 GSM 80% GRS Recycled Nylon / 20% Elastane</span></div><div class="spec-row"><span class="spec-k">Compression Lining</span><span class="spec-v">180 GSM Power-Mesh Tummy Control + Quick-Dry Cups</span></div><div class="spec-row"><span class="spec-k">Hardware &amp; Fastness</span><span class="spec-v">Salt-Safe Resin O-Ring · Chlorine Fastness 4.5</span></div>    </div>    <div class="prod-btns">      <button type="button" class="btn-trial" onclick="quickAddBom('XC09-OP01', 1)">+1 Trial Carton</button>      <button type="button" class="btn-bulk" onclick="quickAddBom('XC09-OP01', 6)">+6 MOQ Cartons</button>    </div>  </div></article><article class="prod-card">  <div class="prod-img-box"><img data-slot="slot-07" src="assets/cards/slot-07.webp" alt="XC09-BK04 Printed Bikini &amp; Matching Sheer Chiffon Sarong 3-Piece Set" width="1600" height="1200" loading="lazy">    <div class="prod-badges tabular"><span class="p-badge-dark">XC09-BK04</span><span class="p-badge-light">45 Sets / Ctn · 0.072 CBM</span></div>  </div>  <div class="prod-body">    <h4 class="prod-h4">Printed Bikini &amp; Matching Sheer Chiffon Sarong 3-Piece Set</h4>    <p class="prod-desc">O-ring triangle or bandeau bikini set paired with a color-matched 75D sheer tie-waist chiffon sarong.</p>    <div class="spec-tabs"><button type="button" class="spec-tbtn active" onclick="switchProdTab(1,0)">Fabric &amp; UPF</button><button type="button" class="spec-tbtn" onclick="switchProdTab(1,1)">Size Ratio Pack</button><button type="button" class="spec-tbtn" onclick="switchProdTab(1,2)">OEM Trim &amp; Carton</button>    </div>    <div class="spec-panel tabular"><div class="spec-row"><span class="spec-k">Bikini Tricot</span><span class="spec-v">205 GSM 82% Recycled Polyamide / 18% Elastane</span></div><div class="spec-row"><span class="spec-k">Matching Sarong</span><span class="spec-v">75D Breathable Sheer Chiffon (145 x 52 cm)</span></div><div class="spec-row"><span class="spec-k">Print Calibration</span><span class="spec-v">Spectrophotometer Delta-E &lt; 0.8 Cross-Base Match</span></div>    </div>    <div class="prod-btns">      <button type="button" class="btn-trial" onclick="quickAddBom('XC09-BK04', 1)">+1 Trial Carton</button>      <button type="button" class="btn-bulk" onclick="quickAddBom('XC09-BK04', 6)">+6 MOQ Cartons</button>    </div>  </div></article><article class="prod-card">  <div class="prod-img-box"><img data-slot="slot-08" src="assets/cards/slot-08.webp" alt="XC09-RG08 UPF 50+ Zip-Front Surf Rashguard &amp; Active Swim Separates" width="1600" height="1200" loading="lazy">    <div class="prod-badges tabular"><span class="p-badge-dark">XC09-RG08</span><span class="p-badge-light">48 Pcs / Ctn · 0.079 CBM</span></div>  </div>  <div class="prod-body">    <h4 class="prod-h4">UPF 50+ Zip-Front Surf Rashguard &amp; Active Swim Separates</h4>    <p class="prod-desc">Colorblock YKK zip-front surf bodysuit, tropical hibiscus cropped rashguard + boyshort set, and active tankini.</p>    <div class="spec-tabs"><button type="button" class="spec-tbtn active" onclick="switchProdTab(2,0)">Fabric &amp; UPF</button><button type="button" class="spec-tbtn" onclick="switchProdTab(2,1)">Size Ratio Pack</button><button type="button" class="spec-tbtn" onclick="switchProdTab(2,2)">OEM Trim &amp; Carton</button>    </div>    <div class="spec-panel tabular"><div class="spec-row"><span class="spec-k">UV Shield Fabric</span><span class="spec-v">220 GSM 78% Recycled Nylon / 22% Xtra-Life Elastane</span></div><div class="spec-row"><span class="spec-k">UPF Certification</span><span class="spec-v">AS/NZS 4399 &amp; AATCC 183 UPF 50+ (UVA/UVB &gt; 98.6%)</span></div><div class="spec-row"><span class="spec-k">Seam &amp; Zipper</span><span class="spec-v">4-Needle 6-Thread Flatlock + YKK #5 Auto-Lock Zip</span></div>    </div>    <div class="prod-btns">      <button type="button" class="btn-trial" onclick="quickAddBom('XC09-RG08', 1)">+1 Trial Carton</button>      <button type="button" class="btn-bulk" onclick="quickAddBom('XC09-RG08', 6)">+6 MOQ Cartons</button>    </div>  </div></article><article class="prod-card">  <div class="prod-img-box"><img data-slot="slot-09" src="assets/cards/slot-09.webp" alt="XC09-SH19 UPF 50+ Cooling Zip Sun Hoodie &amp; Packable Resort Hat Capsule" width="1600" height="1200" loading="lazy">    <div class="prod-badges tabular"><span class="p-badge-dark">XC09-SH19</span><span class="p-badge-light">54 Units / Ctn · 0.079 CBM</span></div>  </div>  <div class="prod-body">    <h4 class="prod-h4">UPF 50+ Cooling Zip Sun Hoodie &amp; Packable Resort Hat Capsule</h4>    <p class="prod-desc">Sunset-ombre &amp; paisley-floral thumbhole zip sun hoodies paired with packable scarf-trimmed wide-brim hats &amp; visors.</p>    <div class="spec-tabs"><button type="button" class="spec-tbtn active" onclick="switchProdTab(3,0)">Fabric &amp; UPF</button><button type="button" class="spec-tbtn" onclick="switchProdTab(3,1)">Size Ratio Pack</button><button type="button" class="spec-tbtn" onclick="switchProdTab(3,2)">OEM Trim &amp; Carton</button>    </div>    <div class="spec-panel tabular"><div class="spec-row"><span class="spec-k">Cooling Sun Hoodie</span><span class="spec-v">145 GSM Cooling Micro-Mesh Poly-Spandex (UPF 50+)</span></div><div class="spec-row"><span class="spec-k">Packable Sun Hats</span><span class="spec-v">UPF 50+ Braided Raffia &amp; Cotton + Printed Scarf</span></div><div class="spec-row"><span class="spec-k">Functional Details</span><span class="spec-v">Thumbhole Cuffs, Air Gusset &amp; Crush-Recovery Brim</span></div>    </div>    <div class="prod-btns">      <button type="button" class="btn-trial" onclick="quickAddBom('XC09-SH19', 1)">+1 Trial Carton</button>      <button type="button" class="btn-bulk" onclick="quickAddBom('XC09-SH19', 6)">+6 MOQ Cartons</button>    </div>  </div></article></div>
+          <div class="matrix-grid" id="flagship-matrix-container"><article class="prod-card">  <div class="prod-img-box"><img data-slot="slot-06" src="assets/cards/slot-06.webp" alt="XC09-OP01 Sculptural O-Ring, Cutout &amp; Ruched Bustier One-Piece Series" width="1600" height="1200" loading="lazy" decoding="async">    <div class="prod-badges tabular"><span class="p-badge-dark">XC09-OP01</span><span class="p-badge-light">54 Pcs / Ctn · 0.068 CBM</span></div>  </div>  <div class="prod-body">    <h4 class="prod-h4">Sculptural O-Ring, Cutout &amp; Ruched Bustier One-Piece Series</h4>    <p class="prod-desc">Plunge O-ring halter, asymmetric hibiscus waist-cutout, and contrast-piped underwire tummy-control bustier.</p>    <div class="spec-tabs"><button type="button" class="spec-tbtn active" onclick="switchProdTab(0,0)">Fabric &amp; UPF</button><button type="button" class="spec-tbtn" onclick="switchProdTab(0,1)">Size Ratio Pack</button><button type="button" class="spec-tbtn" onclick="switchProdTab(0,2)">OEM Trim &amp; Carton</button>    </div>    <div class="spec-panel tabular"><div class="spec-row"><span class="spec-k">Shell Fabric</span><span class="spec-v">210 GSM 80% GRS Recycled Nylon / 20% Elastane</span></div><div class="spec-row"><span class="spec-k">Compression Lining</span><span class="spec-v">180 GSM Power-Mesh Tummy Control + Quick-Dry Cups</span></div><div class="spec-row"><span class="spec-k">Hardware &amp; Fastness</span><span class="spec-v">Salt-Safe Resin O-Ring · Chlorine Fastness 4.5</span></div>    </div>    <div class="prod-btns">      <button type="button" class="btn-trial" onclick="quickAddBom('XC09-OP01', 1)">+1 Trial Carton</button>      <button type="button" class="btn-bulk" onclick="quickAddBom('XC09-OP01', 6)">+6 MOQ Cartons</button>    </div>  </div></article><article class="prod-card">  <div class="prod-img-box"><img data-slot="slot-07" src="assets/cards/slot-07.webp" alt="XC09-BK04 Printed Bikini &amp; Matching Sheer Chiffon Sarong 3-Piece Set" width="1600" height="1200" loading="lazy" decoding="async">    <div class="prod-badges tabular"><span class="p-badge-dark">XC09-BK04</span><span class="p-badge-light">45 Sets / Ctn · 0.072 CBM</span></div>  </div>  <div class="prod-body">    <h4 class="prod-h4">Printed Bikini &amp; Matching Sheer Chiffon Sarong 3-Piece Set</h4>    <p class="prod-desc">O-ring triangle or bandeau bikini set paired with a color-matched 75D sheer tie-waist chiffon sarong.</p>    <div class="spec-tabs"><button type="button" class="spec-tbtn active" onclick="switchProdTab(1,0)">Fabric &amp; UPF</button><button type="button" class="spec-tbtn" onclick="switchProdTab(1,1)">Size Ratio Pack</button><button type="button" class="spec-tbtn" onclick="switchProdTab(1,2)">OEM Trim &amp; Carton</button>    </div>    <div class="spec-panel tabular"><div class="spec-row"><span class="spec-k">Bikini Tricot</span><span class="spec-v">205 GSM 82% Recycled Polyamide / 18% Elastane</span></div><div class="spec-row"><span class="spec-k">Matching Sarong</span><span class="spec-v">75D Breathable Sheer Chiffon (145 x 52 cm)</span></div><div class="spec-row"><span class="spec-k">Print Calibration</span><span class="spec-v">Spectrophotometer Delta-E &lt; 0.8 Cross-Base Match</span></div>    </div>    <div class="prod-btns">      <button type="button" class="btn-trial" onclick="quickAddBom('XC09-BK04', 1)">+1 Trial Carton</button>      <button type="button" class="btn-bulk" onclick="quickAddBom('XC09-BK04', 6)">+6 MOQ Cartons</button>    </div>  </div></article><article class="prod-card">  <div class="prod-img-box"><img data-slot="slot-08" src="assets/cards/slot-08.webp" alt="XC09-RG08 UPF 50+ Zip-Front Surf Rashguard &amp; Active Swim Separates" width="1600" height="1200" loading="lazy" decoding="async">    <div class="prod-badges tabular"><span class="p-badge-dark">XC09-RG08</span><span class="p-badge-light">48 Pcs / Ctn · 0.079 CBM</span></div>  </div>  <div class="prod-body">    <h4 class="prod-h4">UPF 50+ Zip-Front Surf Rashguard &amp; Active Swim Separates</h4>    <p class="prod-desc">Colorblock YKK zip-front surf bodysuit, tropical hibiscus cropped rashguard + boyshort set, and active tankini.</p>    <div class="spec-tabs"><button type="button" class="spec-tbtn active" onclick="switchProdTab(2,0)">Fabric &amp; UPF</button><button type="button" class="spec-tbtn" onclick="switchProdTab(2,1)">Size Ratio Pack</button><button type="button" class="spec-tbtn" onclick="switchProdTab(2,2)">OEM Trim &amp; Carton</button>    </div>    <div class="spec-panel tabular"><div class="spec-row"><span class="spec-k">UV Shield Fabric</span><span class="spec-v">220 GSM 78% Recycled Nylon / 22% Xtra-Life Elastane</span></div><div class="spec-row"><span class="spec-k">UPF Certification</span><span class="spec-v">AS/NZS 4399 &amp; AATCC 183 UPF 50+ (UVA/UVB &gt; 98.6%)</span></div><div class="spec-row"><span class="spec-k">Seam &amp; Zipper</span><span class="spec-v">4-Needle 6-Thread Flatlock + YKK #5 Auto-Lock Zip</span></div>    </div>    <div class="prod-btns">      <button type="button" class="btn-trial" onclick="quickAddBom('XC09-RG08', 1)">+1 Trial Carton</button>      <button type="button" class="btn-bulk" onclick="quickAddBom('XC09-RG08', 6)">+6 MOQ Cartons</button>    </div>  </div></article><article class="prod-card">  <div class="prod-img-box"><img data-slot="slot-09" src="assets/cards/slot-09.webp" alt="XC09-SH19 UPF 50+ Cooling Zip Sun Hoodie &amp; Packable Resort Hat Capsule" width="1600" height="1200" loading="lazy" decoding="async">    <div class="prod-badges tabular"><span class="p-badge-dark">XC09-SH19</span><span class="p-badge-light">54 Units / Ctn · 0.079 CBM</span></div>  </div>  <div class="prod-body">    <h4 class="prod-h4">UPF 50+ Cooling Zip Sun Hoodie &amp; Packable Resort Hat Capsule</h4>    <p class="prod-desc">Sunset-ombre &amp; paisley-floral thumbhole zip sun hoodies paired with packable scarf-trimmed wide-brim hats &amp; visors.</p>    <div class="spec-tabs"><button type="button" class="spec-tbtn active" onclick="switchProdTab(3,0)">Fabric &amp; UPF</button><button type="button" class="spec-tbtn" onclick="switchProdTab(3,1)">Size Ratio Pack</button><button type="button" class="spec-tbtn" onclick="switchProdTab(3,2)">OEM Trim &amp; Carton</button>    </div>    <div class="spec-panel tabular"><div class="spec-row"><span class="spec-k">Cooling Sun Hoodie</span><span class="spec-v">145 GSM Cooling Micro-Mesh Poly-Spandex (UPF 50+)</span></div><div class="spec-row"><span class="spec-k">Packable Sun Hats</span><span class="spec-v">UPF 50+ Braided Raffia &amp; Cotton + Printed Scarf</span></div><div class="spec-row"><span class="spec-k">Functional Details</span><span class="spec-v">Thumbhole Cuffs, Air Gusset &amp; Crush-Recovery Brim</span></div>    </div>    <div class="prod-btns">      <button type="button" class="btn-trial" onclick="quickAddBom('XC09-SH19', 1)">+1 Trial Carton</button>      <button type="button" class="btn-bulk" onclick="quickAddBom('XC09-SH19', 6)">+6 MOQ Cartons</button>    </div>  </div></article></div>
         </div>
 
         <!-- View B: 24-SKU Searchable & Category-Filterable Table -->
@@ -1565,49 +1651,50 @@
               <button type="button" class="cat-pill" data-cat="family" onclick="filterSkus('family')" data-i18n="catFamily">Couples &amp; Family (5)</button>
               <button type="button" class="cat-pill" data-cat="upf-gear" onclick="filterSkus('upf-gear')" data-i18n="catUpf">UPF 50+ Apparel &amp; Hats (6)</button>
             </div>
-            <input type="search" id="sku-search-input" class="sku-search" oninput="handleSkuSearch(this.value)" placeholder="Search SKU, O-ring, sarong, crinkle, UPF 50+, GSM..." aria-label="Search 24 SKUs" />
+            <input type="search" id="sku-search-input" class="sku-search" oninput="handleSkuSearch(this.value)" placeholder="Search SKU, O-ring, sarong, crinkle, UPF 50+, GSM..." aria-label="Search 24 SKUs" / name="query" toolparamdescription="Search keyword for Resort Swimwear & UPF 50+ Apparel OEM 24-SKU export catalog">
           </div>
 
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable XC-09 24-SKU export carton specification table">
             <table class="sku-table tabular">
+<caption class="sr-only">SASUPPLY XC-09 Resort Swimwear & UPF 50+ Apparel OEM 24-SKU Export Carton Matrix</caption>
               <thead>
                 <tr>
-                  <th data-i18n="thSku">SKU Code</th>
-                  <th data-i18n="thName">Silhouette &amp; Set Configuration</th>
-                  <th data-i18n="thFabric">Fabric Base &amp; Rating</th>
-                  <th data-i18n="thRatio">Size Ratio Pack</th>
-                  <th class="num" data-i18n="thPcs">Pcs / Ctn</th>
-                  <th class="num" data-i18n="thDim">Carton (cm) / CBM</th>
-                  <th class="num" data-i18n="thGw">G.W. (kg)</th>
-                  <th class="num" data-i18n="thMoq">MOQ</th>
-                  <th class="num" data-i18n="thBom">BOM Ctns</th>
+                  <th scope="col" data-i18n="thSku">SKU Code</th>
+                  <th scope="col" data-i18n="thName">Silhouette &amp; Set Configuration</th>
+                  <th scope="col" data-i18n="thFabric">Fabric Base &amp; Rating</th>
+                  <th scope="col" data-i18n="thRatio">Size Ratio Pack</th>
+                  <th scope="col" class="num" data-i18n="thPcs">Pcs / Ctn</th>
+                  <th scope="col" class="num" data-i18n="thDim">Carton (cm) / CBM</th>
+                  <th scope="col" class="num" data-i18n="thGw">G.W. (kg)</th>
+                  <th scope="col" class="num" data-i18n="thMoq">MOQ</th>
+                  <th scope="col" class="num" data-i18n="thBom">BOM Ctns</th>
                 </tr>
               </thead>
               <tbody id="sku-table-body">
-<tr><td><code>XC09-OP01</code></td><td>Deep-Plunge O-Ring Halter Sculpting One-Piece (Coral / Lagoon)</td><td>210G GRS Nylon/Spandex · Power-Mesh Lined</td><td>XS-XL (1:2:3:2:1)</td><td class="num">54</td><td class="num">56x38x32 / 0.068</td><td class="num">12.4</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-OP02</code></td><td>Tropical Hibiscus One-Shoulder Waist-Cutout One-Piece</td><td>210G Digital Wet-Print Tricot · UPF 50+</td><td>XS-XL (1:2:3:2:1)</td><td class="num">54</td><td class="num">56x38x32 / 0.068</td><td class="num">12.2</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-OP03</code></td><td>Contrast-Piped Underwire Ruched Bustier One-Piece</td><td>220G Matte Compression Tricot · Molded Cup</td><td>XS-XL (1:2:3:2:1)</td><td class="num">45</td><td class="num">56x38x34 / 0.072</td><td class="num">12.8</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-BK04</code></td><td>Coral Hibiscus O-Ring Bikini + Sheer Chiffon Sarong 3-Pc Set</td><td>205G Swim Tricot + 75D Sheer Chiffon</td><td>XS-XL (1:2:3:2:1)</td><td class="num">45</td><td class="num">56x38x34 / 0.072</td><td class="num">13.2</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-BK05</code></td><td>Mediterranean Turquoise Paisley Bandeau + Sarong 3-Pc Set</td><td>205G Swim Tricot + 75D Sheer Chiffon</td><td>XS-XL (1:2:3:2:1)</td><td class="num">45</td><td class="num">56x38x34 / 0.072</td><td class="num">13.0</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-BK06</code></td><td>3D Puckered Crinkle Seersucker Ring-Front Bikini Set</td><td>245G 3D Crinkle Stretch Jacquard</td><td>S-M-L (2:3:2)</td><td class="num">56</td><td class="num">56x38x34 / 0.072</td><td class="num">12.9</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><td><code>XC09-BK07</code></td><td>Hand-Crocheted Rainbow Tie-Side Triangle Bikini with Shell Tips</td><td>260G Quick-Dry Mercerized Crochet + Lining</td><td>XS-L (1:3:3:1)</td><td class="num">48</td><td class="num">56x38x34 / 0.072</td><td class="num">13.5</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><td><code>XC09-RG08</code></td><td>Colorblock Long-Sleeve YKK Zip-Front Surf Sunsuit</td><td>220G Chlorine-Proof Tricot · AS/NZS UPF 50+</td><td>XS-XL (1:2:2:2:1)</td><td class="num">48</td><td class="num">58x40x34 / 0.079</td><td class="num">14.6</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-RG09</code></td><td>Tropical Hibiscus Cropped Long-Sleeve Rashguard + Boyshort Set</td><td>215G Wet-Print Nylon/Elastane · UPF 50+</td><td>XS-XL (1:2:2:2:1)</td><td class="num">48</td><td class="num">58x40x34 / 0.079</td><td class="num">14.2</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-RG10</code></td><td>Tropical Palm Print Short-Sleeve Zip-Front Surf Bodysuit</td><td>220G GRS Recycled Swim Tricot · UPF 50+</td><td>XS-XL (1:2:2:2:1)</td><td class="num">48</td><td class="num">56x38x34 / 0.072</td><td class="num">13.8</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-RG11</code></td><td>Cobalt &amp; Coral Contrast-Piped Active Halter Tankini + Ring Brief</td><td>215G Chlorine-Resistant Xtra-Life Tricot</td><td>XS-XL (1:2:3:2:1)</td><td class="num">54</td><td class="num">56x38x32 / 0.068</td><td class="num">13.1</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-RG12</code></td><td>Women&#x27;s Fitted Raglan Pullover Long-Sleeve Surf Rash Vest</td><td>210G 4-Way Stretch UPF 50+ · Flatlock Seam</td><td>XS-XXL (1:2:3:3:2:1)</td><td class="num">60</td><td class="num">58x40x32 / 0.074</td><td class="num">14.0</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><td><code>XC09-RG13</code></td><td>Men&#x27;s UPF 50+ Loose-Fit Short-Sleeve Surf &amp; Paddle Tee</td><td>185G Quick-Dry Cooling Poly-Spandex UPF 50+</td><td>S-XXL (1:2:3:2:1)</td><td class="num">63</td><td class="num">58x40x34 / 0.079</td><td class="num">14.5</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><td><code>XC09-FM14</code></td><td>Women&#x27;s Hibiscus Bikini + Oversized Sheer Resort Cover-Up Shirt Set</td><td>205G Tricot + 85G Airy Resort Voile Shirt</td><td>XS-XL (1:2:3:2:1)</td><td class="num">45</td><td class="num">58x40x34 / 0.079</td><td class="num">14.4</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-FM15</code></td><td>Men&#x27;s Matching Coral Hibiscus 6-Inch Quick-Dry Surf Boardshorts</td><td>135G Recycled Peached Taslan · C0 DWR</td><td>S-XXL (1:2:3:2:1)</td><td class="num">63</td><td class="num">56x38x34 / 0.072</td><td class="num">13.6</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-FM16</code></td><td>Men&#x27;s Terracotta &amp; Cream Cabana-Stripe Resort Swim Trunks</td><td>140G Yarn-Dyed Feel Recycled Microfiber</td><td>S-XXL (1:2:3:2:1)</td><td class="num">63</td><td class="num">56x38x34 / 0.072</td><td class="num">13.7</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-FM17</code></td><td>Kids&#x27; Matching UPF 50+ Long-Sleeve Zip Rashguard + Swim Short Set</td><td>210G Chlorine-Safe Stretch · AS/NZS UPF 50+</td><td>2Y-10Y (1:2:2:2:1)</td><td class="num">64</td><td class="num">56x38x32 / 0.068</td><td class="num">12.6</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-FM18</code></td><td>Girls&#x27; Tropical Floral Frill-Shoulder UPF 50+ One-Piece Sunsuit</td><td>210G OEKO-TEX Class 1 Safe Tricot · UPF 50+</td><td>2Y-10Y (1:2:2:2:1)</td><td class="num">72</td><td class="num">56x38x30 / 0.064</td><td class="num">11.8</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td><code>XC09-SH19</code></td><td>Women&#x27;s Sunset-Ombre Waist-Contoured UPF 50+ Zip Sun Hoodie</td><td>145G Xylitol Cooling Micro-Mesh · UPF 50+</td><td>XS-XL (1:2:3:2:1)</td><td class="num">54</td><td class="num">58x40x34 / 0.079</td><td class="num">13.4</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><td><code>XC09-SH20</code></td><td>Turquoise Paisley &amp; Hibiscus Printed UPF 50+ Zip Cooling Hoodie</td><td>145G Breathable Recycled Poly-Spandex UPF 50+</td><td>XS-XL (1:2:3:2:1)</td><td class="num">54</td><td class="num">58x40x34 / 0.079</td><td class="num">13.5</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><td><code>XC09-SH21</code></td><td>Unisex 140G Scuba-Hooded Trail &amp; Boat UPF 50+ Pullover Sun Shirt</td><td>140G Recycled Air-Grid Jersey · Side Zip Pocket</td><td>S-XXL (1:2:3:2:1)</td><td class="num">63</td><td class="num">58x40x34 / 0.079</td><td class="num">13.9</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><td><code>XC09-HT22</code></td><td>Packable Braided Raffia Wide-Brim Resort Hat with Floral Scarf</td><td>UPF 50+ Tight-Braid Paper Raffia + Chiffon Band</td><td>Adjustable 55-59 cm</td><td class="num">60</td><td class="num">58x40x36 / 0.084</td><td class="num">12.2</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><td><code>XC09-HT23</code></td><td>Reversible Coral / Tropical-Underbrim UPF 50+ Beach Sun Hat</td><td>UPF 50+ Cotton-Linen Blend + Printed Lining</td><td>Adjustable 55-59 cm</td><td class="num">72</td><td class="num">56x38x32 / 0.068</td><td class="num">11.6</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><td><code>XC09-HT24</code></td><td>Roll-Up Open-Crown Braided UPF 50+ Sun Visor with Paisley Ribbon</td><td>UPF 50+ Rollable Braid + Wicking Sweatband</td><td>One-Size Wrap 54-60 cm</td><td class="num">80</td><td class="num">56x38x32 / 0.068</td><td class="num">11.4</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-OP01</code></th><td>Deep-Plunge O-Ring Halter Sculpting One-Piece (Coral / Lagoon)</td><td>210G GRS Nylon/Spandex · Power-Mesh Lined</td><td>XS-XL (1:2:3:2:1)</td><td class="num">54</td><td class="num">56x38x32 / 0.068</td><td class="num">12.4</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-OP02</code></th><td>Tropical Hibiscus One-Shoulder Waist-Cutout One-Piece</td><td>210G Digital Wet-Print Tricot · UPF 50+</td><td>XS-XL (1:2:3:2:1)</td><td class="num">54</td><td class="num">56x38x32 / 0.068</td><td class="num">12.2</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-OP03</code></th><td>Contrast-Piped Underwire Ruched Bustier One-Piece</td><td>220G Matte Compression Tricot · Molded Cup</td><td>XS-XL (1:2:3:2:1)</td><td class="num">45</td><td class="num">56x38x34 / 0.072</td><td class="num">12.8</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-BK04</code></th><td>Coral Hibiscus O-Ring Bikini + Sheer Chiffon Sarong 3-Pc Set</td><td>205G Swim Tricot + 75D Sheer Chiffon</td><td>XS-XL (1:2:3:2:1)</td><td class="num">45</td><td class="num">56x38x34 / 0.072</td><td class="num">13.2</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-BK05</code></th><td>Mediterranean Turquoise Paisley Bandeau + Sarong 3-Pc Set</td><td>205G Swim Tricot + 75D Sheer Chiffon</td><td>XS-XL (1:2:3:2:1)</td><td class="num">45</td><td class="num">56x38x34 / 0.072</td><td class="num">13.0</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-BK06</code></th><td>3D Puckered Crinkle Seersucker Ring-Front Bikini Set</td><td>245G 3D Crinkle Stretch Jacquard</td><td>S-M-L (2:3:2)</td><td class="num">56</td><td class="num">56x38x34 / 0.072</td><td class="num">12.9</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-BK07</code></th><td>Hand-Crocheted Rainbow Tie-Side Triangle Bikini with Shell Tips</td><td>260G Quick-Dry Mercerized Crochet + Lining</td><td>XS-L (1:3:3:1)</td><td class="num">48</td><td class="num">56x38x34 / 0.072</td><td class="num">13.5</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-RG08</code></th><td>Colorblock Long-Sleeve YKK Zip-Front Surf Sunsuit</td><td>220G Chlorine-Proof Tricot · AS/NZS UPF 50+</td><td>XS-XL (1:2:2:2:1)</td><td class="num">48</td><td class="num">58x40x34 / 0.079</td><td class="num">14.6</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-RG09</code></th><td>Tropical Hibiscus Cropped Long-Sleeve Rashguard + Boyshort Set</td><td>215G Wet-Print Nylon/Elastane · UPF 50+</td><td>XS-XL (1:2:2:2:1)</td><td class="num">48</td><td class="num">58x40x34 / 0.079</td><td class="num">14.2</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-RG10</code></th><td>Tropical Palm Print Short-Sleeve Zip-Front Surf Bodysuit</td><td>220G GRS Recycled Swim Tricot · UPF 50+</td><td>XS-XL (1:2:2:2:1)</td><td class="num">48</td><td class="num">56x38x34 / 0.072</td><td class="num">13.8</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-RG11</code></th><td>Cobalt &amp; Coral Contrast-Piped Active Halter Tankini + Ring Brief</td><td>215G Chlorine-Resistant Xtra-Life Tricot</td><td>XS-XL (1:2:3:2:1)</td><td class="num">54</td><td class="num">56x38x32 / 0.068</td><td class="num">13.1</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-RG12</code></th><td>Women&#x27;s Fitted Raglan Pullover Long-Sleeve Surf Rash Vest</td><td>210G 4-Way Stretch UPF 50+ · Flatlock Seam</td><td>XS-XXL (1:2:3:3:2:1)</td><td class="num">60</td><td class="num">58x40x32 / 0.074</td><td class="num">14.0</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-RG13</code></th><td>Men&#x27;s UPF 50+ Loose-Fit Short-Sleeve Surf &amp; Paddle Tee</td><td>185G Quick-Dry Cooling Poly-Spandex UPF 50+</td><td>S-XXL (1:2:3:2:1)</td><td class="num">63</td><td class="num">58x40x34 / 0.079</td><td class="num">14.5</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-FM14</code></th><td>Women&#x27;s Hibiscus Bikini + Oversized Sheer Resort Cover-Up Shirt Set</td><td>205G Tricot + 85G Airy Resort Voile Shirt</td><td>XS-XL (1:2:3:2:1)</td><td class="num">45</td><td class="num">58x40x34 / 0.079</td><td class="num">14.4</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-FM15</code></th><td>Men&#x27;s Matching Coral Hibiscus 6-Inch Quick-Dry Surf Boardshorts</td><td>135G Recycled Peached Taslan · C0 DWR</td><td>S-XXL (1:2:3:2:1)</td><td class="num">63</td><td class="num">56x38x34 / 0.072</td><td class="num">13.6</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-FM16</code></th><td>Men&#x27;s Terracotta &amp; Cream Cabana-Stripe Resort Swim Trunks</td><td>140G Yarn-Dyed Feel Recycled Microfiber</td><td>S-XXL (1:2:3:2:1)</td><td class="num">63</td><td class="num">56x38x34 / 0.072</td><td class="num">13.7</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-FM17</code></th><td>Kids&#x27; Matching UPF 50+ Long-Sleeve Zip Rashguard + Swim Short Set</td><td>210G Chlorine-Safe Stretch · AS/NZS UPF 50+</td><td>2Y-10Y (1:2:2:2:1)</td><td class="num">64</td><td class="num">56x38x32 / 0.068</td><td class="num">12.6</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-FM18</code></th><td>Girls&#x27; Tropical Floral Frill-Shoulder UPF 50+ One-Piece Sunsuit</td><td>210G OEKO-TEX Class 1 Safe Tricot · UPF 50+</td><td>2Y-10Y (1:2:2:2:1)</td><td class="num">72</td><td class="num">56x38x30 / 0.064</td><td class="num">11.8</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-SH19</code></th><td>Women&#x27;s Sunset-Ombre Waist-Contoured UPF 50+ Zip Sun Hoodie</td><td>145G Xylitol Cooling Micro-Mesh · UPF 50+</td><td>XS-XL (1:2:3:2:1)</td><td class="num">54</td><td class="num">58x40x34 / 0.079</td><td class="num">13.4</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-SH20</code></th><td>Turquoise Paisley &amp; Hibiscus Printed UPF 50+ Zip Cooling Hoodie</td><td>145G Breathable Recycled Poly-Spandex UPF 50+</td><td>XS-XL (1:2:3:2:1)</td><td class="num">54</td><td class="num">58x40x34 / 0.079</td><td class="num">13.5</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-SH21</code></th><td>Unisex 140G Scuba-Hooded Trail &amp; Boat UPF 50+ Pullover Sun Shirt</td><td>140G Recycled Air-Grid Jersey · Side Zip Pocket</td><td>S-XXL (1:2:3:2:1)</td><td class="num">63</td><td class="num">58x40x34 / 0.079</td><td class="num">13.9</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-HT22</code></th><td>Packable Braided Raffia Wide-Brim Resort Hat with Floral Scarf</td><td>UPF 50+ Tight-Braid Paper Raffia + Chiffon Band</td><td>Adjustable 55-59 cm</td><td class="num">60</td><td class="num">58x40x36 / 0.084</td><td class="num">12.2</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-HT23</code></th><td>Reversible Coral / Tropical-Underbrim UPF 50+ Beach Sun Hat</td><td>UPF 50+ Cotton-Linen Blend + Printed Lining</td><td>Adjustable 55-59 cm</td><td class="num">72</td><td class="num">56x38x32 / 0.068</td><td class="num">11.6</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th scope="row"><code>XC09-HT24</code></th><td>Roll-Up Open-Crown Braided UPF 50+ Sun Visor with Paisley Ribbon</td><td>UPF 50+ Rollable Braid + Wicking Sweatband</td><td>One-Size Wrap 54-60 cm</td><td class="num">80</td><td class="num">56x38x32 / 0.068</td><td class="num">11.4</td><td class="num">5</td><td class="num">0</td></tr>
 </tbody>
             </table>
           </div>
@@ -1621,7 +1708,7 @@
         <div id="cview-craft" class="is-hidden">
           <div class="craft-grid">
             <article class="craft-card">
-              <img data-slot="slot-03" src="assets/cards/slot-03.webp" alt="Resort on-body drape and wet stretch recovery"  width="1280" height="720" />
+              <img data-slot="slot-03" src="assets/cards/slot-03.webp" alt="Resort on-body drape and wet stretch recovery"  width="1280" height="720"  loading="lazy" decoding="async"/>
               <div class="craft-card-body">
                 <h4 data-i18n="craft1Title">High-Leg Contour Fit &amp; Zero-Sag Wet Recovery</h4>
                 <p data-i18n="craft1Text">205-220 GSM high-gauge recycled polyamide blended with 20% chlorine-resistant elastane retains 94%+ modulus recovery after 50 hours in pool chlorine and salt water.</p>
@@ -1629,7 +1716,7 @@
               </div>
             </article>
             <article class="craft-card">
-              <img data-slot="slot-04" src="assets/cards/slot-04.webp" alt="3D puckered crinkle jacquard and hand crochet shell bikini"  width="1152" height="864" />
+              <img data-slot="slot-04" src="assets/cards/slot-04.webp" alt="3D puckered crinkle jacquard and hand crochet shell bikini"  width="1152" height="864"  loading="lazy" decoding="async"/>
               <div class="craft-card-body">
                 <h4 data-i18n="craft2Title">3D Puckered Crinkle Jacquard &amp; Resort Crochet</h4>
                 <p data-i18n="craft2Text">245 GSM three-dimensional seersucker crinkle weave and quick-dry mercerized crochet knits finished with zero-corrosion resin O-rings and natural shell cord tips.</p>
@@ -1637,7 +1724,7 @@
               </div>
             </article>
             <article class="craft-card">
-              <img data-slot="slot-05" src="assets/cards/slot-05.webp" alt="Couples matching boardshorts and women bikini cover-up shirt"  width="1152" height="864" />
+              <img data-slot="slot-05" src="assets/cards/slot-05.webp" alt="Couples matching boardshorts and women bikini cover-up shirt"  width="1152" height="864"  loading="lazy" decoding="async"/>
               <div class="craft-card-body">
                 <h4 data-i18n="craft3Title">Synchronized Couples &amp; Family Print Grading</h4>
                 <p data-i18n="craft3Text">Spectrophotometer-calibrated digital print profiles hold Delta-E under 0.8 across women's swim tricot, 75D sheer chiffon cover-ups, and men's 135 GSM peached quick-dry taslan.</p>
@@ -1651,7 +1738,7 @@
   </dialog>
 
   <!-- Native Dialog 2: Interactive Trial / 20GP / 40HQ Container BOM & Zero-Asterisk RFQ -->
-  <dialog id="dlg-bom" class="b2b-dialog" aria-labelledby="dlg-bom-title">
+  <dialog closedby="any" id="dlg-bom" class="b2b-dialog" aria-labelledby="dlg-bom-title">
     <div class="dlg-shell">
       <div class="dlg-header">
         <div class="dlg-title-wrap">
@@ -1714,7 +1801,7 @@
             <div class="form-2col">
               <div class="f-group">
                 <label for="opt-market" data-i18n="lblMarket">Destination Market &amp; Compliance</label>
-                <select id="opt-market" onchange="refreshInquiryText()">
+                <select id="opt-market" onchange="refreshInquiryText()" aria-label="Destination Market and Compliance Standard">
                   <option value="US / Canada (FTC Care &amp; AATCC 183 UPF 50+)" data-i18n="mktUs">US / Canada (FTC Care &amp; AATCC 183 UPF 50+)</option>
                   <option value="Australia / NZ (AS/NZS 4399:2020 UPF 50+)" data-i18n="mktAu">Australia / NZ (AS/NZS 4399:2020 UPF 50+)</option>
                   <option value="Europe / UK (REACH, OEKO-TEX 100 &amp; EN 13758)" data-i18n="mktEu">Europe / UK (REACH, OEKO-TEX 100 &amp; EN 13758)</option>
@@ -1723,7 +1810,7 @@
               </div>
               <div class="f-group">
                 <label for="opt-grading" data-i18n="lblGrading">Size Run &amp; Ratio Pack Standard</label>
-                <select id="opt-grading" onchange="refreshInquiryText()">
+                <select id="opt-grading" onchange="refreshInquiryText()" aria-label="Size Run and Ratio Pack Standard">
                   <option value="US/AU Standard XS-S-M-L-XL (1:2:3:2:1)" data-i18n="grdUs">US/AU Standard XS-S-M-L-XL (1:2:3:2:1)</option>
                   <option value="EU Sizing 34-36-38-40-42 (1:2:3:2:1)" data-i18n="grdEu">EU Sizing 34-36-38-40-42 (1:2:3:2:1)</option>
                   <option value="Extended Curve S-XL + 1X-3X Custom Ratio" data-i18n="grdPlus">Extended Curve S-XL + 1X-3X Custom Ratio</option>
@@ -1732,7 +1819,7 @@
               </div>
               <div class="f-group">
                 <label for="opt-trim" data-i18n="lblTrim">Private-Label Branding &amp; Packaging</label>
-                <select id="opt-trim" onchange="refreshInquiryText()">
+                <select id="opt-trim" onchange="refreshInquiryText()" aria-label="Private-Label Branding and Packaging Tier">
                   <option value="Custom Heat-Transfer Label + Frosted Zip Pouch + Liner" data-i18n="trmStd">Custom Heat-Transfer Label + Frosted Zip Pouch + Liner</option>
                   <option value="100% Blank White-Label Ready for Local Relabeling" data-i18n="trmBlank">100% Blank White-Label Ready for Local Relabeling</option>
                   <option value="Custom Print Strike-Off + Hangtag + Branded Zip Pouch" data-i18n="trmFull">Custom Print Strike-Off + Hangtag + Branded Zip Pouch</option>
@@ -1740,7 +1827,7 @@
               </div>
               <div class="f-group">
                 <label for="opt-incoterm" data-i18n="lblIncoterm">Trade Term &amp; Consolidation</label>
-                <select id="opt-incoterm" onchange="refreshInquiryText()">
+                <select id="opt-incoterm" onchange="refreshInquiryText()" aria-label="Trade Term and Consolidation Port">
                   <option value="FOB Qingdao (30/40/30 Milestone Settlement)" data-i18n="incFob">FOB Qingdao (30/40/30 Milestone Settlement)</option>
                   <option value="CIF Destination Port (Consolidated at JZ-13 Hub)" data-i18n="incCif">CIF Destination Port (Consolidated at JZ-13 Hub)</option>
                   <option value="DDP Door-to-Warehouse (US / EU / AU Cleared)" data-i18n="incDdp">DDP Door-to-Warehouse (US / EU / AU Cleared)</option>
@@ -1748,11 +1835,11 @@
               </div>
               <div class="f-group">
                 <label for="opt-buyer" data-i18n="lblBuyer">Company / Buyer Name &amp; Destination Port</label>
-                <input type="text" id="opt-buyer" oninput="refreshInquiryText()" placeholder="e.g. Pacific Sunwear Imports - Los Angeles / Sydney" />
+                <input type="text" id="opt-buyer" oninput="refreshInquiryText()" placeholder="e.g. Pacific Sunwear Imports - Los Angeles / Sydney"  aria-label="Company, Buyer Name and Destination Port" />
               </div>
               <div class="f-group">
                 <label for="opt-window" data-i18n="lblWindow">Target Ex-Factory / Ship Window</label>
-                <input type="text" id="opt-window" oninput="refreshInquiryText()" placeholder="e.g. Counter samples in 10d, bulk ship next month" />
+                <input type="text" id="opt-window" oninput="refreshInquiryText()" placeholder="e.g. Counter samples in 10d, bulk ship next month"  aria-label="Target Sample and Shipment Window" />
               </div>
             </div>
           </div>
@@ -1775,7 +1862,7 @@
   </dialog>
 
   <!-- Native Dialog 3: Corporate Baseline, 4-Stage Needle-QC & JZ-13 Consolidation Hub -->
-  <dialog id="dlg-company" class="b2b-dialog" aria-labelledby="dlg-comp-title">
+  <dialog closedby="any" id="dlg-company" class="b2b-dialog" aria-labelledby="dlg-comp-title">
     <div class="dlg-shell">
       <div class="dlg-header">
         <div class="dlg-title-wrap">
@@ -1790,7 +1877,7 @@
       <div class="dlg-body">
         <div class="comp-grid">
           <div class="comp-box">
-            <img data-slot="slot-02" src="assets/cards/slot-02.webp" alt="XC-09 Conveyor Needle Detection and Export Pallet Packing" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:14px;"  width="1280" height="720" />
+            <img data-slot="slot-02" src="assets/cards/slot-02.webp" alt="XC-09 Conveyor Needle Detection and Export Pallet Packing" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:14px;"  width="1280" height="720"  loading="lazy" decoding="async"/>
             <h4 data-i18n="qcTitle">30 / 40 / 30 Milestone Buyer-Protection Settlement</h4>
             <p style="font-size:13px;color:var(--ink-body);" data-i18n="qcDesc">Every sealed frosted garment pouch clears 1.2mm ferrous conveyor needle detection before palletizing into flat-closed unprinted kraft master cartons for JZ-13 loading.</p>
             <div class="ms-grid tabular">
@@ -1817,7 +1904,7 @@
             <div id="qc-steps-container" style="display:grid;gap:10px;margin-bottom:18px;"><div style="padding:11px 13px;background:var(--bg-paper);border:1px solid var(--line-warm);border-radius:8px;">  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong style="font-size:13px;">UPF 50+ UV Transmittance &amp; Pool Chlorine Fastness</strong><span style="font-size:11px;font-weight:700;color:var(--accent-lagoon);">AATCC 183 / AS/NZS 4399</span></div>  <div style="font-size:12px;color:var(--ink-body);">Wet &amp; stretched UVA/UVB blocking (&gt;98.5%) and ISO 105-E03 chlorinated pool colorfastness Grade 4.5 verified per dye lot.</div></div><div style="padding:11px 13px;background:var(--bg-paper);border:1px solid var(--line-warm);border-radius:8px;">  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong style="font-size:13px;">160% Flatlock Seam Stretch &amp; 90N Hardware Pull Test</strong><span style="font-size:11px;font-weight:700;color:var(--accent-lagoon);">4-Needle 6-Thread ISO 607</span></div>  <div style="font-size:12px;color:var(--ink-body);">Audits seam elasticity without thread cracking, salt-safe resin O-ring tensile strength, and US/EU/AU size grading tolerances.</div></div><div style="padding:11px 13px;background:var(--bg-paper);border:1px solid var(--line-warm);border-radius:8px;">  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong style="font-size:13px;">100% Sealed Frosted Pouch Conveyor Needle Detection</strong><span style="font-size:11px;font-weight:700;color:var(--accent-lagoon);">1.2mm Ferrous Conveyor</span></div>  <div style="font-size:12px;color:var(--ink-body);">Every individual frosted zipper garment pouch clears our calibrated 1.2mm ferrous tunnel with signed batch logs.</div></div><div style="padding:11px 13px;background:var(--bg-paper);border:1px solid var(--line-warm);border-radius:8px;">  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong style="font-size:13px;">Unprinted Kraft Palletizing &amp; Video Container Loading</strong><span style="font-size:11px;font-weight:700;color:var(--accent-lagoon);">1,600 m2 JZ-13 Hub</span></div>  <div style="font-size:12px;color:var(--ink-body);">Flat-closed plain 5-ply kraft cartons stretch-wrapped on export pallets for multi-line consolidation 35 mins from Qingdao Port.</div></div></div>
 
             <h4 data-i18n="footContactH">Corporate Baseline &amp; Direct Export Contact</h4>
-            <ul style="list-style:none;display:grid;gap:7px;font-size:12.5px;color:var(--ink-body);">
+            <ul role="list" style="list-style:none;display:grid;gap:7px;font-size:12.5px;color:var(--ink-body);">
               <li data-i18n="footEntityH">Entity: SASUPPLY Co., Ltd. | Qingdao Huicai Supply Co., Ltd.</li>
               <li data-i18n="footAddr">Office: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China</li>
               <li data-i18n="footHub">Warehouse: JZ-13 Self-Operated 1,600 m2 Export Consolidation Hub, Jiaozhou, Qingdao (35 mins to Qianwan Port)</li>
@@ -2360,7 +2447,7 @@
       }
     }
 
-    /* Native <dialog> Open/Close Helpers with Safe Fallback */
+    /* Native <dialog closedby="any"> Open/Close Helpers with Safe Fallback */
     function showDialogSafe(id) {
       var dlg = document.getElementById(id);
       if (!dlg) return;
@@ -2379,6 +2466,10 @@
         else dlg.removeAttribute("open");
       } catch (e) {
         dlg.removeAttribute("open");
+      }
+      if (!document.querySelector("dialog[open]")) {
+        document.documentElement.classList.remove("modal-open");
+        document.body.classList.remove("modal-open");
       }
     }
 
@@ -2454,7 +2545,7 @@
         var rows = (c.panelsEn)[tIdx];
         var src = getCurrentSlotSrc(c.slot, c.img);
         html += '<article class="prod-card">';
-        html += '  <div class="prod-img-box"><img data-slot="' + c.slot + '" src="' + src + '" alt="' + c.sku + ' ' + c.titleEn + '" width="1600" height="1200" loading="lazy" />';
+        html += '  <div class="prod-img-box"><img data-slot="' + c.slot + '" src="' + src + '" alt="' + c.sku + ' ' + c.titleEn + '" width="1600" height="1200" loading="lazy"  decoding="async"/>';
         html += '    <div class="prod-badges tabular"><span class="p-badge-dark">' + c.sku + '</span><span class="p-badge-light">' + (c.packEn) + '</span></div>';
         html += '  </div>';
         html += '  <div class="prod-body">';
@@ -2522,7 +2613,7 @@
         html += '  <td class="num">' + item.dim + ' / ' + item.cbm.toFixed(3) + '</td>';
         html += '  <td class="num">' + item.gw.toFixed(1) + '</td>';
         html += '  <td class="num">' + item.moq + (' Ctns') + '</td>';
-        html += '  <td class="num"><div class="stepper"><button type="button" class="step-b" onclick="updateBomQty(\'' + item.sku + '\', -1)">-</button><span class="step-v">' + q + '</span><button type="button" class="step-b" onclick="updateBomQty(\'' + item.sku + '\', 1)">+</button></div></td>';
+        html += '  <td class="num"><div class="stepper"><button type="button" class="step-b" onclick="updateBomQty(\'' + item.sku + '\', -1)" aria-label="Decrease ' + item.sku + ' cartons">-</button><span class="step-v">' + q + '</span><button type="button" class="step-b" onclick="updateBomQty(\'' + item.sku + '\', 1)" aria-label="Increase ' + item.sku + ' cartons">+</button></div></td>';
         html += '</tr>';
       }
       if (!matched.length) {
@@ -2618,7 +2709,7 @@
         totalCbm += lc;
         totalGw += lg;
         listHtml += '<div class="bom-line"><div><strong>' + s.sku + '</strong> · ' + (s.nameEn) + '<div style="font-size:11px;color:var(--ink-muted);">' + lp.toLocaleString() + (' pcs/sets · ') + lc.toFixed(2) + ' CBM</div></div>';
-        listHtml += '<div class="stepper"><button type="button" class="step-b" onclick="updateBomQty(\'' + s.sku + '\', -1)">-</button><span class="step-v">' + q + '</span><button type="button" class="step-b" onclick="updateBomQty(\'' + s.sku + '\', 1)">+</button></div></div>';
+        listHtml += '<div class="stepper"><button type="button" class="step-b" onclick="updateBomQty(\'' + s.sku + '\', -1)" aria-label="Decrease ' + s.sku + ' BOM cartons">-</button><span class="step-v">' + q + '</span><button type="button" class="step-b" onclick="updateBomQty(\'' + s.sku + '\', 1)" aria-label="Increase ' + s.sku + ' BOM cartons">+</button></div></div>';
       }
 
       if (!activeSkus) {
@@ -2795,6 +2886,18 @@
 
     
 
+    document.querySelectorAll("dialog.b2b-dialog").forEach(function (dlg) {
+      dlg.addEventListener("close", function () {
+        if (!document.querySelector("dialog[open]")) {
+          document.documentElement.classList.remove("modal-open");
+          document.body.classList.remove("modal-open");
+        }
+      });
+      var _od = false;
+      function _out(ev) { var r = dlg.getBoundingClientRect(); return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom; }
+      dlg.addEventListener("pointerdown", function (e) { _od = (e.target === dlg) && _out(e); });
+      dlg.addEventListener("pointerup", function (e) { if (_od && e.target === dlg && _out(e)) closeDialog(dlg.id); _od = false; });
+    });
     window.addEventListener("resize", fitStage169);
 
     if (hasFinePointer) {
@@ -2840,6 +2943,9 @@
       }
     });
   </script>
-<script>(function(){var op=new URLSearchParams(window.location.search).get('open');if(!op)return;var m={"catalog": "dlg-catalog", "bom": "dlg-bom", "qc": "dlg-company"};var el=document.getElementById(m[op]);if(el&&typeof el.showModal==='function'){window.addEventListener('load',function(){setTimeout(function(){try{if(!el.open)el.showModal();}catch(e){}},140);},{once:true});}})();</script>
+<script>(function(){var op=new URLSearchParams(window.location.search).get('open');if(!op)return;var m={"catalog": "dlg-catalog", "bom": "dlg-bom", "qc": "dlg-company"};var el=document.getElementById(m[op]);if(el&&typeof el.showModal==='function'){window.addEventListener('load',function(){setTimeout(function(){try{if(!el.open){document.documentElement.classList.add('modal-open');document.body.classList.add('modal-open');el.showModal();}}catch(e){}},140);},{once:true});}})();</script>
+<script>const __yieldToMain = () => (globalThis.scheduler && typeof globalThis.scheduler.yield === "function") ? globalThis.scheduler.yield() : new Promise((r) => setTimeout(r, 0));
+</script>
+<script>(function(){if('onscrollend' in window){window.addEventListener('scrollend',function(){document.documentElement.dataset.scrollState='idle';},{passive:true});}})();</script>
 </body>
 </html>
